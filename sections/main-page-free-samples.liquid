@@ -6,32 +6,10 @@
 
 <section class="fs-page">
 
- {%- comment -%}
-  Agar image ulti aaye, to bas in do lines me naam swap kar dein.
-{%- endcomment -%}
-{%- assign fs_img_dtf = 'free-sample-img2.png' | asset_url -%}
-{%- assign fs_img_uv  = 'free-sample-img1.png' | asset_url -%}
-
-<div class="fs-hero-media">
-  <div class="fs-gallery" id="fsGallery">
-    <div class="fs-g-main">
-      <img id="fsHeroImg" src="{{ fs_img_dtf }}" alt="Free DTF transfer sample pack for heat pressing on any apparel or fabric" width="1254" height="1254" fetchpriority="high">
-      <button type="button" class="fs-g-arrow fs-g-prev" aria-label="Previous image">&#10094;</button>
-      <button type="button" class="fs-g-arrow fs-g-next" aria-label="Next image">&#10095;</button>
+  <div class="fs-hero container">
+    <div class="fs-hero-media">
+      <img src="{{ 'free-sample-img2.png' | asset_url }}" alt="Free DTF transfer and UV DTF PermaStickers sample pack" loading="lazy">
     </div>
-
-    <div class="fs-g-thumbs">
-      <button type="button" class="fs-g-thumb is-active" data-index="0" data-tab="transfers"
-        data-full="{{ fs_img_dtf }}" data-alt="Free DTF transfer sample pack for heat pressing on any apparel or fabric">
-        <img src="{{ fs_img_dtf }}" alt="" loading="lazy">
-      </button>
-      <button type="button" class="fs-g-thumb" data-index="1" data-tab="uv"
-        data-full="{{ fs_img_uv }}" data-alt="Free UV DTF sticker sample pack for any hard surface">
-        <img src="{{ fs_img_uv }}" alt="" loading="lazy">
-      </button>
-    </div>
-  </div>
-</div>
 
     <div class="fs-hero-content">
       
@@ -236,48 +214,11 @@
     });
   });
 
-    var gallery = document.getElementById('fsGallery');
-  var heroImg = document.getElementById('fsHeroImg');
-  var thumbs = gallery.querySelectorAll('.fs-g-thumb');
   var tabs = form.closest('.fs-hero-content').querySelectorAll('.fs-tab');
-  var current = 0;
-
-  // dusri image pehle se load kar lo taake switch fast ho
-  thumbs.forEach(function (t) { new Image().src = t.getAttribute('data-full'); });
-
-  function show(i) {
-    current = (i + thumbs.length) % thumbs.length;
-    var t = thumbs[current];
-
-    heroImg.style.opacity = '0';
-    setTimeout(function () {
-      heroImg.src = t.getAttribute('data-full');
-      heroImg.alt = t.getAttribute('data-alt');
-      heroImg.style.opacity = '1';
-    }, 120);
-
-    thumbs.forEach(function (x) { x.classList.remove('is-active'); });
-    t.classList.add('is-active');
-
-    var key = t.getAttribute('data-tab');
-    tabs.forEach(function (tab) {
-      tab.classList.toggle('is-active', tab.getAttribute('data-fs-tab') === key);
-    });
-  }
-
-  gallery.querySelector('.fs-g-prev').addEventListener('click', function () { show(current - 1); });
-  gallery.querySelector('.fs-g-next').addEventListener('click', function () { show(current + 1); });
-
-  thumbs.forEach(function (t) {
-    t.addEventListener('click', function () { show(parseInt(t.getAttribute('data-index'), 10)); });
-  });
-
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      var key = tab.getAttribute('data-fs-tab');
-      thumbs.forEach(function (t, i) {
-        if (t.getAttribute('data-tab') === key) show(i);
-      });
+      tabs.forEach(function (t) { t.classList.remove('is-active'); });
+      tab.classList.add('is-active');
     });
   });
 })();
@@ -286,29 +227,3 @@
 {% schema %}
 { "name": "Free Samples Page", "settings": [] }
 {% endschema %}
-.fs-gallery { width: 100%; }
-
-.fs-g-main { position: relative; border-radius: 16px; overflow: hidden; background: #f4f7f4; }
-.fs-g-main img { display: block; width: 100%; height: auto; transition: opacity .15s ease; }
-
-.fs-g-arrow {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  width: 36px; height: 36px; border-radius: 50%;
-  border: 0; background: rgba(255,255,255,.92);
-  box-shadow: 0 2px 8px rgba(0,0,0,.2);
-  font-size: 14px; line-height: 1; cursor: pointer; color: #111;
-  display: flex; align-items: center; justify-content: center;
-}
-.fs-g-arrow:hover { background: #fff; }
-.fs-g-prev { left: 12px; }
-.fs-g-next { right: 12px; }
-
-.fs-g-thumbs { display: flex; gap: 10px; margin-top: 12px; }
-.fs-g-thumb {
-  width: 70px; height: 70px; padding: 0; border-radius: 8px; overflow: hidden;
-  border: 2px solid transparent; background: #fff; cursor: pointer; opacity: .7;
-  transition: opacity .15s, border-color .15s;
-}
-.fs-g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fs-g-thumb:hover { opacity: 1; }
-.fs-g-thumb.is-active { border-color: #1f7a3a; opacity: 1; }
