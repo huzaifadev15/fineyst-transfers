@@ -4846,3 +4846,33 @@ body.template-index .scroll-reviews-title {
   padding-bottom: 20px !important;
   margin-bottom: 0 !important;
 }
+
+
+
+
+
+
+.fs-slider { position: relative; overflow: hidden; border-radius: 12px; }
+.fs-slides { display: flex; transition: transform .4s ease; }
+.fs-slide { flex: 0 0 100%; width: 100%; height: auto; display: block; }
+
+.fs-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%;
+  border: none; background: rgba(255,255,255,.9); color: #111;
+  font-size: 18px; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2); z-index: 2;
+}
+.fs-arrow:hover { background: #fff; }
+.fs-prev { left: 10px; }
+.fs-next { right: 10px; }
+
+.fs-dots {
+  position: absolute; bottom: 10px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 8px; z-index: 2;
+}
+.fs-dot-btn {
+  width: 10px; height: 10px; padding: 0; border-radius: 50%;
+  border: none; background: rgba(0,0,0,.25); cursor: pointer;
+}
+.fs-dot-btn.is-active { background: #0a7a4b; }
