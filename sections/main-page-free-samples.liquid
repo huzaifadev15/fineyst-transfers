@@ -8,8 +8,18 @@
 
   <div class="fs-hero container">
     <div class="fs-hero-media">
-      <img src="{{ 'cr img3.webp' | asset_url }}" alt="Free DTF transfer and UV DTF PermaStickers sample pack" loading="lazy">
-    </div>
+  <img
+    id="fsHeroImg"
+    src="{{ 'free-sample-img1.png' | asset_url }}"
+    data-src-transfers="{{ 'free-sample-img1.png' | asset_url }}"
+    data-src-uv="{{ 'free-sample-img2.png' | asset_url }}"
+    data-alt-transfers="Free DTF transfer sample pack for heat pressing on any apparel or fabric"
+    data-alt-uv="Free UV DTF sticker sample pack for any hard surface"
+    alt="Free DTF transfer sample pack for heat pressing on any apparel or fabric"
+    width="1254" height="1254"
+    fetchpriority="high">
+  <link rel="preload" as="image" href="{{ 'free-sample-img2.png' | asset_url }}">
+</div>
 
     <div class="fs-hero-content">
       
@@ -214,11 +224,22 @@
     });
   });
 
+   var heroImg = document.getElementById('fsHeroImg');
   var tabs = form.closest('.fs-hero-content').querySelectorAll('.fs-tab');
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) { t.classList.remove('is-active'); });
       tab.classList.add('is-active');
+
+      var key = tab.getAttribute('data-fs-tab'); // "transfers" ya "uv"
+      if (heroImg && heroImg.dataset['src' + (key === 'uv' ? 'Uv' : 'Transfers')]) {
+        heroImg.style.opacity = '0';
+        setTimeout(function () {
+          heroImg.src = key === 'uv' ? heroImg.dataset.srcUv : heroImg.dataset.srcTransfers;
+          heroImg.alt = key === 'uv' ? heroImg.dataset.altUv : heroImg.dataset.altTransfers;
+          heroImg.style.opacity = '1';
+        }, 150);
+      }
     });
   });
 })();
