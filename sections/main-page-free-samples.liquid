@@ -7,11 +7,21 @@
 <section class="fs-page">
 
   <div class="fs-hero container">
-    <div class="fs-hero-media">
-  <img id="fsHeroImg" src="{{ 'free-sample-img1.png' | asset_url }}"
-       data-img-transfers="{{ 'free-sample-img1.png' | asset_url }}"
-       data-img-uv="{{ 'free-sample-img2.png' | asset_url }}"
-       alt="Free DTF transfer and UV DTF PermaStickers sample pack" loading="lazy">
+ <div class="fs-hero-media">
+  <div class="fs-slider" id="fsSlider">
+    <div class="fs-slides" id="fsSlides">
+      <img class="fs-slide" src="{{ 'free-sample-img2.png' | asset_url }}" alt="Free UV DTF PermaStickers sample pack" loading="lazy">
+      <img class="fs-slide" src="{{ 'free-sample-img1.png' | asset_url }}" alt="Free DTF transfer sample pack" loading="lazy">
+    </div>
+
+    <button type="button" class="fs-arrow fs-prev" id="fsPrev" aria-label="Previous image">&#10094;</button>
+    <button type="button" class="fs-arrow fs-next" id="fsNext" aria-label="Next image">&#10095;</button>
+
+    <div class="fs-dots" id="fsDots">
+      <button type="button" class="fs-dot-btn is-active" aria-label="Image 1"></button>
+      <button type="button" class="fs-dot-btn" aria-label="Image 2"></button>
+    </div>
+  </div>
 </div>
 
     <div class="fs-hero-content">
@@ -217,18 +227,23 @@
     });
   });
 
-  var heroImg = document.getElementById('fsHeroImg');
-var tabs = form.closest('.fs-hero-content').querySelectorAll('.fs-tab');
-tabs.forEach(function (tab) {
-  tab.addEventListener('click', function () {
-    tabs.forEach(function (t) { t.classList.remove('is-active'); });
-    tab.classList.add('is-active');
-    if (heroImg) {
-      var key = tab.getAttribute('data-fs-tab');
-      heroImg.src = heroImg.getAttribute('data-img-' + key);
-    }
-  });
-});
+   var slides = document.getElementById('fsSlides');
+  var dots = document.querySelectorAll('.fs-dot-btn');
+  var tabs = form.closest('.fs-hero-content').querySelectorAll('.fs-tab');
+  var total = dots.length;
+  var current = 0;
+
+  function goTo(i) {
+    current = (i + total) % total;
+    slides.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === current); });
+    tabs.forEach(function (t, idx) { t.classList.toggle('is-active', idx === current); });
+  }
+
+  document.getElementById('fsPrev').addEventListener('click', function () { goTo(current - 1); });
+  document.getElementById('fsNext').addEventListener('click', function () { goTo(current + 1); });
+  dots.forEach(function (d, idx) { d.addEventListener('click', function () { goTo(idx); }); });
+  tabs.forEach(function (t, idx) { t.addEventListener('click', function () { goTo(idx); }); });
 })();
 </script>
 
