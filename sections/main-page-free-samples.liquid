@@ -8,8 +8,11 @@
 
   <div class="fs-hero container">
     <div class="fs-hero-media">
-      <img src="{{ 'free-sample-img2.png' | asset_url }}" alt="Free DTF transfer and UV DTF PermaStickers sample pack" loading="lazy">
-    </div>
+  <img id="fsHeroImg" src="{{ 'free-sample-img1.png' | asset_url }}"
+       data-img-transfers="{{ 'free-sample-img1.png' | asset_url }}"
+       data-img-uv="{{ 'free-sample-img2.png' | asset_url }}"
+       alt="Free DTF transfer and UV DTF PermaStickers sample pack" loading="lazy">
+</div>
 
     <div class="fs-hero-content">
       
@@ -214,13 +217,18 @@
     });
   });
 
-  var tabs = form.closest('.fs-hero-content').querySelectorAll('.fs-tab');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.classList.remove('is-active'); });
-      tab.classList.add('is-active');
-    });
+  var heroImg = document.getElementById('fsHeroImg');
+var tabs = form.closest('.fs-hero-content').querySelectorAll('.fs-tab');
+tabs.forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    tabs.forEach(function (t) { t.classList.remove('is-active'); });
+    tab.classList.add('is-active');
+    if (heroImg) {
+      var key = tab.getAttribute('data-fs-tab');
+      heroImg.src = heroImg.getAttribute('data-img-' + key);
+    }
   });
+});
 })();
 </script>
 
