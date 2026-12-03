@@ -254,7 +254,7 @@
       </ul>
 
       <div class="pdp-strip">
-        <a class="pdp-strip-link" href="{{ section.settings.volume_link | default: '#pricing' }}">{{ section.settings.volume_text }}</a>
+        <a class="pdp-strip-link" href="#" data-fy-calc-open>Price Calculator</a>
         <span class="pdp-strip-item pdp-delivery" data-delivery data-cutoff-hour="{{ section.settings.cutoff_hour }}">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
           Fastest Delivery <strong data-delivery-date>—</strong> order in <strong data-delivery-countdown>—</strong>
@@ -716,7 +716,7 @@
 
   </div>
 </section>
-
+{% render 'pdp-price-calc' %}
 <script>
   window.DTF_CONFIG = Object.assign(window.DTF_CONFIG || {}, {
     aiBgRemoval: {{ section.settings.enable_ai_bg_removal | json }}
