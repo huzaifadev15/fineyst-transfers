@@ -14,7 +14,26 @@
     "color_background": "#FAF9F6",
     "color_text": "#1A1A1A",
     "font_heading": "poppins_n7",
-    "font_body": "inter_n4"
+    "font_body": "inter_n4",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "announcement": "FREE SHIPPING ON ALL TRANSFER ORDERS — PRINTED & SHIPPED IN 24 HOURS",
+          "cta_link": "",
+          "phone": "+1 (443) 473-4243"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "address": "",
+          "phone": "",
+          "email": ""
+        }
+      }
+    },
+    "content_for_index": []
   },
   "presets": {}
 }
