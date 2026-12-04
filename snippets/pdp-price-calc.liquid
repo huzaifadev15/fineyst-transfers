@@ -1,0 +1,227 @@
+{%- comment -%}
+  pdp-price-calc  (Fineyst price calculator popup)
+
+  It reads the SAME numbers your product page already uses:
+    - price bands  -> [data-tiers][data-bands]   (Theme editor > Price bands)
+    - qty discounts -> every [data-tier] block   (Theme editor > Discount tier)
+  So when you change prices in the Theme editor, this calculator changes too.
+
+  Open it from any element that has:  data-fy-calc-open
+{%- endcomment -%}
+
+<style>
+  .fyc-trigger{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:10px 18px;border:2px solid #0B3D2E;border-radius:999px;background:#fff;color:#0B3D2E;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}
+  .fyc-trigger:hover{background:#B6F000}
+  .fyc-overlay{position:fixed;inset:0;background:rgba(8,24,18,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:99999}
+  .fyc-overlay.is-open{display:flex}
+  .fyc{--g:#0B3D2E;--lime:#B6F000;--line:#e3e8e5;--muted:#5d6b64;background:#fff;color:var(--g);width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.3);font-family:inherit}
+  .fyc *{box-sizing:border-box}
+  .fyc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .fyc-title{font-size:22px;font-weight:800;margin:0;color:var(--g)}
+  .fyc-close{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--g);padding:4px 8px}
+  .fyc-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .fyc-field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--muted)}
+  .fyc-step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .fyc-step button{width:30px;height:42px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--g)}
+  .fyc-step button:hover{background:#f2f6f3}
+  .fyc-step input{width:100%;min-width:0;border:0;text-align:center;font-size:15px;font-weight:700;color:var(--g);background:none;-moz-appearance:textfield;padding:0}
+  .fyc-step input::-webkit-outer-spin-button,.fyc-step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .fyc-step input:focus{outline:none}
+  .fyc-step:focus-within{border-color:var(--g);box-shadow:0 0 0 2px rgba(182,240,0,.6)}
+  .fyc-table{width:100%;border:1px solid var(--line);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:14px;margin-bottom:14px}
+  .fyc-table th{text-align:left;font-weight:700;padding:11px 14px;background:#f7f9f8;font-size:13px}
+  .fyc-table th:last-child,.fyc-table td:last-child{text-align:right}
+  .fyc-table td{padding:11px 14px;border-top:1px solid var(--line)}
+  .fyc-table tr.is-active td{background:#eefbc9;font-weight:800;border-top-color:var(--g)}
+  .fyc-table tr.is-active td:first-child{box-shadow:inset 3px 0 0 var(--g)}
+  .fyc-off{color:#1a7f37;font-weight:700}
+  .fyc-total{background:#f7f9f8;border-radius:12px;padding:16px;margin-bottom:14px;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .fyc-per{font-size:32px;font-weight:800}
+  .fyc-per-label{color:var(--muted);font-size:14px}
+  .fyc-sub{width:100%;text-align:center;color:var(--muted);font-size:13px}
+  .fyc-cta{width:100%;border:0;border-radius:12px;background:var(--g);color:#fff;font-size:16px;font-weight:800;padding:15px;cursor:pointer}
+  .fyc-cta:hover{background:#082b20}
+  .fyc-cta:focus-visible,.fyc-close:focus-visible,.fyc-trigger:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+  .fyc-note{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}
+  @media (max-width:420px){.fyc-inputs{grid-template-columns:1fr 1fr}.fyc-field:last-child{grid-column:1/-1}}
+</style>
+
+<div class="fyc-overlay" id="fyc-overlay" aria-hidden="true">
+  <div class="fyc" role="dialog" aria-modal="true" aria-labelledby="fyc-title">
+    <div class="fyc-head">
+      <h2 class="fyc-title" id="fyc-title">Price Calculator</h2>
+      <button type="button" class="fyc-close" id="fyc-close" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="fyc-inputs">
+      <div class="fyc-field">
+        <label for="fyc-w">Width (in)</label>
+        <div class="fyc-step"><button type="button" data-f="w" data-d="-1" aria-label="Decrease width">&minus;</button><input id="fyc-w" type="number" inputmode="decimal" step="0.25" value="1.00"><button type="button" data-f="w" data-d="1" aria-label="Increase width">+</button></div>
+      </div>
+      <div class="fyc-field">
+        <label for="fyc-h">Height (in)</label>
+        <div class="fyc-step"><button type="button" data-f="h" data-d="-1" aria-label="Decrease height">&minus;</button><input id="fyc-h" type="number" inputmode="decimal" step="0.25" value="1.00"><button type="button" data-f="h" data-d="1" aria-label="Increase height">+</button></div>
+      </div>
+      <div class="fyc-field">
+        <label for="fyc-q">Quantity</label>
+        <div class="fyc-step"><button type="button" data-f="q" data-d="-1" aria-label="Decrease quantity">&minus;</button><input id="fyc-q" type="number" inputmode="numeric" step="1" value="1"><button type="button" data-f="q" data-d="1" aria-label="Increase quantity">+</button></div>
+      </div>
+    </div>
+
+    <table class="fyc-table">
+      <thead><tr><th>Qty</th><th>Discount</th><th>Per piece</th></tr></thead>
+      <tbody id="fyc-rows"></tbody>
+    </table>
+
+    <div class="fyc-total">
+      <span class="fyc-per" id="fyc-per">$0.00</span>
+      <span class="fyc-per-label">per piece</span>
+      <span class="fyc-sub" id="fyc-sub"></span>
+    </div>
+
+    <button type="button" class="fyc-cta" id="fyc-cta">Upload your design</button>
+    <p class="fyc-note">Continue to upload your artwork at this size</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var overlay = document.getElementById('fyc-overlay');
+  if (!overlay) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var W = $('fyc-w'), H = $('fyc-h'), Q = $('fyc-q');
+  var rowsEl = $('fyc-rows'), perEl = $('fyc-per'), subEl = $('fyc-sub');
+  var lastFocus = null;
+  var MIN_SIZE = 0.25;
+
+  /* ---- read the numbers that already live on the product page ---- */
+  function maxWidth() {
+    var ed = document.querySelector('[data-editor]');
+    var m = ed ? parseFloat(ed.getAttribute('data-max-width')) : NaN;
+    return isFinite(m) ? m : 22;
+  }
+  function getBands() {
+    var el = document.querySelector('[data-tiers]');
+    var raw = el ? (el.getAttribute('data-bands') || '') : '';
+    return raw.split(',').map(function (s) {
+      var m = s.trim().match(/^(\d+)\s*-\s*(\d+)\s*:\s*([\d.]+)$/);
+      return m ? { min: +m[1], max: +m[2], price: +m[3] } : null;
+    }).filter(Boolean);
+  }
+  function getTiers() {
+    var rows = document.querySelectorAll('[data-tier]');
+    return Array.prototype.map.call(rows, function (r) {
+      return { min: +r.getAttribute('data-min'), max: +r.getAttribute('data-max'), pct: +r.getAttribute('data-pct') };
+    }).sort(function (a, b) { return a.min - b.min; });
+  }
+
+  /* ---- the maths ---- */
+  function basePrice(w, h, bands) {
+    if (!bands.length) return NaN;
+    var area = Math.ceil(w * h - 1e-9);           // round UP to whole square inch
+    for (var i = 0; i < bands.length; i++) {
+      if (area >= bands[i].min && area <= bands[i].max) return bands[i].price;
+    }
+    return area < bands[0].min ? bands[0].price : bands[bands.length - 1].price;
+  }
+  function tierFor(q, tiers) {
+    var t = tiers[0];
+    tiers.forEach(function (x) { if (q >= x.min) t = x; });
+    return t;
+  }
+  function money(n) { return isFinite(n) ? '$' + n.toFixed(2) : '\u2014'; }
+  function num(el, d) { var v = parseFloat(el.value); return isFinite(v) ? v : d; }
+  function clampSize(v) { return Math.min(maxWidth(), Math.max(MIN_SIZE, v)); }
+  function rangeLabel(t) { return t.max > 0 ? (t.max === t.min ? '' + t.min : t.min + '\u2013' + t.max) : t.min + '+'; }
+
+  function state() {
+    var w = clampSize(num(W, 1)), h = clampSize(num(H, 1));
+    var q = Math.max(1, Math.floor(num(Q, 1)));
+    var tiers = getTiers(), bands = getBands();
+    if (!tiers.length) tiers = [{ min: 1, max: 0, pct: 0 }];
+    var base = basePrice(w, h, bands);
+    var t = tierFor(q, tiers);
+    var per = base * (1 - t.pct / 100);
+    return { w: w, h: h, q: q, base: base, tiers: tiers, tier: t, per: per, total: per * q };
+  }
+
+  function render() {
+    var s = state();
+    rowsEl.innerHTML = s.tiers.map(function (t) {
+      var on = t === s.tier ? ' class="is-active"' : '';
+      var d = t.pct ? '<span class="fyc-off">' + t.pct + '% off</span>' : '\u2014';
+      return '<tr' + on + '><td>' + rangeLabel(t) + '</td><td>' + d + '</td><td>' + money(s.base * (1 - t.pct / 100)) + '</td></tr>';
+    }).join('');
+    perEl.textContent = money(s.per);
+    subEl.textContent = s.q > 1 ? 'Total for ' + s.q + ' pcs: ' + money(s.total) : '';
+  }
+
+  /* ---- open / close ---- */
+  function open() {
+    lastFocus = document.activeElement;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    render();
+    W.focus();
+  }
+  function close() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-fy-calc-open]')) { e.preventDefault(); open(); }
+  });
+  $('fyc-close').addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('is-open')) close(); });
+
+  [W, H, Q].forEach(function (el) { el.addEventListener('input', render); });
+  overlay.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-f]');
+    if (!b) return;
+    var f = b.getAttribute('data-f'), d = +b.getAttribute('data-d');
+    if (f === 'q') { Q.value = Math.max(1, Math.floor(num(Q, 1)) + d); }
+    else { var el = f === 'w' ? W : H; el.value = clampSize(num(el, 1) + d * 0.25).toFixed(2); }
+    render();
+  });
+  [W, H].forEach(function (el) { el.addEventListener('blur', function () { el.value = clampSize(num(el, 1)).toFixed(2); render(); }); });
+  Q.addEventListener('blur', function () { Q.value = Math.max(1, Math.floor(num(Q, 1))); render(); });
+
+  /* ---- "Upload your design": go to the upload box, open file picker,
+          then copy this size into the first size row once it appears ---- */
+  function prefill(s) {
+    var box = document.querySelector('[data-size-rows]');
+    if (!box) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      var row = box.querySelector('[data-size-row]');
+      if (row) {
+        clearInterval(timer);
+        setTimeout(function () {
+          [['[data-size-w]', s.w], ['[data-size-h]', s.h], ['[data-size-qty]', s.q]].forEach(function (p) {
+            var inp = row.querySelector(p[0]);
+            if (!inp) return;
+            inp.value = p[1];
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            inp.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+        }, 500);
+      } else if (tries > 240) { clearInterval(timer); }
+    }, 500);
+  }
+  $('fyc-cta').addEventListener('click', function () {
+    var s = state();
+    document.dispatchEvent(new CustomEvent('fyc:continue', { detail: { width: s.w, height: s.h, quantity: s.q, perPiece: s.per, total: s.total } }));
+    close();
+    var zone = document.querySelector('[data-upload-dropzone]') || document.querySelector('.upload-card');
+    if (zone) zone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var browse = document.querySelector('[data-upload-browse]');
+    if (browse) browse.click();
+    prefill(s);
+  });
+})();
+</script>
