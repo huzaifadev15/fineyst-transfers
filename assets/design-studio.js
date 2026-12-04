@@ -20,7 +20,7 @@ const putD = a => { try { localStorage.setItem(DK, JSON.stringify(a)); return tr
 
 const css = `
 .fs-ov,.fs-ov *{box-sizing:border-box}
-.fs-ov{--g:#0B3D2E;--l:#B6F000;--line:#e3e8e5;--soft:#f3f6f4;position:fixed;inset:0;z-index:99999;background:rgba(8,20,15,.55);padding:12px;display:flex;font:14px/1.4 Montserrat,system-ui,sans-serif;color:#12201a}
+.fs-ov{--g:#0B3D2E;--l:#B6F000;--line:#e3e8e5;--soft:#f3f6f4;position:fixed;inset:0;z-index:2147483000;background:rgba(8,20,15,.55);padding:12px;display:flex;font:14px/1.4 Montserrat,system-ui,sans-serif;color:#12201a}
 .fs{background:#fff;border-radius:14px;flex:1;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35)}
 .fs button{font:inherit;cursor:pointer}
 .fs-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -64,7 +64,24 @@ const css = `
 .fs-zoom{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;border-radius:12px;padding:6px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 2px 14px rgba(0,0,0,.2)}
 .fs-zoom button{border:0;background:none;font-size:18px;width:26px}.fs-zoom input[type=number]{width:54px;border:1px solid var(--line);border-radius:6px;padding:4px;text-align:center}
 .fs-toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#12201a;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;display:none;z-index:5;max-width:80%}
-@media(max-width:820px){.fs-main{flex-direction:column}.fs-rail{width:100%;flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}.fs-rail button{min-width:74px}.fs-panel{width:100%;max-height:34vh;border-right:0;border-bottom:1px solid var(--line)}.fs-title{display:none}}`;
+.fs-main{position:relative}
+@media(max-width:820px){
+.fs-ov{padding:0;z-index:2147483000}.fs{border-radius:0}
+.fs-top{padding:8px 10px;gap:6px}.fs-top .sp{display:none}.fs-title{display:none}.fs-top #use{margin-left:auto}
+.fs-btn{padding:8px 11px}.fs-go{padding:9px 14px}
+.fs-main{flex-direction:column}
+.fs-stage{order:1;flex:1;min-height:0}
+.fs-rail{order:2;flex:none;width:100%;height:64px;flex-direction:row;border-right:0;border-top:1px solid var(--line);padding:4px;gap:2px;overflow-x:auto}
+.fs-rail button{flex:1 0 62px;padding:6px 2px;font-size:11px}.fs-rail i{font-size:19px}
+.fs-ov:not(.sheet) .fs-rail .on{background:none;color:#4a5a52}
+.fs-panel{display:none;position:absolute;left:0;right:0;bottom:64px;width:auto;max-height:46%;z-index:6;border:0;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:14px}
+.fs-ov.sheet .fs-panel{display:block}
+.fs-bar{flex-direction:column;align-items:stretch;gap:6px;padding:6px 10px;min-height:0}
+.fs-bar>div{flex-wrap:nowrap;overflow-x:auto;flex:none}
+#sel:not(.has){display:none!important}
+.fs-zoom{display:none}.fs-wrap{padding:12px}
+.fs-grid{grid-template-columns:repeat(3,1fr)}
+}`;
 document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
 
 const loadFabric = () => window.fabric ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s) });
@@ -72,7 +89,7 @@ const loadFabric = () => window.fabric ? Promise.resolve() : new Promise((ok, no
 function open() {
   if ($('.fs-ov')) return;
   if (!$('#fs-fonts')) document.head.appendChild(Object.assign(document.createElement('link'), { id: 'fs-fonts', rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?' + FONTS.slice(0, 10).map(f => 'family=' + f.replace(/ /g, '+')).join('&') + '&display=swap' }));
-  loadFabric().then(build).catch(() => alert('Could not load the editor. Check your internet connection and try again.'));
+  loadFabric().then(() => { if (!fabric.__fyBase) { fabric.__fyBase = 1; fabric.Text.prototype._setTextStyles = function (ctx, sd, fm) { ctx.textBaseline = 'alphabetic'; ctx.font = this._getFontDeclaration(sd, fm) } } build() }).catch(() => alert('Could not load the editor. Check your internet connection and try again.'));
 }
 
 function build() {
@@ -98,6 +115,7 @@ function build() {
       </section></div></div></div>`);
   document.body.appendChild(o); document.body.style.overflow = 'hidden';
   const q = s => $(s, o);
+  const mob = () => matchMedia('(max-width:820px)').matches;
   const S = { w: 22, h: 22 }; let z = .5, tab = 'text', bgi = 0, busy = false, toastT; const ups = [], U = [], R = [];
   const fc = new fabric.Canvas(q('#cv'), { width: S.w * PPI, height: S.h * PPI, preserveObjectStacking: true });
   const CW = () => S.w * PPI, CH = () => S.h * PPI, M = () => Math.min(CW(), CH());
@@ -114,12 +132,12 @@ function build() {
   const restore = j => { busy = true; fc.loadFromJSON(j, () => { fc.getObjects().forEach(ctl); fc.renderAll(); busy = false; cur = j; sync(); selUI(); if (tab === 'layers') panel() }) };
   q('#un').onclick = () => { if (U.length) { R.push(cur); restore(U.pop()) } };
   q('#re').onclick = () => { if (R.length) { U.push(cur); restore(R.pop()) } };
-  const batch = fn => { busy = true; fn(); busy = false; fc.getObjects().forEach(ctl); commit(); fc.requestRenderAll() };
+  const batch = fn => { if (mob()) o.classList.remove('sheet'); busy = true; fn(); busy = false; fc.getObjects().forEach(ctl); commit(); fc.requestRenderAll() };
   fc.on({ 'object:added': e => { ctl(e.target); commit() }, 'object:removed': commit, 'object:modified': commit, 'text:editing:exited': commit, 'selection:created': selUI, 'selection:updated': selUI, 'selection:cleared': selUI });
   sync();
 
   /* ---- adding things ---- */
-  const place = ob => { fc.add(ob); fc.setActiveObject(ob); fc.requestRenderAll() };
+  const place = ob => { if (mob()) o.classList.remove('sheet'); fc.add(ob); fc.setActiveObject(ob); fc.requestRenderAll() };
   function addText(txt, props) {
     fabric.util.clearFabricFontCache();
     const t = new fabric.IText(txt, Object.assign(ctr(), { fontSize: Math.round(M() / 8), fill: '#0B3D2E', textAlign: 'center' }, props));
@@ -143,7 +161,7 @@ function build() {
   const isTxt = a => a && a.type === 'i-text';
   const col = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '#000000';
   function selUI() {
-    const a = act(); q('#sel').style.visibility = a ? 'visible' : 'hidden'; if (!a) return;
+    const a = act(), sl = q('#sel'); sl.classList.toggle('has', !!a); sl.style.visibility = a ? 'visible' : 'hidden'; if (!a) return;
     q('#tx').style.display = isTxt(a) ? 'contents' : 'none';
     q('#fill').value = col(a.fill); q('#str').value = col(a.stroke); q('#sw').value = a.strokeWidth || 0;
     if (isTxt(a)) { q('#ff').value = FONTS.includes(a.fontFamily) ? a.fontFamily : FONTS[0]; q('#fz').value = Math.round(a.fontSize * a.scaleY); q('#bd').classList.toggle('on', a.fontWeight === 'bold' || +a.fontWeight >= 700); q('#it').classList.toggle('on', a.fontStyle === 'italic'); q('#ul').classList.toggle('on', !!a.underline) }
@@ -229,7 +247,8 @@ function build() {
     }
   }
   const qa = s => [...o.querySelectorAll(s)];
-  qa('.fs-rail button').forEach(b => b.onclick = () => { tab = b.dataset.tab; panel() });
+  qa('.fs-rail button').forEach(b => b.onclick = () => { if (mob() && tab === b.dataset.tab && o.classList.contains('sheet')) { o.classList.remove('sheet'); return } tab = b.dataset.tab; o.classList.add('sheet'); panel() });
+  q('.fs-wrap').addEventListener('pointerdown', () => o.classList.remove('sheet'));
 
   /* ---- finish ---- */
   const onKey = e => { if ((e.key === 'Delete' || e.key === 'Backspace') && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName) ) { const a = act(); if (a && !a.isEditing) { fc.remove(a); e.preventDefault() } } };
