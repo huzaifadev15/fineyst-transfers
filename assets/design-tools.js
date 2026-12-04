@@ -99,9 +99,19 @@ function commit(c) {
 const setCanvas = commit;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-edit-tool]'); if (!b) return;
+  const tool = b.dataset.editTool;
   main = source();
-  if (!main) { const z = $('[data-upload-browse]'); if (z) { z.scrollIntoView({ behavior: 'smooth', block: 'center' }); z.click() } return; }
-  ({ swap: swapColors, text: textStudio, crop: cropper, erase: eraser, filters })[b.dataset.editTool]();
+  if (!main) {
+    if (tool === 'text') {
+      // Artwork upload nahi hua: blank transparent canvas par Text Studio kholo
+      main = cvs(2400, 2400); // 8in x 8in @ 300 DPI
+    } else {
+      const z = $('[data-upload-browse]');
+      if (z) { z.scrollIntoView({ behavior: 'smooth', block: 'center' }); z.click() }
+      return;
+    }
+  }
+  ({ swap: swapColors, text: textStudio, crop: cropper, erase: eraser, filters })[tool]();
 });
 
 /* ---------- shared helpers ---------- */
