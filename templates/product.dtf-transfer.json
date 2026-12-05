@@ -334,9 +334,9 @@
       "settings": {
         "heading": "The Next Generation of DTF Transfers",
         "intro": "Experience richer colors, smoother gradients, and sharper details with Fineyst VIVID+ DTF printing. Our expanded 9-color CMYK + RGBO + White ink system is designed to bring vibrant, full-color artwork to life—at no additional printing upgrade cost.",
-        "image_ours": "comp-img1.jpg",
+        "image_ours": "comp-img1.webp",
         "label_ours": "Fineyst VIVID+ 9-Color DTF",
-        "image_theirs": "comp-img2.jpg",
+        "image_theirs": "comp-img2.webp",
         "label_theirs": "Conventional 5-Color DTF Example",
         "ours_title": "Fineyst Standard DTF",
         "ours_sub": "VIVID+, 9-Color Printing",
@@ -350,7 +350,7 @@
         "b1": {
           "type": "tile",
           "settings": {
-            "static_image": "any fab img.jpg",
+            "static_image": "any fab img.webp",
             "static_video": "",
             "caption": "Works on Any Fabric or Color",
             "link": ""
@@ -359,7 +359,7 @@
         "b2": {
           "type": "tile",
           "settings": {
-            "static_image": "color-spec.jpg",
+            "static_image": "color-spec.webp",
             "static_video": "",
             "caption": "Unrivaled Color Spectrum & Brighter Whites",
             "link": ""
@@ -368,7 +368,7 @@
         "b3": {
           "type": "tile",
           "settings": {
-            "static_image": "stretch-duriable.jpg",
+            "static_image": "stretch-duriable.webp",
             "static_video": "",
             "caption": "Stretchability Means Durability",
             "link": ""

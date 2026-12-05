@@ -20,7 +20,7 @@
             "art_width": 45,
             "art_left": 50,
             "art_top": 55,
-            "asset_name": "uv-blank.png"
+            "asset_name": "uv-blank.webp"
           }
         },
         "mockup-2": {
@@ -31,7 +31,7 @@
             "art_width": 35,
             "art_left": 50,
             "art_top": 45,
-            "asset_name": "uv-blank1.png"
+            "asset_name": "uv-blank1.webp"
           }
         },
         "mockup-3": {
@@ -42,7 +42,7 @@
             "art_width": 32,
             "art_left": 42,
             "art_top": 50,
-            "asset_name": "uv-blank2.png"
+            "asset_name": "uv-blank2.webp"
           }
         },
         "mockup-4": {
@@ -53,7 +53,7 @@
             "art_width": 30,
             "art_left": 50,
             "art_top": 30,
-            "asset_name": "500x615bottle.png"
+            "asset_name": "500x615bottle.webp"
           }
         },
         "mockup-5": {
@@ -64,7 +64,7 @@
             "art_width": 40,
             "art_left": 50,
             "art_top": 50,
-            "asset_name": "500x615-phone.png"
+            "asset_name": "500x615-phone.webp"
           }
         },
         "mockup-6": {
@@ -75,7 +75,7 @@
             "art_width": 25,
             "art_left": 35,
             "art_top": 65,
-            "asset_name": "500x615-ambulance.png"
+            "asset_name": "500x615-ambulance.webp"
           }
         },
         "quick-1": {
@@ -323,9 +323,9 @@
       "settings": {
         "heading": "The Next Generation of DTF Transfers",
         "intro": "",
-        "image_ours": "comp-img1.jpg",
+        "image_ours": "comp-img1.webp",
         "label_ours": "VIVID+ 9-Color DTF",
-        "image_theirs": "comp-img2.jpg",
+        "image_theirs": "comp-img2.webp",
         "label_theirs": "Industry Standard 5-Color DTF",
         "ours_title": "Fineyst Standard DTF",
         "ours_sub": "VIVID+, 9-Color Printing",
@@ -339,7 +339,7 @@
         "b1": {
           "type": "tile",
           "settings": {
-            "static_image": "any fab img.jpg",
+            "static_image": "any fab img.webp",
             "static_video": "",
             "caption": "Works on Any Fabric or Color",
             "link": ""
@@ -348,7 +348,7 @@
         "b2": {
           "type": "tile",
           "settings": {
-            "static_image": "color-spec.jpg",
+            "static_image": "color-spec.webp",
             "static_video": "",
             "caption": "Unrivaled Color Spectrum & Brighter Whites",
             "link": ""
