@@ -178,7 +178,7 @@
         "unit_price": "$0.02/sq in",
         "fulfillment_note": "Printed by Fineyst · Ships from the USA",
         "rating_value": "4.9",
-        "rating_count": "22,861",
+        "rating_count": "1,582",
         "wash_count": "100",
         "volume_text": "Save More with Bulk Orders",
         "volume_link": "",
@@ -210,7 +210,7 @@
           "type": "row",
           "settings": {
             "label": "Features",
-            "body": "<p>9-color VIVID+ printing, 16.7 million colors, near-perfect Pantone matching, bright opaque whites, 100+ wash durability, and fine detail down to 3 pixels. Works on cotton, polyester, blends, canvas, denim and nylon.</p>"
+            "body": "<p>9-color Fineyst ULTRA printing, 16.7 million colors, bright opaque whites, and 100+ wash durability. Works on cotton, polyester, blends, canvas, denim and nylon.</p>"
           }
         },
         "d3": {
@@ -268,9 +268,9 @@
       ],
       "settings": {
         "heading": "Product Details",
-        "body": "<p>Experience professional-grade DTF printing made effortless with Fineyst Transfers. Every transfer is produced using our VIVID+ DTF process, featuring an expanded CMYK + RGBO + White ink system that delivers dramatically brighter colors, smoother gradients, and sharper detail - at no extra cost. From vibrant colors and clean whites to fine lines and complex gradients, our high-quality DTF transfers give shops, brands, and creators the freedom to print virtually any design on any garment with consistently standout results.</p>",
+        "body": "<p>Experience professional-grade DTF printing made effortless with Fineyst Transfers. Every transfer is produced using our Fineyst ULTRA DTF process, featuring an expanded CMYK + RGBO + White ink system that delivers dramatically brighter colors, smoother gradients, and sharper detail - at no extra cost. From vibrant colors and clean whites to fine lines and complex gradients, our high-quality DTF transfers give shops, brands, and creators the freedom to print virtually any design on any garment with consistently standout results.</p>",
         "subheading": "Super Vivid Prints. No Upcharge.",
-        "subbody": "<p>Most DTF providers still use 5-color printing as their standard. Accessing 9-color printing typically requires a paid upgrade, often increasing costs by up to 50%.</p><p>Fineyst includes 9-color VIVID+ printing on every DTF order at no additional cost.</p>"
+        "subbody": "<p>Most DTF providers still use 5-color printing as their standard. Accessing 9-color printing typically requires a paid upgrade.</p><p>Fineyst includes 9-color Fineyst ULTRA printing on every DTF order at no additional cost.</p>"
       }
     },
     "pdp-comparison": {
@@ -280,14 +280,7 @@
           "type": "row",
           "settings": {
             "ours": "9-Color Printing (CMYK + RGBO + White)",
-            "theirs": "5-Color Printing (CMYK)"
-          }
-        },
-        "c2": {
-          "type": "row",
-          "settings": {
-            "ours": "16.7 Million Colors",
-            "theirs": "~20,000 Colors"
+            "theirs": "5-Color Printing (CMYK + White)"
           }
         },
         "c3": {
@@ -296,30 +289,21 @@
             "ours": "Noticeably Brighter & More Saturated Prints",
             "theirs": "Muted / Dull Prints"
           }
-        },
-        "c4": {
-          "type": "row",
-          "settings": {
-            "ours": "Near Perfect Pantone Matching",
-            "theirs": "Inconsistent / Washed Out"
-          }
         }
       },
       "block_order": [
         "c1",
-        "c2",
-        "c3",
-        "c4"
+        "c3"
       ],
       "settings": {
         "heading": "The Next Generation of DTF Transfers",
         "intro": "",
         "image_ours": "comp-img1.webp",
-        "label_ours": "VIVID+ 9-Color DTF",
+        "label_ours": "Fineyst ULTRA 9-Color DTF",
         "image_theirs": "comp-img2.webp",
         "label_theirs": "Industry Standard 5-Color DTF",
         "ours_title": "Fineyst Standard DTF",
-        "ours_sub": "VIVID+, 9-Color Printing",
+        "ours_sub": "Fineyst ULTRA, 9-Color Printing",
         "theirs_title": "Competitor's Standard DTF",
         "theirs_sub": "Basic, 5-Color Printing"
       }

@@ -110,6 +110,10 @@
 {%- liquid
   assign rating = product.metafields.reviews.rating | default: section.settings.rating_value
   assign rating_count = product.metafields.reviews.rating_count | default: section.settings.rating_count
+  assign has_product_reviews = false
+  if product.metafields.reviews.rating_count != blank
+    assign has_product_reviews = true
+  endif
 -%}
 
 <section class="main-product main-product-dtf-transfer pdp">
@@ -223,7 +227,7 @@
               <source src="{{ section.settings.feature_video | file_url }}" type="video/mp4">
             </video>
           {% else %}
-            {{ section.settings.feature_image | image_url: width: 900 | image_tag: widths: '450, 675, 900', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: 'See VIVID AF in action' }}
+            {{ section.settings.feature_image | image_url: width: 900 | image_tag: widths: '450, 675, 900', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: 'See Fineyst ULTRA prints in action' }}
           {% endif %}
         </a>
       {% endif %}
@@ -252,7 +256,7 @@
         {% if rating_count != blank %}
           <span class="pdp-meta-item pdp-meta-rating">
             <span class="pdp-stars" aria-hidden="true">★★★★★</span>
-            <a href="#reviews">{{ rating_count }} Reviews</a>
+            {% if has_product_reviews %}<a href="#reviews">{{ rating_count }} Reviews</a>{% else %}<a href="/pages/reviews">{{ rating_count }} Store Reviews</a>{% endif %}
           </span>
         {% endif %}
       </div>
@@ -1012,11 +1016,11 @@
 },
 
 
-    { "type": "text", "id": "badge_text", "label": "Title flag", "default": "FREE Upgrade to VIVID AF" },
+    { "type": "text", "id": "badge_text", "label": "Title flag", "default": "FREE Upgrade to Fineyst ULTRA" },
     { "type": "text", "id": "unit_price", "label": "\"As low as\" price", "default": "$0.02/sq in" },
     { "type": "text", "id": "fulfillment_note", "label": "Fulfillment note", "default": "Printed in-house. Ships from us" },
     { "type": "text", "id": "rating_value", "label": "Fallback rating", "default": "4.9" },
-    { "type": "text", "id": "rating_count", "label": "Fallback review count", "default": "22,837" },
+    { "type": "text", "id": "rating_count", "label": "Fallback review count", "default": "1,582" },
     { "type": "text", "id": "wash_count", "label": "Certified wash count", "default": "100" },
     { "type": "header", "content": "Product feature highlights" },
     { "type": "paragraph", "content": "Edit defaults here. For different text on each product, use product metafields custom.feature_1 through custom.feature_4. Product metafields override these defaults." },

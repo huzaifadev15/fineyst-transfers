@@ -238,6 +238,10 @@
 {%- liquid
   assign rating = product.metafields.reviews.rating | default: section.settings.rating_value
   assign rating_count = product.metafields.reviews.rating_count | default: section.settings.rating_count
+  assign has_product_reviews = false
+  if product.metafields.reviews.rating_count != blank
+    assign has_product_reviews = true
+  endif
 -%}
 
 <section class="main-product main-product-premium-dtf pdp" data-sheet-width="{{ section.settings.sheet_width }}">
@@ -391,7 +395,7 @@
               <source src="{{ section.settings.feature_video | file_url }}" type="video/mp4">
             </video>
           {% else %}
-            {{ section.settings.feature_image | image_url: width: 900 | image_tag: widths: '450, 675, 900', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: 'See VIVID AF in action' }}
+            {{ section.settings.feature_image | image_url: width: 900 | image_tag: widths: '450, 675, 900', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: 'See Fineyst ULTRA prints in action' }}
           {% endif %}
         </a>
       {% endif %}
@@ -420,7 +424,7 @@
         {% if rating_count != blank %}
           <span class="pdp-meta-item pdp-meta-rating">
             <span class="pdp-stars" aria-hidden="true">★★★★★</span>
-            <a href="#reviews">{{ rating_count }} Reviews</a>
+            {% if has_product_reviews %}<a href="#reviews">{{ rating_count }} Reviews</a>{% else %}<a href="/pages/reviews">{{ rating_count }} Store Reviews</a>{% endif %}
           </span>
         {% endif %}
       </div>
@@ -835,11 +839,11 @@ dropzone.addEventListener('click', function (e) {
 {
   "name": "Premium DTF Product",
   "settings": [
-    { "type": "text", "id": "badge_text", "label": "Title badge", "default": "VIVID AF" },
+    { "type": "text", "id": "badge_text", "label": "Title badge", "default": "Fineyst ULTRA" },
     { "type": "text", "id": "unit_price", "label": "\"As low as\" price", "default": "$0.02/sq in" },
     { "type": "text", "id": "fulfillment_note", "label": "Fulfillment note", "default": "Ships from us" },
     { "type": "text", "id": "rating_value", "label": "Fallback rating", "default": "4.9" },
-    { "type": "text", "id": "rating_count", "label": "Fallback review count", "default": "22,861" },
+    { "type": "text", "id": "rating_count", "label": "Fallback review count", "default": "1,582" },
     { "type": "text", "id": "wash_count", "label": "Certified wash count", "default": "100" },
     { "type": "header", "content": "Product feature highlights" },
     {"type": "text", "id": "feature_1", "label": "Feature 1 text", "default": "Sticks to Glass, Metal & Smooth Surfaces"},
@@ -895,7 +899,7 @@ dropzone.addEventListener('click', function (e) {
         { "type": "sheet_size", "settings": { "label": "20 Feet", "price": "$129.99", "discount_pct": "62" } },
         { "type": "sheet_size", "settings": { "label": "30 Feet", "price": "$179.99", "discount_pct": "65" } },
         { "type": "sheet_size", "settings": { "label": "40 Feet", "price": "$210.99", "discount_pct": "68" } },
-        { "type": "film_style", "settings": { "label": "VIVID AF",        "option_value": "vivid-af",        "swatch_css": "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)", "badge": "FREE UPGRADE" } },
+        { "type": "film_style", "settings": { "label": "Fineyst ULTRA",   "option_value": "vivid-af",        "swatch_css": "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)", "badge": "FREE UPGRADE" } },
         { "type": "film_style", "settings": { "label": "Glitter",         "option_value": "glitter",         "swatch_css": "radial-gradient(circle, #fffde7 30%, #f5c518 100%)", "badge": "" } },
         { "type": "film_style", "settings": { "label": "Glow in the Dark","option_value": "glow-in-dark",   "swatch_css": "#8bc34a", "badge": "" } },
         { "type": "film_style", "settings": { "label": "Gold Foil",       "option_value": "gold-foil",       "swatch_css": "linear-gradient(135deg,#c9a84c,#f5e07a,#c9a84c)", "badge": "" } },
