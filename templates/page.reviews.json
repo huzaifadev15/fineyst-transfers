@@ -22,21 +22,21 @@
         "photo_2": {
           "type": "photo",
           "settings": {
-            "image_asset": "hero image 4.png",
+            "image_asset": "hero image 4.webp",
             "alt": "Customer photo 2"
           }
         },
         "photo_3": {
           "type": "photo",
           "settings": {
-            "image_asset": "hero image 5.png",
+            "image_asset": "hero image 5.webp",
             "alt": "Customer photo 3"
           }
         },
         "photo_4": {
           "type": "photo",
           "settings": {
-            "image_asset": "hero image 6.png",
+            "image_asset": "hero image 6.webp",
             "alt": "Customer photo 4"
           }
         },
