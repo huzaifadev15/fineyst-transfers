@@ -510,10 +510,10 @@
 
           {%- if paginate.pages > 1 -%}
             <nav class="coll-pagination" aria-label="Pagination">
-              {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="coll-page-link">&larr; Prev</a>{%- endif -%}
+              {%- if paginate.previous -%}<a href="{% if paginate.current_page == 2 %}{{ paginate.previous.url | split: '?' | first }}{% else %}{{ paginate.previous.url }}{% endif %}" class="coll-page-link">&larr; Prev</a>{%- endif -%}
               {%- for part in paginate.parts -%}
                 {%- if part.is_link -%}
-                  <a href="{{ part.url }}" class="coll-page-link">{{ part.title }}</a>
+                  <a href="{% if part.title == 1 %}{{ part.url | split: '?' | first }}{% else %}{{ part.url }}{% endif %}" class="coll-page-link">{{ part.title }}</a>
                 {%- else -%}
                   <span class="coll-page-link{% if part.title == paginate.current_page %} is-active{% endif %}">{{ part.title }}</span>
                 {%- endif -%}

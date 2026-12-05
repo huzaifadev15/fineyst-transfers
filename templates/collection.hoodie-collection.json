@@ -111,7 +111,7 @@
           "settings": {
             "name": "Gildan",
             "static_logo": "gildan_logo.jpg",
-            "link": "/collections/all?filter.p.vendor=Gildan"
+            "link": "/collections/gildan"
           }
         },
         "brand_1": {
@@ -119,7 +119,7 @@
           "settings": {
             "name": "Bella + Canvas",
             "static_logo": "Bella_Canvas_1ea747b1-37f3-4d4d-80a3-39a61f716bbe.jpg",
-            "link": "/collections/all?filter.p.vendor=Bella%20%2B%20Canvas"
+            "link": "/collections/bella-canvas"
           }
         },
         "brand_2": {
@@ -127,7 +127,7 @@
           "settings": {
             "name": "Next Level",
             "static_logo": "Next_Level_Logo_4b5b526a-840d-470f-b79f-99997b843caa.jpg",
-            "link": "/collections/all?filter.p.vendor=Next%20Level"
+            "link": "/collections/next-level"
           }
         },
         "brand_3": {
@@ -135,7 +135,7 @@
           "settings": {
             "name": "Comfort Colors",
             "static_logo": "Comfort_Colors_60178ebb-2ea5-498c-8185-1c627ab4e3fa.jpg",
-            "link": "/collections/all?filter.p.vendor=Comfort%20Colors"
+            "link": "/collections/comfort-colors"
           }
         },
         "brand_4": {
@@ -143,7 +143,7 @@
           "settings": {
             "name": "Hanes",
             "static_logo": "Hanes_4e920530-feaa-4287-87ed-b92876c5dc88.jpg",
-            "link": "/collections/all?filter.p.vendor=Hanes"
+            "link": "/collections/hanes"
           }
         },
         "brand_5": {
@@ -159,7 +159,7 @@
           "settings": {
             "name": "Jerzees",
             "static_logo": "Jerzees_Logo.jpg",
-            "link": "/collections/all?filter.p.vendor=Jerzees"
+            "link": "/collections/jerzees"
           }
         },
         "brand_7": {
