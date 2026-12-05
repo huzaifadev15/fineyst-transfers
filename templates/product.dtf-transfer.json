@@ -185,7 +185,7 @@
         "unit_price": "$0.02/sq in",
         "fulfillment_note": "Printed in-house. Ships from us",
         "rating_value": "4.9",
-        "rating_count": "22,837",
+        "rating_count": "1,582",
         "wash_count": "100",
         "feature_1_text": "{{ product.metafields.custom.custom_feature_1.value }}",
         "feature_2_text": "{{ product.metafields.custom.custom_feature_2.value }}",
@@ -230,7 +230,7 @@
           "type": "row",
           "settings": {
             "label": "Features",
-            "body": "<ol><li>9-color VIVID+ printing (CMYK + RGBO + White)</li><li>Rich, vibrant colors and smooth gradients</li><li>Bright, opaque whites for light and dark fabrics</li><li>Fine details and sharp, professional-quality prints</li><li>Durable, flexible transfers designed for repeated washing</li><li>Compatible with cotton, polyester, blends, and other supported fabrics</li></ol>"
+            "body": "<ol><li>9-color Fineyst ULTRA printing (CMYK + RGBO + White)</li><li>Rich, vibrant colors and smooth gradients</li><li>Bright, opaque whites for light and dark fabrics</li><li>Fine details and sharp, professional-quality prints</li><li>Durable, flexible transfers designed for repeated washing</li><li>Compatible with cotton, polyester, blends, and other supported fabrics</li></ol>"
           }
         },
         "d3": {
@@ -288,9 +288,9 @@
       ],
       "settings": {
         "heading": "Product Details",
-        "body": "<p>Create professional-quality custom DTF transfers with Fineyst Transfers. Our VIVID+ DTF printing process uses an expanded CMYK + RGBO + White ink system to produce vibrant colors, smooth gradients, crisp whites, and sharp details.</p><p>From custom t-shirts and hoodies to team uniforms and branded merchandise, our ready-to-press DTF transfers bring your designs to life on a wide range of compatible fabrics.</p>",
+        "body": "<p>Create professional-quality custom DTF transfers with Fineyst Transfers. Our Fineyst ULTRA DTF printing process uses an expanded CMYK + RGBO + White ink system to produce vibrant colors, smooth gradients, crisp whites, and sharp details.</p><p>From custom t-shirts and hoodies to team uniforms and branded merchandise, our ready-to-press DTF transfers bring your designs to life on a wide range of compatible fabrics.</p>",
         "subheading": "Super Vivid Prints. No Upcharge.",
-        "subbody": "<p>Experience the benefits of 9-color VIVID+ DTF printing without paying extra for a premium color upgrade.</p><p>Fineyst includes VIVID+ printing with every standard DTF transfer order at no additional charge.</p>"
+        "subbody": "<p>Experience the benefits of 9-color Fineyst ULTRA DTF printing without paying extra for a premium color upgrade.</p><p>Fineyst includes Fineyst ULTRA printing with every standard DTF transfer order at no additional charge.</p>"
       }
     },
     "pdp-comparison": {
@@ -300,7 +300,7 @@
           "type": "row",
           "settings": {
             "ours": "9-Color Ink System (CMYK + RGBO + White)",
-            "theirs": "5-Color Ink System (CMYK + White)"
+            "theirs": "5-Color Printing (CMYK + White)"
           }
         },
         "c2": {
@@ -333,13 +333,13 @@
       ],
       "settings": {
         "heading": "The Next Generation of DTF Transfers",
-        "intro": "Experience richer colors, smoother gradients, and sharper details with Fineyst VIVID+ DTF printing. Our expanded 9-color CMYK + RGBO + White ink system is designed to bring vibrant, full-color artwork to life—at no additional printing upgrade cost.",
+        "intro": "Experience richer colors, smoother gradients, and sharper details with Fineyst ULTRA DTF printing. Our expanded 9-color CMYK + RGBO + White ink system is designed to bring vibrant, full-color artwork to life—at no additional printing upgrade cost.",
         "image_ours": "comp-img1.webp",
-        "label_ours": "Fineyst VIVID+ 9-Color DTF",
+        "label_ours": "Fineyst ULTRA 9-Color DTF",
         "image_theirs": "comp-img2.webp",
         "label_theirs": "Conventional 5-Color DTF Example",
         "ours_title": "Fineyst Standard DTF",
-        "ours_sub": "VIVID+, 9-Color Printing",
+        "ours_sub": "Fineyst ULTRA, 9-Color Printing",
         "theirs_title": "Conventional 5-Color DTF",
         "theirs_sub": "Basic, 5-Color Printing"
       }
