@@ -6,7 +6,7 @@
         <div class="option-card" {{ block.shopify_attributes }}>
           <a class="option-media" href="{{ block.settings.link | default: '#' }}">
             {% if block.settings.image %}
-              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings.title }}
+              {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 480, 640, 800', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: block.settings.title }}
             {% elsif block.settings.static_image != blank %}
               <img src="{{ block.settings.static_image | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
             {% else %}

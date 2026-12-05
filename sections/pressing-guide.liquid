@@ -173,7 +173,7 @@
         <button type="button" class="prs-source is-active" data-prs-src="press" aria-pressed="true">
           <span class="prs-source-img">
             {%- if section.settings.press_image != blank -%}
-              {{ section.settings.press_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: 'Heat press' }}
+              {{ section.settings.press_image | image_url: width: 300 | image_tag: widths: '150, 220, 300', sizes: '220px', loading: 'lazy', alt: 'Heat press' }}
             {%- else -%}
               <img src="{{ 'heat-press-real.webp' | asset_url }}" alt="Heat press" loading="lazy" width="500" height="265">
             {%- endif -%}
@@ -184,7 +184,7 @@
         <button type="button" class="prs-source" data-prs-src="iron" aria-pressed="false">
           <span class="prs-source-img">
             {%- if section.settings.iron_image != blank -%}
-              {{ section.settings.iron_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: 'Household iron' }}
+              {{ section.settings.iron_image | image_url: width: 300 | image_tag: widths: '150, 220, 300', sizes: '220px', loading: 'lazy', alt: 'Household iron' }}
             {%- else -%}
               <img src="{{ 'iron-real.webp' | asset_url }}" alt="Household iron" loading="lazy" width="500" height="265">
             {%- endif -%}
@@ -195,7 +195,7 @@
         <button type="button" class="prs-source" data-prs-src="craft" aria-pressed="false">
           <span class="prs-source-img">
             {%- if section.settings.craft_image != blank -%}
-              {{ section.settings.craft_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: 'Handheld craft press' }}
+              {{ section.settings.craft_image | image_url: width: 300 | image_tag: widths: '150, 220, 300', sizes: '220px', loading: 'lazy', alt: 'Handheld craft press' }}
             {%- else -%}
               <img src="{{ 'craft-press-real.webp' | asset_url }}" alt="Handheld craft press" loading="lazy" width="500" height="265">
             {%- endif -%}
@@ -289,7 +289,7 @@
             <div class="prs-step" {{ block.shopify_attributes }}>
               <div class="prs-step-media">
                 {%- if block.settings.image != blank -%}
-                  {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: step_alt, width: 400, height: 300 }}
+                  {{ block.settings.image | image_url: width: 800 | image_tag: widths: '400, 600, 800', sizes: '(min-width: 990px) 400px, 100vw', loading: 'lazy', alt: step_alt, width: 400, height: 300 }}
                 {%- elsif block.settings.image_asset != blank -%}
                   <img src="{{ block.settings.image_asset | strip | asset_url }}" alt="{{ step_alt }}" loading="lazy" width="400" height="300">
                 {%- else -%}

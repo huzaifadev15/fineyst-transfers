@@ -1,0 +1,26 @@
+{%- comment -%}
+  Outputs a srcset string for an image, skipping widths larger than the
+  original. Use it for <img> tags whose CSS sets width but not height, where
+  image_tag's automatic height attribute would stretch the image.
+
+  Usage:
+    <img src="{{ image | image_url: width: 1400 }}"
+         srcset="{% render 'image-srcset', image: image, widths: '360, 720, 1400' %}"
+         sizes="(min-width: 990px) 45vw, 100vw" alt="">
+{%- endcomment -%}
+{%- liquid
+  assign widths_list = widths | split: ','
+  assign srcset_out = ''
+  for w in widths_list
+    assign wn = w | strip | plus: 0
+    if wn <= image.width
+      assign src_url = image | image_url: width: wn
+      assign srcset_out = srcset_out | append: src_url | append: ' ' | append: wn | append: 'w, '
+    endif
+  endfor
+  if srcset_out == blank
+    assign src_url = image | image_url: width: image.width
+    assign srcset_out = src_url | append: ' ' | append: image.width | append: 'w, '
+  endif
+  echo srcset_out | remove_last: ', '
+-%}
