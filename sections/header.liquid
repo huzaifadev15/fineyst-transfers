@@ -267,7 +267,7 @@
         </button>
         <div class="capsule-tabs-scroll" id="capsuleTabsScroll">
           <div class="capsule-tabs-inner">
-            {%- assign tab_links = "By Size,/products/dtf-transfers|Gang Sheets,/products/uv-dtf-gang-sheet-builder|UV DTF,/products/uv-dtf-perma-stickers|Puff,/collections/puff-transfers|Glitter,/collections/glitter-transfers|Reflective,/collections/reflective-transfers|Sublimation,/collections/sublimation|Blanks,/collections/blank-apparel|Supplies,/collections/supplies" | split: "|" -%}
+            {%- assign tab_links = "By Size,/products/dtf-transfers|Gang Sheets,/products/uv-dtf-gang-sheet-builder|UV DTF,/products/uv-dtf-perma-stickers|Puff,/products/puff-transfers|Glitter,/products/glitter-transfers|Reflective,/products/reflective-transfers|Sublimation,/products/sublimation|Blanks,/products/blank-apparel|Supplies,/collections/all" | split: "|" -%}
             {%- for tab in tab_links -%}
               {%- assign tparts = tab | split: "," -%}
               <a href="{{ tparts[1] }}" class="capsule-tab{% if request.path == tparts[1] %} is-active{% endif %}"{% if request.path == tparts[1] %} aria-current="page"{% endif %}>{{ tparts[0] }}</a>
