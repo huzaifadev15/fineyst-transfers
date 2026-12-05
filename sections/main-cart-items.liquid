@@ -54,7 +54,7 @@
 
               <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
                 {%- if item.image -%}
-                  <img src="{{ item.image | image_url: width: 240 }}" alt="" width="120" height="120" loading="lazy">
+                  {{ item.image | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '120px', loading: 'lazy', alt: '', width: 120, height: 120 }}
                 {%- else -%}
                   <span class="cart-item__media-fallback"></span>
                 {%- endif -%}

@@ -51,7 +51,7 @@
           <a class="pdp-upsell-card" href="{{ upsell_product.url }}">
             <div class="pdp-upsell-media">
               {%- if upsell_product.featured_image -%}
-                {{ upsell_product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', width: 240, height: 240, alt: upsell_product.title, class: 'pdp-upsell-img' }}
+                {{ upsell_product.featured_image | image_url: width: 480 | image_tag: widths: '240, 360, 480', sizes: '240px', loading: 'lazy', width: 240, height: 240, alt: upsell_product.title, class: 'pdp-upsell-img' }}
               {%- else -%}
                 <span class="pdp-upsell-img pdp-upsell-img--empty" aria-hidden="true"></span>
               {%- endif -%}

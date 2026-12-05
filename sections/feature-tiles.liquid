@@ -13,7 +13,7 @@
           {% if block.settings.video %}
             {{ block.settings.video | video_tag: image_size: '700x', autoplay: true, loop: true, muted: true, playsinline: true, controls: false }}
           {% elsif block.settings.image %}
-            {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.caption }}
+            {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: block.settings.caption }}
           {% elsif block.settings.static_video != blank %}
             <video src="{{ block.settings.static_video | asset_url }}" autoplay loop muted playsinline></video>
           {% elsif block.settings.static_image != blank %}

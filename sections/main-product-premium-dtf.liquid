@@ -271,6 +271,7 @@
                 <img src="{{ asset | asset_url }}"
                      alt="DTF gang sheet image {{ forloop.index }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
               </div>
             {%- endfor -%}
@@ -294,8 +295,10 @@
               {%- endif -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ slide_image_src }}"
+                     {% unless slide_image_src contains '/assets/' %}srcset="{% render 'image-srcset', image: image, widths: '360, 540, 720, 900, 1100, 1400' %}"{% endunless %}
                      alt="{{ image.alt | escape }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
               </div>
             {%- endfor -%}
@@ -356,14 +359,14 @@
             <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                     data-gallery-thumb data-index="{{ forloop.index0 }}"
                     aria-label="View image {{ forloop.index }}">
-              <img src="{{ thumb_image_src }}" alt="" loading="lazy">
+              {% unless thumb_image_src contains '/assets/' %}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: '' }}{% else %}<img src="{{ thumb_image_src }}" alt="" loading="lazy">{% endunless %}
             </button>
           {%- endfor -%}
           <button class="gallery-thumb" type="button" data-gallery-thumb data-index="{{ upload_dtf_index }}" aria-label="View image {{ upload_dtf_index | plus: 1 }}">
-            <img src="{{ 'upload dtf.webp' | asset_url }}" alt="" loading="lazy">
+            <img src="{{ 'upload dtf.webp' | asset_url }}" alt="" loading="lazy" width="1254" height="1254">
           </button>
           <button class="gallery-thumb" type="button" data-gallery-thumb data-index="{{ t3_index }}" aria-label="View image {{ t3_index | plus: 1 }}">
-            <img src="{{ 't3.webp' | asset_url }}" alt="" loading="lazy">
+            <img src="{{ 't3.webp' | asset_url }}" alt="" loading="lazy" width="1254" height="1254">
           </button>
           {%- endif -%}
         </div>
@@ -388,7 +391,7 @@
               <source src="{{ section.settings.feature_video | file_url }}" type="video/mp4">
             </video>
           {% else %}
-            {{ section.settings.feature_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: 'See VIVID AF in action' }}
+            {{ section.settings.feature_image | image_url: width: 900 | image_tag: widths: '450, 675, 900', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: 'See VIVID AF in action' }}
           {% endif %}
         </a>
       {% endif %}

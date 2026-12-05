@@ -64,7 +64,7 @@ BRANDS::bella-canvas|Bella + Canvas~big-accessories|Big Accessories~champion|Cha
               <a class="fa-card" href="/collections/{{ item_handle }}" data-fa-card data-fa-name="{{ item_label | downcase | escape }}" data-fa-category="{{ group_label | downcase | escape }}">
                 <div class="fa-card-media">
                   {%- if item_image != blank -%}
-                    <img src="{{ item_image | image_url: width: 600 }}" alt="{{ item_label | escape }}" width="{{ item_image.width }}" height="{{ item_image.height }}" loading="lazy">
+                    {{ item_image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width: 901px) 25vw, (min-width: 601px) 33vw, 50vw', loading: 'lazy', alt: item_label }}
                   {%- else -%}
                     <div class="fa-placeholder" aria-hidden="true">
                       <svg width="54" height="54" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m24 12 8 5 8-5 11 7-6 12-7-3v25H26V28l-7 3-6-12 11-7Z"/><path d="M24 12c2 5 5 7 8 7s6-2 8-7"/></svg>

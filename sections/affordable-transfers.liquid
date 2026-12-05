@@ -401,16 +401,14 @@
               <figure class="patch-card-fig">
                 <span class="patch-badge">{{ section.settings.badge | default: 'No minimum' }}</span>
                 {%- if block.settings.image != blank -%}
-                  {{ block.settings.image | image_url: width: 700, height: 700, crop: 'center' | image_tag: loading: 'lazy', width: 225, height: 225, alt: block.settings.title }}
+                  {{ block.settings.image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', width: 225, height: 225, alt: block.settings.title }}
                 {%- elsif block.settings.fallback_asset != blank -%}
                   <img src="{{ block.settings.fallback_asset | strip | asset_url }}"
                        alt="{{ block.settings.title | escape }}"
                        width="225" height="225" loading="lazy">
                 {%- elsif transfer_product.featured_image != blank -%}
-                  <img
-                    src="{{ transfer_product.featured_image | image_url: width: 700, height: 700, crop: 'center' }}"
-                    alt="{{ transfer_product.featured_image.alt | default: block.settings.title | escape }}"
-                    width="225" height="225" loading="lazy">
+                  {%- assign patch_alt = transfer_product.featured_image.alt | default: block.settings.title -%}
+                  {{ transfer_product.featured_image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', width: 225, height: 225, alt: patch_alt }}
                 {%- endif -%}
               </figure>
               <div class="patch-card-body">
@@ -445,10 +443,8 @@
                      alt="{{ parts[0] | escape }}"
                      width="225" height="225" loading="lazy">
               {%- elsif transfer_image != blank -%}
-                <img
-                  src="{{ transfer_image | image_url: width: 700, height: 700, crop: 'center' }}"
-                  alt="{{ transfer_image.alt | default: parts[0] | escape }}"
-                  width="225" height="225" loading="lazy">
+                {%- assign patch_alt = transfer_image.alt | default: parts[0] -%}
+                {{ transfer_image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', width: 225, height: 225, alt: patch_alt }}
               {%- endif -%}
             </figure>
             <div class="patch-card-body">

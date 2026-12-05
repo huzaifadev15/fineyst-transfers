@@ -108,6 +108,7 @@
                 <img src="{{ asset | asset_url }}"
                      alt="DTF transfer image {{ forloop.index }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
               </div>
             {%- endfor -%}
@@ -115,8 +116,10 @@
             {%- for image in product.images -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ image | image_url: width: 1400 }}"
+                     srcset="{% render 'image-srcset', image: image, widths: '360, 540, 720, 900, 1100, 1400' %}"
                      alt="{{ image.alt | escape }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
               </div>
             {%- endfor -%}
@@ -147,7 +150,7 @@
               <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                       data-gallery-thumb data-index="{{ forloop.index0 }}"
                       aria-label="View image {{ forloop.index }}">
-                <img src="{{ image | image_url: width: 200 }}" alt="" loading="lazy">
+                {{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: '' }}
               </button>
             {%- endfor -%}
           {%- endif -%}
@@ -174,7 +177,7 @@
               <source src="{{ section.settings.feature_video | file_url }}" type="video/mp4">
             </video>
           {% else %}
-            {{ section.settings.feature_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: 'See VIVID AF in action' }}
+            {{ section.settings.feature_image | image_url: width: 900 | image_tag: widths: '450, 675, 900', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: 'See VIVID AF in action' }}
           {% endif %}
         </a>
       {% endif %}
@@ -647,6 +650,7 @@
     <img
       src="{{ 'payment.webp' | asset_url }}"
       alt="Shop Pay, Afterpay, Klarna, Sezzle and Affirm"
+      width="1253" height="80"
       loading="lazy"
       class="pdp-bnpl-image"
       onerror="this.onerror=null;this.src='{{ 'payment-methods.webp' | asset_url }}';"

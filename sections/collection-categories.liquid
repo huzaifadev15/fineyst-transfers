@@ -54,7 +54,7 @@
         <a href="{{ col.url | default: block.settings.link }}" class="bcg-card" {{ block.shopify_attributes }}>
           <span class="bcg-card-bg">
             {%- if card_image -%}
-              {{ card_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: card_title, class: 'bcg-card-img' }}
+              {{ card_image | image_url: width: 400 | image_tag: widths: '150, 200, 300, 400', sizes: '(min-width: 990px) 16vw, (min-width: 750px) 25vw, 50vw', loading: 'lazy', alt: card_title, class: 'bcg-card-img' }}
             {%- endif -%}
           </span>
           <span class="bcg-card-label">

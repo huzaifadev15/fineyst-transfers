@@ -7,7 +7,7 @@
 <section class="partner-banner"{% if section.settings.static_bg != blank %} style="background-image: linear-gradient(rgba(6,40,27,0.86), rgba(6,40,27,0.86)), url('{{ section.settings.static_bg | strip | asset_url }}');"{% endif %}>
   <div class="partner-banner-inner">
     {%- if section.settings.logo != blank -%}
-      <img class="partner-banner-logo" src="{{ section.settings.logo | image_url: width: 160 }}" alt="{{ section.settings.text | escape }}" loading="lazy" width="72" height="72">
+      {{ section.settings.logo | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '72px', loading: 'lazy', alt: section.settings.text, width: 72, height: 72, class: 'partner-banner-logo' }}
     {%- elsif section.settings.static_logo != blank -%}
       <img class="partner-banner-logo" src="{{ section.settings.static_logo | strip | asset_url }}" alt="{{ section.settings.text | escape }}" loading="lazy" width="72" height="72">
     {%- endif -%}
