@@ -214,7 +214,7 @@
         "transfer-by-size": {
           "type": "transfer_type",
           "settings": {
-            "fallback_asset": "dtf-transfer-by-size.png",
+            "fallback_asset": "dtf-transfer-by-size.webp",
             "title": "DTF TRANSFERS BY SIZE",
             "product_handle": "dtf-transfers",
             "price_note": "$0.02 per sq. in.",
@@ -244,7 +244,7 @@
         "transfer-puff": {
           "type": "transfer_type",
           "settings": {
-            "fallback_asset": "puff-print.png",
+            "fallback_asset": "puff-print.webp",
             "title": "PUFF TRANSFERS",
             "product_handle": "puff-transfers",
             "price_note": "$0.09 per sq. in.",
