@@ -227,7 +227,7 @@
             {%- for asset in custom_gallery_assets -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ asset | asset_url }}"
-                     alt="Gang sheet image {{ forloop.index }}"
+                     alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                      {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
@@ -238,7 +238,7 @@
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ image | image_url: width: 1400 }}"
                      srcset="{% render 'image-srcset', image: image, widths: '360, 540, 720, 900, 1100, 1400' %}"
-                     alt="{{ image.alt | escape }}"
+                     alt="{%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{{ img_alt | escape }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                      {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
@@ -263,7 +263,7 @@
               <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                       data-gallery-thumb data-index="{{ forloop.index0 }}"
                       aria-label="View image {{ forloop.index }}">
-                <img src="{{ asset | asset_url }}" alt="" loading="lazy">
+                <img src="{{ asset | asset_url }}" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
               </button>
             {%- endfor -%}
           {%- else -%}
@@ -271,7 +271,7 @@
               <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                       data-gallery-thumb data-index="{{ forloop.index0 }}"
                       aria-label="View image {{ forloop.index }}">
-                {{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: '' }}
+                {%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: img_alt }}
               </button>
             {%- endfor -%}
           {%- endif -%}

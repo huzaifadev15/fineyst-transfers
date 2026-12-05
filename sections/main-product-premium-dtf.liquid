@@ -269,7 +269,7 @@
             {%- for asset in custom_gallery_assets -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ asset | asset_url }}"
-                     alt="DTF gang sheet image {{ forloop.index }}"
+                     alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                      {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
@@ -296,7 +296,7 @@
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ slide_image_src }}"
                      {% unless slide_image_src contains '/assets/' %}srcset="{% render 'image-srcset', image: image, widths: '360, 540, 720, 900, 1100, 1400' %}"{% endunless %}
-                     alt="{{ image.alt | escape }}"
+                     alt="{%- if slide_image_src contains '/assets/' -%}{%- assign slide_file = slide_image_src | split: '/' | last | split: '?' | first | url_decode -%}{%- capture img_alt -%}{% render 'asset-alt', file: slide_file, fallback: product.title %}{%- endcapture -%}{%- else -%}{%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{%- endif -%}{{ img_alt | escape }}"
                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                      {% if forloop.first %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 990px) 45vw, 100vw">
@@ -306,13 +306,13 @@
             {%- assign t3_index = image_count | plus: 1 -%}
             <div class="gallery-slide" data-gallery-slide>
               <img src="{{ 'upload dtf.webp' | asset_url }}"
-                   alt="DTF gang sheet upload"
+                   alt="{% render 'asset-alt', file: 'upload dtf.webp', fallback: 'DTF gang sheet upload' %}"
                    loading="lazy"
                    sizes="(min-width: 990px) 45vw, 100vw">
             </div>
             <div class="gallery-slide" data-gallery-slide>
               <img src="{{ 't3.webp' | asset_url }}"
-                   alt="DTF transfer print"
+                   alt="{% render 'asset-alt', file: 't3.webp', fallback: 'DTF transfer print' %}"
                    loading="lazy"
                    sizes="(min-width: 990px) 45vw, 100vw">
             </div>
@@ -335,7 +335,7 @@
               <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                       data-gallery-thumb data-index="{{ forloop.index0 }}"
                       aria-label="View image {{ forloop.index }}">
-                <img src="{{ asset | asset_url }}" alt="" loading="lazy">
+                <img src="{{ asset | asset_url }}" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
               </button>
             {%- endfor -%}
           {%- else -%}
@@ -359,14 +359,14 @@
             <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                     data-gallery-thumb data-index="{{ forloop.index0 }}"
                     aria-label="View image {{ forloop.index }}">
-              {% unless thumb_image_src contains '/assets/' %}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: '' }}{% else %}<img src="{{ thumb_image_src }}" alt="" loading="lazy">{% endunless %}
+              {% unless thumb_image_src contains '/assets/' %}{%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: img_alt }}{% else %}{%- assign thumb_file = thumb_image_src | split: '/' | last | split: '?' | first | url_decode -%}<img src="{{ thumb_image_src }}" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: thumb_file, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">{% endunless %}
             </button>
           {%- endfor -%}
           <button class="gallery-thumb" type="button" data-gallery-thumb data-index="{{ upload_dtf_index }}" aria-label="View image {{ upload_dtf_index | plus: 1 }}">
-            <img src="{{ 'upload dtf.webp' | asset_url }}" alt="" loading="lazy" width="1254" height="1254">
+            <img src="{{ 'upload dtf.webp' | asset_url }}" alt="{% render 'asset-alt', file: 'upload dtf.webp', fallback: 'DTF gang sheet upload' %}" loading="lazy" width="1254" height="1254">
           </button>
           <button class="gallery-thumb" type="button" data-gallery-thumb data-index="{{ t3_index }}" aria-label="View image {{ t3_index | plus: 1 }}">
-            <img src="{{ 't3.webp' | asset_url }}" alt="" loading="lazy" width="1254" height="1254">
+            <img src="{{ 't3.webp' | asset_url }}" alt="{% render 'asset-alt', file: 't3.webp', fallback: 'DTF transfer print' %}" loading="lazy" width="1254" height="1254">
           </button>
           {%- endif -%}
         </div>

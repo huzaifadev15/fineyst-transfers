@@ -290,7 +290,9 @@ rather than hard-coded. {%- endcomment -%}
             {%- for image in product.images -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 {%- liquid
-                  assign img_alt = image.alt | default: product.title
+                  capture img_alt
+                    render 'product-image-alt', image: image, product: product
+                  endcapture
                   if forloop.first
                     assign img_loading = 'eager'
                     assign img_priority = 'high'
@@ -320,7 +322,7 @@ rather than hard-coded. {%- endcomment -%}
             <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                     data-gallery-thumb data-index="{{ forloop.index0 }}"
                     aria-label="View image {{ forloop.index }}">
-              {{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: '' }}
+              {%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: img_alt }}
             </button>
           {%- endfor -%}
         </div>
@@ -533,9 +535,9 @@ rather than hard-coded. {%- endcomment -%}
               </div>
             </div>
             {%- if section.settings.dtf_image -%}
-              <img class="pdp-dtf-img" src="{{ section.settings.dtf_image | image_url: width: 600 }}" srcset="{% render 'image-srcset', image: section.settings.dtf_image, widths: '320, 480, 600' %}" sizes="320px" alt="" loading="lazy">
+              <img class="pdp-dtf-img" src="{{ section.settings.dtf_image | image_url: width: 600 }}" srcset="{% render 'image-srcset', image: section.settings.dtf_image, widths: '320, 480, 600' %}" sizes="320px" alt="{{ section.settings.dtf_image.alt | default: section.settings.dtf_heading | default: 'Add DTF Transfers to your order' | escape }}" loading="lazy">
             {%- elsif section.settings.dtf_static_image != blank -%}
-              <img class="pdp-dtf-img" src="{{ section.settings.dtf_static_image | strip | asset_url }}" alt="" loading="lazy">
+              <img class="pdp-dtf-img" src="{{ section.settings.dtf_static_image | strip | asset_url }}" alt="{%- assign alt_fallback = section.settings.dtf_heading | default: 'Add DTF Transfers to your order' -%}{%- capture asset_alt -%}{% render 'asset-alt', file: section.settings.dtf_static_image, fallback: alt_fallback %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
             {%- endif -%}
           </div>
         </div>
@@ -653,9 +655,9 @@ rather than hard-coded. {%- endcomment -%}
           {%- endif -%}
         </div>
         {%- if section.settings.promo_image -%}
-          <img class="pdp-promo-img" src="{{ section.settings.promo_image | image_url: width: 1200 }}" srcset="{% render 'image-srcset', image: section.settings.promo_image, widths: '400, 600, 800, 1200' %}" sizes="(min-width: 990px) 600px, 100vw" alt="" loading="lazy">
+          <img class="pdp-promo-img" src="{{ section.settings.promo_image | image_url: width: 1200 }}" srcset="{% render 'image-srcset', image: section.settings.promo_image, widths: '400, 600, 800, 1200' %}" sizes="(min-width: 990px) 600px, 100vw" alt="{{ section.settings.promo_image.alt | default: section.settings.promo_heading | default: 'Fineyst Transfers promotion' | escape }}" loading="lazy">
         {%- elsif section.settings.promo_static_image != blank -%}
-          <img class="pdp-promo-img" src="{{ section.settings.promo_static_image | strip | asset_url }}" alt="" loading="lazy">
+          <img class="pdp-promo-img" src="{{ section.settings.promo_static_image | strip | asset_url }}" alt="{%- assign alt_fallback = section.settings.promo_heading | default: 'Fineyst Transfers promotion' -%}{%- capture asset_alt -%}{% render 'asset-alt', file: section.settings.promo_static_image, fallback: alt_fallback %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
         {%- endif -%}
       </div>
     </div>
@@ -933,7 +935,7 @@ rather than hard-coded. {%- endcomment -%}
             colors = Object.keys(seen).length;
           }
           return '<a class="pdp-rec-card" href="' + p.url + '">' +
-            (img ? '<img src="' + img + '" alt="" loading="lazy">' : '') +
+            (img ? '<img src="' + img + '" alt="' + escapeHtml(p.title) + '" loading="lazy">' : '') +
             '<div class="pdp-rec-body">' +
               (colors > 1 ? '<div class="pdp-rec-colors">' + colors + ' colors</div>' : '') +
               '<div class="pdp-rec-lbl">Starting at</div>' +

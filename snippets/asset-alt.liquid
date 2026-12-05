@@ -1,0 +1,73 @@
+{%- comment -%}
+  Outputs plain-text (unescaped) alt text for theme asset images, keyed on the
+  file name. Unknown files fall back to the `fallback` parameter.
+  Escape it at the point of use: alt="{{ x | escape }}" or image_tag alt: x.
+
+  Usage:
+    {%- capture a -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign asset_file = file | strip
+  case asset_file
+    when 't1.webp'
+      echo 'DTF transfer prints with Stay Cool, Dream Big, Game On and Explore More designs'
+    when 't2.webp'
+      echo 'Uploading designs to the Fineyst gang sheet builder on a laptop'
+    when 't3.webp'
+      echo 'Roll of DTF gang sheet film printed with Fineyst logo designs'
+    when 't11.webp'
+      echo 'Pacific State and Dream Big DTF transfers pressed on blue and black T-shirts'
+    when 't15.webp'
+      echo 'Printed DTF gang sheet roll built from print-ready PNG, AI and PDF files'
+    when 'upload dtf.webp'
+      echo 'Full-color DTF transfers with USA, dog and mountain designs'
+    when 'dtf images 1.webp'
+      echo 'USA Print Co. DTF transfers shown on a T-shirt, mug and trucker cap'
+    when 'dtf images 2.webp'
+      echo 'Three people wearing sweatshirts and a jacket printed with USA Outfitters DTF transfers'
+    when 'dtf image 3.webp'
+      echo 'Colorful logo DTF transfers on a T-shirt, water bottle, trucker cap and mug'
+    when 'dtf image 4.webp'
+      echo 'Peeling the film off a Vibrant Prints tiger DTF transfer on a black T-shirt'
+    when 'dtf upload 1.webp'
+      echo 'Building a gang sheet on a laptop and peeling a DTF transfer off a black T-shirt'
+    when 'dtf upload 2.webp'
+      echo 'Fineyst gang sheet software and an astronaut DTF transfer being peeled off a black T-shirt'
+    when 'uv img.jpg'
+      echo 'Applying a floral UV DTF sticker to a teal tumbler'
+    when 'uv img1.webp'
+      echo 'Black-and-white skull and crown design with lilies'
+    when 'uv img 2.webp'
+      echo 'Row of white water bottles with personalized names and UV DTF logos'
+    when 'uv img3.webp'
+      echo 'UV DTF customer appreciation label on a clear shot glass'
+    when 'uv img4.webp'
+      echo 'Brew Vibe Cafe UV DTF logo on a white tumbler'
+    when 'uv img5.webp'
+      echo 'Positive Vibes Only UV DTF design on a white mug'
+    when 'cr img1.webp'
+      echo 'Customer holding up a Cozy Season pumpkin T-shirt'
+    when 'cr img2.webp'
+      echo 'Customer giving a thumbs-up with a Camp Life T-shirt'
+    when 'cr img3.webp'
+      echo 'Pressing a transfer onto a black T-shirt with a heat press'
+    when 'cr img4.webp'
+      echo 'Peeling a mountain sunset DTF transfer off a black T-shirt at a heat press'
+    when 'cr img5.webp'
+      echo 'Pressing a T-shirt with a heat press in a print shop'
+    when 'cr img6.webp'
+      echo 'Customer holding a pink Good Vibes sweatshirt'
+    when 'cr img7.webp'
+      echo 'Peeling the film off an Explore mountain DTF transfer on a navy T-shirt'
+    when 'hero img2.webp'
+      echo 'Two neon yellow T-shirts printed with the Fineyst logo'
+    when 'hero img4.webp'
+      echo 'Stack of printed T-shirts next to a heat press and a Fineyst quality promise sign'
+    when 'upload-image.webp'
+      echo 'Climb mountain DTF transfers next to a red T-shirt printed with the same design'
+    when 'PrinthousePromo1.jpg'
+      echo 'T-shirts, hoodies, caps and a tote bag with Your Design Here print areas'
+    else
+      echo fallback
+  endcase
+-%}
