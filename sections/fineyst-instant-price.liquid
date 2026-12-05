@@ -1,5 +1,5 @@
 <section class="fx-wrap" data-fx data-section-id="{{ section.id }}"
-  data-dtf-rate="{{ section.settings.dtf_rate | escape }}" data-dtf-min="{{ section.settings.dtf_min | escape }}" data-dtf-url="{{ section.settings.dtf_url | default: '/collections/dtf-transfers-by-size' | escape }}" data-dtf-presets="{{ section.settings.dtf_presets | escape }}"
+  data-dtf-rate="{{ section.settings.dtf_rate | escape }}" data-dtf-min="{{ section.settings.dtf_min | escape }}" data-dtf-url="{{ section.settings.dtf_url | default: '/products/dtf-transfers' | escape }}" data-dtf-presets="{{ section.settings.dtf_presets | escape }}"
   data-uv-rate="{{ section.settings.uv_rate | escape }}" data-uv-min="{{ section.settings.uv_min | escape }}" data-uv-url="{{ section.settings.uv_url | default: '/collections/uv-dtf-transfers' | escape }}" data-uv-presets="{{ section.settings.uv_presets | escape }}"
   data-gang-rate="{{ section.settings.gang_rate | escape }}" data-gang-min="{{ section.settings.gang_min | escape }}" data-gang-url="{{ section.settings.gang_url | default: '/pages/gang-sheet-builder' | escape }}"
   data-uvgang-rate="{{ section.settings.uvgang_rate | escape }}" data-uvgang-min="{{ section.settings.uvgang_min | escape }}" data-uvgang-url="{{ section.settings.uvgang_url | default: '/pages/uv-gang-sheet-builder' | escape }}"
@@ -8,7 +8,7 @@
 
 <style>
   .fx-wrap{--green:{{ section.settings.primary_color }};--lime:{{ section.settings.accent_color }};--tint:#eef7ee;--tint2:#e3f1e5;--page:#f6f7f9;--line:#e1e8e3;--mut:#6b7a73;
-    font-family:inherit,system-ui,sans-serif;background:var(--page);color:var(--green);padding:56px 20px}
+    font-family:inherit,system-ui,sans-serif;background:var(--page);color:var(--green);padding: 25px 20px 56px;}
   .fx-wrap *{box-sizing:border-box}
   .fx-head{text-align:center;max-width:620px;margin:0 auto 28px}
 
@@ -55,7 +55,7 @@
 
   /* ---- Mobile: inputs -> price -> popular sizes ---- */
   @media(max-width:820px){
-    .fx-wrap{padding:36px 14px}
+    .fx-wrap{padding:20px 14px 36px}
     .fx-head{margin-bottom:20px}
     .fx-head p{font-size:13px}
     .fx-card{grid-template-columns:1fr;grid-template-areas:"ctrl" "res" "pop";grid-template-rows:auto;padding:16px;border-radius:14px;row-gap:16px}
@@ -126,7 +126,7 @@
     <div class="fx-line"><span>Rate</span><b data-rate>—</b></div>
     <div class="fx-line"><span>Per piece</span><b data-per>—</b></div>
     <p class="fx-note">{{ section.settings.disclaimer | escape }}</p>
-    <a class="fx-cta" data-go href="{{ section.settings.dtf_url | default: 'products/dtf-transfers' | escape }}">Order this size</a>
+    <a class="fx-cta" data-go href="{{ section.settings.dtf_url | default: '/products/dtf-transfers' | escape }}">Order this size</a>
   </aside>
 </div>
 
