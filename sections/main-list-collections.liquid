@@ -1,0 +1,51 @@
+{%- comment -%}
+  /collections listing. Reproduces the markup of Shopify's built-in fallback page
+  (#collections-listing / #pagination, unstyled) so the page looks the same, but with
+  SEO-safe pagination: page 1 is linked without ?page=1, and every link is a real <a>
+  pointing to an existing page (paginate.parts only contains real pages).
+{%- endcomment -%}
+<div id="collections-listing">
+  <h2>{{ section.settings.heading }}</h2>
+
+  {%- paginate collections by section.settings.per_page -%}
+    <ul>
+      {%- for collection in collections %}
+        <li class="{{ collection.handle }}-collection">
+        <strong><a href="{{ collection.url }}">{{ collection.title }}</a></strong>
+        <small class="hint">products</small>
+        </li>
+      {%- endfor %}
+    </ul>
+
+    {%- if paginate.pages > 1 %}
+    <div id="pagination">
+      {%- if paginate.previous -%}
+        <span class="prev"><a href="{% if paginate.current_page == 2 %}{{ paginate.previous.url | split: '?' | first }}{% else %}{{ paginate.previous.url }}{% endif %}" title="">&laquo; Previous</a></span>{{ ' ' }}
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}
+          <span class="page"><a href="{% if part.title == 1 %}{{ part.url | split: '?' | first }}{% else %}{{ part.url }}{% endif %}" title="">{{ part.title }}</a></span>
+        {%- elsif part.title == paginate.current_page -%}
+          <span class="page current">{{ part.title }}</span>
+        {%- else -%}
+          <span class="deco">{{ part.title }}</span>
+        {%- endif -%}
+        {{ ' ' }}
+      {%- endfor -%}
+      {%- if paginate.next -%}
+        <span class="next"><a href="{{ paginate.next.url }}" title="">Next &raquo;</a></span>
+      {%- endif -%}
+    </div>
+    {%- endif %}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Product Collections" },
+    { "type": "range", "id": "per_page", "label": "Collections per page", "min": 10, "max": 50, "step": 5, "default": 10 }
+  ]
+}
+{% endschema %}
