@@ -235,7 +235,7 @@
           "type": "row",
           "settings": {
             "label": "Pressing Guide",
-            "body": "<p>Need help applying DTF names and numbers to jerseys or team apparel?</p><p>View our pressing guide for garment preparation, transfer positioning, heat press application, and product-specific recommendations.</p><p><strong>Link:</strong> <a href=\"https://hjpvga-ub.myshopify.com/pages/pressing-instructions\" title=\"https://hjpvga-ub.myshopify.com/pages/pressing-instructions\">View Pressing Instructions</a></p>"
+            "body": "<p>Need help applying DTF names and numbers to jerseys or team apparel?</p><p>View our pressing guide for garment preparation, transfer positioning, heat press application, and product-specific recommendations.</p><p><strong>Link:</strong> <a href=\"/pages/pressing-instructions\" title=\"View Pressing Instructions\">View Pressing Instructions</a></p>"
           }
         },
         "d7": {
