@@ -3,12 +3,9 @@
 {%- assign column_three_blocks = section.blocks | where: 'type', 'column_3' -%}
 {%- assign mobile_images = column_one_blocks | concat: column_two_blocks | concat: column_three_blocks -%}
 {%- assign title_words = section.settings.title | split: ' ' -%}
-{%- assign hero_sub = section.settings.subtitle | default: 'No Minimums, Ready to Press, Shipped in 24 Hours' -%}
+{%- assign hero_sub = section.settings.subtitle | default: '9-color prints with bright whites, no minimums and no setup fees. Printed and shipped in 24 hours.' -%}
 {%- assign hero_hl = section.settings.highlight_word | strip -%}
 {%- assign hero_title_accent = section.settings.title_accent_word | downcase -%}
-{%- assign hero_rotating_words_text = section.settings.rotating_words | default: 'Businesses, Brands, Customers, Creators' -%}
-{%- assign hero_rotating_words = hero_rotating_words_text | split: ',' -%}
-{%- assign hero_first_rotating_word = hero_rotating_words.first | strip -%}
 
 <section class="hero-section" aria-labelledby="hero-heading-{{ section.id }}">
   <div class="hero-bg-wrap">
@@ -29,9 +26,16 @@
                   <span{% if title_word_lower == hero_title_accent %} class="hero-title-accent"{% endif %}>{{- word | escape -}}</span>{%- unless forloop.last -%}&nbsp;{% endunless %}
                 {%- endfor -%}
               </span>
+              {%- if section.settings.title_line_2 != blank -%}
               <span class="hero-title-line hero-title-trust-line">
-                {{- section.settings.trust_line_prefix | default: 'Trusted by' | escape -}}&nbsp;<span class="hero-title-accent hero-title-rotating-word" data-hero-rotator data-words="{{ hero_rotating_words_text | escape }}">{{ hero_first_rotating_word | escape }}</span>
+                <span class="hero-title-accent">{{ section.settings.title_line_2 | escape }}</span>
               </span>
+              {%- endif -%}
+              {%- if section.settings.title_line_3 != blank -%}
+              <span class="hero-title-line hero-title-trust-line">
+                <span class="hero-title-accent">{{ section.settings.title_line_3 | escape }}</span>
+              </span>
+              {%- endif -%}
             </h1>
             <div class="hero-subtitle">
               {%- if hero_hl != blank and hero_sub contains hero_hl -%}
@@ -41,6 +45,9 @@
                 {{- hero_sub | escape -}}
               {%- endif -%}
             </div>
+            {%- if section.settings.rating_text != blank -%}
+              <p class="hero-rating"><a href="{{ section.settings.rating_link | default: '/pages/reviews' | escape }}">{{ section.settings.rating_text | escape }}</a></p>
+            {%- endif -%}
           </header>
 
           {%- if section.settings.description != blank -%}
@@ -71,7 +78,19 @@
                 </span>
               </a>
             {%- endif -%}
+            {%- if section.settings.show_tertiary_button and section.settings.tertiary_label != blank -%}
+              <a href="{{ section.settings.tertiary_link | default: '/pages/pressing-instructions' | escape }}" class="hero-btn hero-btn--secondary">
+                <span class="hero-btn-inner">
+                  {{ section.settings.tertiary_label | escape }}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hero-btn-arrow" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+            {%- endif -%}
           </nav>
+
+          {%- if section.settings.press_link_text != blank -%}
+            <p class="hero-guarantee"><a href="{{ section.settings.press_link | default: '/pages/pressing-instructions' | escape }}">{{ section.settings.press_link_text | escape }}</a></p>
+          {%- endif -%}
 
           {%- if section.settings.show_badges -%}
             <div class="hero-badges">
@@ -387,40 +406,56 @@
   #shopify-section-{{ section.id }} .hero-btn-arrow { transition: transform .2s ease; }
   #shopify-section-{{ section.id }} .hero-btn-arrow--mobile { display: none; }
   #shopify-section-{{ section.id }} .hero-btn--secondary:hover .hero-btn-arrow { transform: translateX(3px); }
+  #shopify-section-{{ section.id }} .hero-title-trust-line { white-space: normal; }
+  #shopify-section-{{ section.id }} .hero-rating { margin: 12px 0 0; font-size: 15px; font-weight: 600; color: var(--hero-subtitle-color) !important; }
+  #shopify-section-{{ section.id }} .hero-rating a { color: inherit; -webkit-text-fill-color: currentColor; text-decoration: none; }
+  #shopify-section-{{ section.id }} .hero-rating a:hover { text-decoration: underline; text-decoration-color: var(--hero-lime); text-underline-offset: 3px; }
+  #shopify-section-{{ section.id }} .hero-guarantee { max-width: 520px; margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--hero-description) !important; }
+  #shopify-section-{{ section.id }} .hero-guarantee a { color: inherit; -webkit-text-fill-color: currentColor; text-decoration: underline; text-decoration-color: var(--hero-lime); text-underline-offset: 3px; }
+  /* Badges: one row on desktop (4 badges ≈ 578-614px; text column ≈ 586px at 1200px, 629px at 1280px, 669px at 1440px), 2-column grid below 1200px. */
   #shopify-section-{{ section.id }} .hero-badges {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 12px 0;
+    gap: 12px;
     margin-top: 20px;
   }
   #shopify-section-{{ section.id }} .badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
     color: var(--hero-badge-text) !important;
-    font-size: 13px;
+    font-size: clamp(11.5px, 0.9vw, 12.5px);
     font-weight: 600;
-    padding-right: 18px;
+    line-height: 1.2;
+    white-space: nowrap;
   }
-  #shopify-section-{{ section.id }} .hero-badges .badge + .badge {
-    border-left: 1px solid color-mix(in srgb, var(--hero-badge-divider) 25%, transparent);
-    padding-left: 16px;
-  }
-  #shopify-section-{{ section.id }} .hero-badges .badge:first-child { padding-left: 0; }
-  #shopify-section-{{ section.id }} .hero-badges .badge:last-child { padding-right: 0; }
   #shopify-section-{{ section.id }} .badge-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 38px;
-    width: 38px;
-    height: 38px;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: var(--hero-badge-icon-bg);
     color: var(--hero-badge-icon-color);
   }
-  #shopify-section-{{ section.id }} .badge-icon svg { width: 20px; height: 20px; }
+  #shopify-section-{{ section.id }} .badge-icon svg { width: 15px; height: 15px; }
+  @media (max-width: 1199px) {
+    #shopify-section-{{ section.id }} .hero-badges {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+      width: 100%;
+      max-width: 440px;
+    }
+    #shopify-section-{{ section.id }} .badge { min-width: 0; font-size: 12px; }
+  }
   #shopify-section-{{ section.id }} .hero-right {
     position: relative;
     min-width: 0;
@@ -508,30 +543,13 @@
     #shopify-section-{{ section.id }} .hero-btn { width: 100%; max-width: none; min-height: 54px; padding: 14px 18px; border-radius: 12px; font-size: 16px; }
     #shopify-section-{{ section.id }} .hero-btn-arrow--mobile { display: block; }
     #shopify-section-{{ section.id }} .hero-badges {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      max-width: none;
     }
-    #shopify-section-{{ section.id }} .badge {
-      min-width: 0;
-      max-width: 100%;
-      margin: 0;
-      padding: 0 8px;
-      font-size: 10px;
-      line-height: 1.35;
-      white-space: normal;
-      overflow-wrap: normal;
-    }
-    #shopify-section-{{ section.id }} .hero-badges .badge + .badge {
-      border-left: 1px solid color-mix(in srgb, var(--hero-badge-divider) 20%, transparent);
-      padding-left: 10px;
-    }
-    #shopify-section-{{ section.id }} .hero-badges .badge:first-child {
-      padding-left: 0;
-    }
-    #shopify-section-{{ section.id }} .badge-icon { flex-basis: 34px; width: 34px; height: 34px; }
-    #shopify-section-{{ section.id }} .badge-icon svg { width: 18px; height: 18px; }
+    #shopify-section-{{ section.id }} .badge { gap: 6px; font-size: 11.5px; }
+    #shopify-section-{{ section.id }} .badge-icon { flex-basis: 26px; width: 26px; height: 26px; }
+    #shopify-section-{{ section.id }} .badge-icon svg { width: 15px; height: 15px; }
     #shopify-section-{{ section.id }} .hero-mobile-media {
       display: block;
       width: 100%;
@@ -599,18 +617,27 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "PREMIUM CUSTOM TRANSFERS" },
     { "type": "color", "id": "eyebrow_color", "label": "Eyebrow text color", "default": "#182C27" },
-    { "type": "text", "id": "title", "label": "Title", "info": "Main heading line.", "default": "Custom DTF Transfers" },
+    { "type": "text", "id": "title", "label": "Title", "info": "Main heading line.", "default": "Custom DTF Transfers," },
     { "type": "text", "id": "title_accent_word", "label": "Accent title word", "default": "Transfers" },
-    { "type": "text", "id": "trust_line_prefix", "label": "Rotating headline prefix", "default": "Trusted by" },
-    { "type": "text", "id": "rotating_words", "label": "Rotating headline words", "info": "Comma-separated words; changes every 2 seconds.", "default": "Businesses, Brands, Customers, Creators" },
-    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "No Minimums, Ready to Press, Shipped in 24 Hours" },
-    { "type": "text", "id": "highlight_word", "label": "Subtitle highlight word", "info": "Subtitle ka exact matching text lime highlight hoga.", "default": "24 Hours" },
+    { "type": "text", "id": "title_line_2", "label": "Title line 2", "info": "Second line of the heading, shown in the accent color.", "default": "Ready to Press or" },
+    { "type": "text", "id": "title_line_3", "label": "Title line 3", "info": "Third line of the heading, shown in the accent color.", "default": "Pressed for You" },
+    { "type": "text", "id": "trust_line_prefix", "label": "Rotating headline prefix (no longer used)", "default": "Trusted by" },
+    { "type": "text", "id": "rotating_words", "label": "Rotating headline words (no longer used)", "default": "Businesses, Brands, Customers, Creators" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "9-color prints with bright whites, no minimums and no setup fees. Printed and shipped in 24 hours." },
+    { "type": "text", "id": "highlight_word", "label": "Subtitle highlight word", "info": "Subtitle ka exact matching text lime highlight hoga.", "default": "24 hours" },
+    { "type": "text", "id": "rating_text", "label": "Rating line", "default": "★★★★★ 4.9 from 1,582 reviews" },
+    { "type": "url", "id": "rating_link", "label": "Rating line link" },
     { "type": "textarea", "id": "description", "label": "Description", "default": "Vibrant, durable direct-to-film transfers for shirts, hoodies, hats, and more. No setup fees, no order minimums, full-color detail every time." },
     { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Order Transfers by Size" },
     { "type": "url", "id": "primary_link", "label": "Primary button link" },
     { "type": "checkbox", "id": "show_secondary_button", "label": "Show secondary button", "default": true },
     { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Build a Gang Sheet" },
     { "type": "url", "id": "secondary_link", "label": "Secondary button link" },
+    { "type": "checkbox", "id": "show_tertiary_button", "label": "Show third button", "default": false },
+    { "type": "text", "id": "tertiary_label", "label": "Third button label", "default": "No Heat Press? We'll Press It" },
+    { "type": "url", "id": "tertiary_link", "label": "Third button link" },
+    { "type": "text", "id": "press_link_text", "label": "Link under buttons", "default": "No heat press? We'll press it for you →" },
+    { "type": "url", "id": "press_link", "label": "Link under buttons URL", "info": "Leave empty to link to /pages/pressing-instructions." },
     { "type": "checkbox", "id": "show_badges", "label": "Show badges", "default": true },
     { "type": "checkbox", "id": "show_scroll_images", "label": "Show scrolling images", "default": true },
     { "type": "color", "id": "lime_color", "label": "Title accent and background glow", "default": "#82C341" },
@@ -640,7 +667,7 @@
     { "type": "range", "id": "description_size", "label": "Description size", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 16 }
   ],
   "blocks": [
-    { "type": "badge", "name": "Badge", "limit": 6, "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "No Minimum Orders" }, { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "check", "label": "Check" }, { "value": "layers", "label": "Layers" }, { "value": "lightning", "label": "Lightning" }, { "value": "drop", "label": "Drop" }], "default": "check" }] },
+    { "type": "badge", "name": "Badge", "limit": 6, "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "No Minimums" }, { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "check", "label": "Check" }, { "value": "layers", "label": "Layers" }, { "value": "lightning", "label": "Lightning" }, { "value": "drop", "label": "Drop" }], "default": "check" }] },
     { "type": "column_1", "name": "Column 1 image", "limit": 4, "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Image ko screen readers ke liye describe karein." }] },
     { "type": "column_2", "name": "Column 2 image", "limit": 4, "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Image ko screen readers ke liye describe karein." }] },
     { "type": "column_3", "name": "Column 3 image", "limit": 4, "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }, { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Image ko screen readers ke liye describe karein." }] }
@@ -650,9 +677,10 @@
     {
       "name": "Hero",
       "blocks": [
-        { "type": "badge", "settings": { "text": "No Minimum Orders", "icon": "layers" } },
-        { "type": "badge", "settings": { "text": "Printed & Shipped in 24 Hours", "icon": "lightning" } },
-        { "type": "badge", "settings": { "text": "100+ Wash Durability", "icon": "drop" } },
+        { "type": "badge", "settings": { "text": "No Minimums", "icon": "layers" } },
+        { "type": "badge", "settings": { "text": "Ships in 24 Hours", "icon": "lightning" } },
+        { "type": "badge", "settings": { "text": "9-Color Fineyst ULTRA", "icon": "check" } },
+        { "type": "badge", "settings": { "text": "Free Reprint Guarantee", "icon": "check" } },
         { "type": "column_1", "settings": { "image_alt": "Custom DTF transfer" } },
         { "type": "column_1", "settings": { "image_alt": "Printed apparel design" } },
         { "type": "column_1", "settings": { "image_alt": "Finished transfer print" } },

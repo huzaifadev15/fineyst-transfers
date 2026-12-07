@@ -45,7 +45,7 @@
           "type": "policy",
           "settings": {
             "title": "Shipping Costs & Promotions",
-            "content": "<p>Shipping fees, if any, are shown at checkout before payment. Charges may vary depending on your location, selected service, package dimensions, and order contents.</p><p>Fineyst Transfers may offer free shipping on eligible transfer orders or other promotions. The eligibility rules and any exclusions are those shown in the current promotion and at checkout. Free shipping does not necessarily mean expedited shipping.</p>"
+            "content": "<p>Shipping fees, if any, are shown at checkout before payment. Charges may vary depending on your location, selected service, package dimensions, and order contents.</p><p>Free local delivery is available on orders of $75 or more within 10 miles. Eligibility is confirmed at checkout.</p>"
           }
         },
         "ship_04": {

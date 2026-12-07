@@ -243,8 +243,8 @@
         "d4": {
           "type": "row",
           "settings": {
-            "label": "Satisfaction Guarantee",
-            "body": "<p>Your satisfaction matters to us. If your DTF transfers arrive with a printing defect or an eligible application issue, contact our support team with photos of the problem.</p><p>Qualifying orders are covered by our reprint guarantee, subject to our satisfaction policy</p>"
+            "label": "Free Reprint Guarantee",
+            "body": "<p>If a print arrives with a defect, we reprint it free.</p>"
           }
         },
         "d5": {
@@ -258,7 +258,7 @@
           "type": "row",
           "settings": {
             "label": "Shipping & Returns",
-            "body": "<p>Most qualifying DTF transfer orders are printed and shipped within 24 hours. Free shipping is available on eligible US orders.</p><p>Because custom transfers are made to order, standard returns are not accepted. Eligible printing defects are covered under our reprint guarantee.</p>"
+            "body": "<p>Most qualifying DTF transfer orders are printed and shipped within 24 hours. Free local delivery on orders $75+ within 10 miles.</p><p>Because custom transfers are made to order, standard returns are not accepted. Eligible printing defects are covered under our reprint guarantee.</p>"
           }
         },
         "d7": {

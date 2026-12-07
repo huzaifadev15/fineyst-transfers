@@ -231,9 +231,9 @@ rather than hard-coded. {%- endcomment -%}
       <div class="container pdp-topstrip-inner">
         <span class="pdp-topstrip-item pdp-topstrip-item--accent">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          {{ section.settings.strip_1 | default: 'Order by 5PM, Receive it Tomorrow' }}
+          {{ section.settings.strip_1 | default: 'Ships in 24 Hours — Order by 5PM EST' }}
         </span>
-        <span class="pdp-topstrip-item">{{ section.settings.strip_2 | default: 'Free Shipping at $99' }}</span>
+        <span class="pdp-topstrip-item">{{ section.settings.strip_2 | default: 'Free Local Delivery on $75+' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_3 | default: 'Free 45-Day Returns' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_4 | default: 'No Minimums' }}</span>
       </div>
@@ -933,8 +933,8 @@ rather than hard-coded. {%- endcomment -%}
   "settings": [
     { "type": "header", "content": "Top strip" },
     { "type": "checkbox", "id": "show_info_strip", "label": "Show info strip", "default": true },
-    { "type": "text", "id": "strip_1", "label": "Item 1", "default": "Order by 5PM, Receive it Tomorrow" },
-    { "type": "text", "id": "strip_2", "label": "Item 2", "default": "Free Shipping at $99" },
+    { "type": "text", "id": "strip_1", "label": "Item 1", "default": "Ships in 24 Hours — Order by 5PM EST" },
+    { "type": "text", "id": "strip_2", "label": "Item 2", "default": "Free Local Delivery on $75+" },
     { "type": "text", "id": "strip_3", "label": "Item 3", "default": "Free 45-Day Returns" },
     { "type": "text", "id": "strip_4", "label": "Item 4", "default": "No Minimums" },
 
@@ -965,7 +965,7 @@ rather than hard-coded. {%- endcomment -%}
     { "type": "text", "id": "promo_eyebrow", "label": "Eyebrow label" },
     { "type": "text", "id": "promo_heading", "label": "Heading" },
     { "type": "text", "id": "promo_text", "label": "Text" },
-    { "type": "text", "id": "promo_badges", "label": "Badges (comma separated)", "default": "No Minimums, Free Shipping, Rush Delivery" },
+    { "type": "text", "id": "promo_badges", "label": "Badges (comma separated)", "default": "No Minimums, Wholesale Prices, Ships in 24 Hours" },
     { "type": "text", "id": "promo_button", "label": "Button label", "default": "Print My Blanks" },
     { "type": "url", "id": "promo_link", "label": "Button link" },
     { "type": "image_picker", "id": "promo_image", "label": "Banner image" }

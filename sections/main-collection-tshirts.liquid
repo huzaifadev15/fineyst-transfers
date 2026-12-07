@@ -421,7 +421,7 @@
       <div class="coll-toolbar">
         <span class="coll-toolbar-note">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11l3 4h4v6h-2M3 7v10h2m0 0a2 2 0 1 0 4 0m-4 0h10m0 0a2 2 0 1 0 4 0m-4 0h2"/></svg>
-          {{ section.settings.delivery_note | default: 'Next-Day Delivery — Order by 5PM' }}
+          {{ section.settings.delivery_note | default: 'Ships in 24 Hours — Order by 5PM EST' }}
         </span>
         <span class="coll-count">Showing {{ collection.products_count }} product{% if collection.products_count != 1 %}s{% endif %}</span>
         <form id="collSortForm">
@@ -706,14 +706,14 @@
     { "type": "text", "id": "heading_highlight", "label": "Heading highlight (accent color)", "default": "at Wholesale Prices" },
     { "type": "text", "id": "heading_subtext", "label": "Subtext (shown when the collection has no description)", "default": "Top Brands. Better Blanks. Thousands of styles to choose from." },
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 },
-    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Next-Day Delivery — Order by 5PM" }
+    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Ships in 24 Hours — Order by 5PM EST" }
   ],
   "blocks": [
     {
       "type": "badge",
       "name": "Info badge",
       "settings": [
-        { "type": "text", "id": "text", "label": "Badge text", "default": "Free shipping on $59+" },
+        { "type": "text", "id": "text", "label": "Badge text", "default": "Free local delivery on $75+" },
         {
           "type": "select", "id": "icon", "label": "Icon", "default": "delivery",
           "options": [
@@ -739,8 +739,8 @@
     {
       "name": "Blank Apparel Collection",
       "blocks": [
-        { "type": "badge", "settings": { "text": "Next Day Delivery", "icon": "delivery" } },
-        { "type": "badge", "settings": { "text": "Free shipping on $59+", "icon": "shipping" } },
+        { "type": "badge", "settings": { "text": "Ships in 24 Hours", "icon": "delivery" } },
+        { "type": "badge", "settings": { "text": "Free local delivery on $75+", "icon": "shipping" } },
         { "type": "badge", "settings": { "text": "No minimums", "icon": "minimums" } },
         { "type": "badge", "settings": { "text": "Bulk Discounts", "icon": "discount" } },
         { "type": "quick_link", "settings": { "label": "All T-Shirts", "link": "/collections/all" } },
