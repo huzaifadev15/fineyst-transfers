@@ -175,6 +175,7 @@
 
       {% if section.settings.feature_video != blank or section.settings.feature_image %}
         <a class="gallery-feature" href="{{ section.settings.feature_link | default: '#' }}">
+          <span class="visually-hidden">See Fineyst ULTRA prints in action</span>
           {% if section.settings.feature_video != blank %}
             <video autoplay muted loop playsinline preload="metadata"
                    {% if section.settings.feature_image %}poster="{{ section.settings.feature_image | image_url: width: 900 }}"{% endif %}>

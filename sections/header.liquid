@@ -23,12 +23,14 @@
       <div class="logo-wrap">
         <a href="/" class="logo">
           <img src="{{ 'logo1.png' | asset_url }}" alt="{{ shop.name }}" width="2151" height="731" class="navbar-logo">
+          <span class="visually-hidden">Home</span>
         </a>
       </div>
 
       <!-- Mobile: cart -->
       <div class="mobile-only mobile-cart">
         <a href="{{ routes.cart_url }}" class="icon-btn cart-icon-link" aria-label="Cart">
+          <span class="visually-hidden">Cart</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           {%- if cart.item_count > 0 -%}
             <span class="cart-count-badge" aria-label="{{ cart.item_count }} items in cart">{% if cart.item_count > 99 %}99+{% else %}{{ cart.item_count }}{% endif %}</span>
@@ -237,12 +239,15 @@
           </a>
         </div>
         <button class="icon-btn" aria-label="Search" id="searchToggleBtn">
+          <span class="visually-hidden">Search</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         </button>
         <a href="{{ routes.account_login_url }}" class="icon-btn" aria-label="Account">
+          <span class="visually-hidden">Account</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
         <a href="{{ routes.cart_url }}" class="icon-btn cart-icon-link" aria-label="Cart">
+          <span class="visually-hidden">Cart</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           {%- if cart.item_count > 0 -%}
             <span class="cart-count-badge" aria-label="{{ cart.item_count }} items in cart">{% if cart.item_count > 99 %}99+{% else %}{{ cart.item_count }}{% endif %}</span>
@@ -282,6 +287,7 @@
     <div class="sidebar-header">
       <a href="/">
         <img src="{{ 'logo1.png' | asset_url }}" alt="{{ shop.name }}" width="2151" height="731" class="navbar-logo">
+        <span class="visually-hidden">Home</span>
       </a>
       <button class="sidebar-close" id="mobileMenuClose" aria-label="Close menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>

@@ -19,6 +19,7 @@
         {%- endif -%}
         <article class="pdp-related-card" {{ block.shopify_attributes }}>
           <a class="pdp-related-media" href="{{ rel_url }}" aria-label="{{ block.settings.title }}">
+            <span class="visually-hidden">{{ block.settings.title }}</span>
             {%- if rel_image != blank -%}
               {{ rel_image | image_url: width: 600, height: 600, crop: 'center' | image_tag: widths: '300, 450, 600', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 340px', loading: 'lazy', alt: block.settings.title, width: 300, height: 300 }}
             {%- else -%}

@@ -23,7 +23,7 @@
           {% endif %}
           <span class="tile-caption">{{ block.settings.caption }}</span>
           {% if block.settings.link != blank %}
-            <a class="tile-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.caption }}"></a>
+            <a class="tile-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.caption }}"><span class="visually-hidden">{{ block.settings.caption }}</span></a>
           {% endif %}
         </div>
       {% endfor %}
