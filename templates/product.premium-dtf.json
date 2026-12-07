@@ -213,8 +213,8 @@
         "d4": {
           "type": "row",
           "settings": {
-            "label": "Satisfaction Guarantee",
-            "body": "<p>If your DTF gang sheet arrives with a qualifying printing defect, contact Fineyst support with your order details and photos of the issue.</p><p>Eligible printing defects are covered by our reprint guarantee, subject to our satisfaction policy.</p>"
+            "label": "Free Reprint Guarantee",
+            "body": "<p>If a print arrives with a defect, we reprint it free.</p>"
           }
         },
         "d5": {
@@ -228,7 +228,7 @@
           "type": "row",
           "settings": {
             "label": "Shipping & Returns",
-            "body": "<p>Most qualifying DTF gang sheet orders are printed and shipped within 24 hours. Free shipping is available on eligible US orders.</p><p>Since custom DTF gang sheets are made to order, standard returns are not accepted. Qualifying printing defects are covered under our reprint guarantee.</p>"
+            "body": "<p>Most qualifying DTF gang sheet orders are printed and shipped within 24 hours. Free local delivery on orders $75+ within 10 miles.</p><p>Since custom DTF gang sheets are made to order, standard returns are not accepted. Qualifying printing defects are covered under our reprint guarantee.</p>"
           }
         },
         "row_3ErD9e": {

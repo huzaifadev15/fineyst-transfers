@@ -15,14 +15,14 @@
         "badge_0": {
           "type": "badge",
           "settings": {
-            "text": "Next Day Delivery",
+            "text": "Ships in 24 Hours",
             "icon": "delivery"
           }
         },
         "badge_1": {
           "type": "badge",
           "settings": {
-            "text": "Free shipping on $59+",
+            "text": "Free local delivery on $75+",
             "icon": "shipping"
           }
         },
@@ -100,7 +100,7 @@
         "heading_highlight": "at Wholesale Prices",
         "heading_subtext": "Top Brands. Better Blanks. Thousands of styles to choose from.",
         "products_per_page": 24,
-        "delivery_note": "Next-Day Delivery — Order by 5PM"
+        "delivery_note": "Ships in 24 Hours — Order by 5PM EST"
       }
     },
     "brands": {
@@ -277,8 +277,8 @@
         "pt_0": {
           "type": "point",
           "settings": {
-            "label": "Free Shipping on $59+",
-            "text": "Qualifying blank orders ship free on any order over $59."
+            "label": "Free Local Delivery on $75+",
+            "text": "Free local delivery on orders $75+ within 10 miles."
           }
         },
         "pt_1": {

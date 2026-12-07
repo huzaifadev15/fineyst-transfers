@@ -55,8 +55,8 @@
         "faq_7": {
           "type": "faq",
           "settings": {
-            "question": "Do you offer free shipping?",
-            "answer": "<p>Yes, shipping is free on all transfer orders.</p>"
+            "question": "Do you offer free shipping or local delivery?",
+            "answer": "<p>We don't offer free shipping. Every order gets fast shipping: printed and shipped in 24 hours, with rates shown at checkout. We also offer <strong>free local delivery on orders $75+ within 10 miles</strong>.</p>"
           }
         },
         "cat_8": {
@@ -116,7 +116,7 @@
           "type": "faq",
           "settings": {
             "question": "What if there is a problem with my order?",
-            "answer": "<p>Every order is backed by our <strong>100% Satisfaction Guarantee</strong>. If something isn't right, contact us and we will make it right.</p>"
+            "answer": "<p>Every order is backed by our <strong>Free Reprint Guarantee</strong>. If a print arrives with a defect, we reprint it free.</p>"
           }
         },
         "faq_17": {
@@ -124,6 +124,13 @@
           "settings": {
             "question": "Can I cancel or change my order?",
             "answer": "<p>Orders move into production quickly, so contact us as soon as possible and we will do our best to help before printing begins.</p>"
+          }
+        },
+        "faq_21": {
+          "type": "faq",
+          "settings": {
+            "question": "What are your customer support hours?",
+            "answer": "<p>Phone and live chat: Mon–Sun: 9AM – 9PM EST. You can also email info@fineysttransfers.com any time.</p>"
           }
         },
         "cat_18": {
@@ -165,6 +172,7 @@
         "cat_15",
         "faq_16",
         "faq_17",
+        "faq_21",
         "cat_18",
         "faq_19",
         "faq_20"

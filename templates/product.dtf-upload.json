@@ -223,8 +223,8 @@
         "d4": {
           "type": "row",
           "settings": {
-            "label": "Satisfaction Guarantee",
-            "body": "<p>If a transfer does not press correctly or arrives with a print defect, we reprint it free. No return shipping, no restocking fee, no argument.</p>"
+            "label": "Free Reprint Guarantee",
+            "body": "<p>If a print arrives with a defect, we reprint it free.</p>"
           }
         },
         "d5": {
@@ -238,7 +238,7 @@
           "type": "row",
           "settings": {
             "label": "Shipping & Returns",
-            "body": "<p>Most orders are printed and shipped within 24 hours. Free shipping on qualifying US orders. Because every transfer is made to order we cannot accept returns, but our reprint guarantee covers any defect.</p>"
+            "body": "<p>Most orders are printed and shipped within 24 hours. Free local delivery on orders $75+ within 10 miles. Because every transfer is made to order we cannot accept returns, but our reprint guarantee covers any defect.</p>"
           }
         },
         "d7": {

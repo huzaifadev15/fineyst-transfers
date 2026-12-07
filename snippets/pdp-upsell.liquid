@@ -28,7 +28,7 @@
   assign upsell_handle = collection_handle | default: default_collection
   assign upsell_collection = collections[upsell_handle]
   assign upsell_heading = heading | default: default_heading
-  assign upsell_sub = subheading | default: 'No Minimums | Earliest Delivery: Tomorrow'
+  assign upsell_sub = subheading | default: 'No Minimums | Ships in 24 Hours'
   assign upsell_limit = limit | default: 12
 -%}
 
