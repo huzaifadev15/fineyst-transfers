@@ -19,6 +19,7 @@
         "introduction": "Learn how Fineyst Transfers processes and ships orders for custom DTF transfers, UV DTF stickers, gang sheets, and printed apparel. Shipping options and any charges are shown at checkout.",
         "contact_heading": "Contact Information",
         "contact_text": "For help with shipping or tracking, please include your order number. You can reach Fineyst Transfers using the contact information below.",
+        "contact_email": "info@fineysttransfers.com",
         "show_tip": true,
         "tip_title": "SHIPPING TIP",
         "tip_text": "Double-check your shipping address and print-ready artwork before checkout. Production time and carrier transit time are separate.",
@@ -45,7 +46,7 @@
           "type": "policy",
           "settings": {
             "title": "Shipping Costs & Promotions",
-            "content": "<p>Shipping fees, if any, are shown at checkout before payment. Charges may vary depending on your location, selected service, package dimensions, and order contents.</p><p>Free local delivery is available on orders of $75 or more within 10 miles. Eligibility is confirmed at checkout.</p>"
+            "content": "<p>Shipping fees are calculated at checkout based on destination, service, package size and contents. We do not offer free shipping. Free local delivery is available on orders of $75 or more within 10 miles of our shop in Timonium, Maryland. Eligibility is confirmed at checkout.</p>"
           }
         },
         "ship_04": {
