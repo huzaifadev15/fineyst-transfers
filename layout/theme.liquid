@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ page_title }}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
-  {%- assign meta_description = page_description -%}
+<title>{{ page_title }}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains 'Fineyst' %} | Fineyst Transfers{% endunless %}</title>  {%- assign meta_description = page_description -%}
   {%- if template.name == 'list-collections' -%}
     {%- assign meta_description = 'Browse all Fineyst Transfers collections: blank t-shirts, hoodies, hats, bags, drinkware and custom DTF transfers. Wholesale prices, no minimums.' -%}
   {%- endif %}
