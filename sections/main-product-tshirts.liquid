@@ -145,7 +145,7 @@
   .pdp-detail:not(:has(.pdp-acc)) { grid-template-columns: minmax(0, 1fr); }
   .pdp-detail-left, .pdp-detail-right { min-width: 0; }
   .pdp-description > *:first-child { margin-top: 0; }
-  .pdp-section-hd { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; }
+  .pdp-section-hd { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; color: #104241; }
   /* The accordion column opens with a 1px rule and an 18px header pad, so the
      Description heading mirrors that geometry (rule kept transparent) to put the
      two column headings on the same baseline. */
@@ -549,7 +549,7 @@ rather than hard-coded. {%- endcomment -%}
     <div class="container pdp-detail">
       <div class="pdp-detail-left">
         {%- if product.description != blank -%}
-          <h2 class="pdp-section-hd">Description</h2>
+          <p class="pdp-section-hd">Description</p>
           <h2 class="product-desc-heading">About the {{ product.title | escape }}</h2>
           <div class="pdp-description rte">{{ product.description }}</div>
         {%- endif -%}
