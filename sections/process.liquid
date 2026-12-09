@@ -18,7 +18,7 @@
             {% elsif block.settings.static_video != blank %}
               <video src="{{ block.settings.static_video | asset_url }}" autoplay loop muted playsinline></video>
             {% elsif block.settings.static_image != blank %}
-              <img src="{{ block.settings.static_image | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              <img src="{{ block.settings.static_image | asset_url }}"{% render 'asset-size', file: block.settings.static_image %} alt="{{ block.settings.title | escape }}" loading="lazy">
             {% else %}
               <div class="process-media-placeholder"></div>
             {% endif %}

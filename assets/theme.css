@@ -1368,6 +1368,7 @@ body.template-index main { padding-top: 0; }
 .option-card { display: flex; flex-direction: column; align-items: flex-start; }
 .option-media { position: relative; display: block; width: 100%; margin-bottom: 18px; }
 .option-media img, .option-media-placeholder { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
+.option-media img { height: auto; }
 .option-media-placeholder { background: linear-gradient(135deg, #A6F4C5, #E8F5E9 55%, #12A150); }
 .option-badge { position: absolute; top: 14px; left: 14px; padding: 7px 14px; border-radius: 999px; background: #B6F000; color: #104241; font-size: 0.82rem; font-weight: 700; box-shadow: 0 2px 8px rgba(16,24,40,0.18); }
 .option-card h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 700; }
@@ -1390,6 +1391,7 @@ body.template-index main { padding-top: 0; }
 .process-step { text-align: center; }
 .process-media { margin-bottom: 20px; }
 .process-media img, .process-media video, .process-media-placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+.process-media img { height: auto; }
 .process-media-placeholder { background: linear-gradient(135deg, #EEF1F5, #DDE4EC); }
 .process-step h3 { margin: 0 0 10px; font-size: 1.08rem; font-weight: 700; }
 .process-step p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: #8A9099; }
