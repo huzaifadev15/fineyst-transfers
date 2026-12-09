@@ -118,7 +118,7 @@
   .pdp-dtf-panel.is-dragging { background: #DCFCE7; border-color: #B6F000; }
   .pdp-dtf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .pdp-dtf-chip { font-size: 0.66rem; font-weight: 700; color: #0B3D2E; background: #fff; border: 1px solid #CDEBD7; border-radius: 4px; padding: 3px 7px; }
-  .pdp-dtf-img { width: 45%; max-width: 320px; margin-left: auto; border-radius: 8px; }
+  .pdp-dtf-img { width: 45%; max-width: 320px; height: auto; margin-left: auto; border-radius: 8px; }
 
   /* ---- description + accordions ---- */
   .pdp-detail-band { background: #F9FAFB; margin-top: 52px; padding: 36px 0; }
@@ -149,7 +149,7 @@
   .pdp-promo-badge { font-size: 0.74rem; font-weight: 600; color: #374151; background: #F3F4F6; border-radius: 999px; padding: 5px 12px; }
   .pdp-promo-badge::before { content: "•"; color: var(--nt-orange); margin-right: 6px; }
   .pdp-promo-btn { display: inline-block; background: var(--nt-orange); color: #fff; font-size: 0.88rem; font-weight: 700; padding: 12px 22px; border-radius: 8px; }
-  .pdp-promo-img { width: 100%; border-radius: 10px; }
+  .pdp-promo-img { width: 100%; height: auto; border-radius: 10px; }
 
   /* ---- recommended ---- */
   .pdp-recommended { margin-top: 52px; }
@@ -506,7 +506,7 @@ rather than hard-coded. {%- endcomment -%}
               </div>
             </div>
             {%- if section.settings.dtf_image -%}
-              <img class="pdp-dtf-img" src="{{ section.settings.dtf_image | image_url: width: 600 }}" srcset="{% render 'image-srcset', image: section.settings.dtf_image, widths: '320, 480, 600' %}" sizes="320px" alt="{{ section.settings.dtf_image.alt | default: section.settings.dtf_heading | default: 'Add DTF Transfers to your order' | escape }}" loading="lazy">
+              <img class="pdp-dtf-img" src="{{ section.settings.dtf_image | image_url: width: 600 }}" width="{{ section.settings.dtf_image.width }}" height="{{ section.settings.dtf_image.height }}" srcset="{% render 'image-srcset', image: section.settings.dtf_image, widths: '320, 480, 600' %}" sizes="320px" alt="{{ section.settings.dtf_image.alt | default: section.settings.dtf_heading | default: 'Add DTF Transfers to your order' | escape }}" loading="lazy">
             {%- endif -%}
           </div>
         </div>
@@ -625,7 +625,7 @@ rather than hard-coded. {%- endcomment -%}
           {%- endif -%}
         </div>
         {%- if section.settings.promo_image -%}
-          <img class="pdp-promo-img" src="{{ section.settings.promo_image | image_url: width: 1200 }}" srcset="{% render 'image-srcset', image: section.settings.promo_image, widths: '400, 600, 800, 1200' %}" sizes="(min-width: 990px) 600px, 100vw" alt="{{ section.settings.promo_image.alt | default: section.settings.promo_heading | default: 'Fineyst Transfers promotion' | escape }}" loading="lazy">
+          <img class="pdp-promo-img" src="{{ section.settings.promo_image | image_url: width: 1200 }}" width="{{ section.settings.promo_image.width }}" height="{{ section.settings.promo_image.height }}" srcset="{% render 'image-srcset', image: section.settings.promo_image, widths: '400, 600, 800, 1200' %}" sizes="(min-width: 990px) 600px, 100vw" alt="{{ section.settings.promo_image.alt | default: section.settings.promo_heading | default: 'Fineyst Transfers promotion' | escape }}" loading="lazy">
         {%- endif -%}
       </div>
     </div>

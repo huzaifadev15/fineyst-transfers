@@ -1,0 +1,43 @@
+{%- comment -%}
+  Outputs ` width="W" height="H"` (intrinsic pixel size) for theme asset images, keyed on
+  the file name, so the browser can reserve space before the image loads. Unknown files
+  output nothing. Pair with CSS height: auto (or a fixed CSS height) on the <img>.
+  Re-measure when an asset is replaced.
+
+  Usage: <img src="{{ file | asset_url }}"{% render 'asset-size', file: file %} alt="…">
+{%- endcomment -%}
+{%- liquid
+  assign asset_file = file | strip
+  case asset_file
+    when 'PrinthousePromo1.jpg'
+      echo ' width="1200" height="408"'
+    when 'any fab img.webp'
+      echo ' width="940" height="702"'
+    when 'color-spec.webp'
+      echo ' width="940" height="940"'
+    when 'dtf-2.jpg'
+      echo ' width="474" height="320"'
+    when 'heat-press-real.webp'
+      echo ' width="487" height="257"'
+    when 'sharp-fine-print.webp'
+      echo ' width="940" height="752"'
+    when 'spt 1.webp'
+      echo ' width="1024" height="691"'
+    when 'stretch-duriable.webp'
+      echo ' width="940" height="940"'
+    when 't1.webp'
+      echo ' width="1254" height="1254"'
+    when 't2.webp'
+      echo ' width="1254" height="1254"'
+    when 't8.webp'
+      echo ' width="1199" height="1312"'
+    when 'true-to-color.webp'
+      echo ' width="940" height="627"'
+    when 'upload-design.webp'
+      echo ' width="960" height="648"'
+    when 'upload-image.webp'
+      echo ' width="614" height="640"'
+    when 'whites-stay-white.webp'
+      echo ' width="940" height="940"'
+  endcase
+-%}

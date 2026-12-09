@@ -8,7 +8,7 @@
             {% if block.settings.image %}
               {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 480, 640, 800', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: block.settings.title }}
             {% elsif block.settings.static_image != blank %}
-              <img src="{{ block.settings.static_image | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              <img src="{{ block.settings.static_image | asset_url }}"{% render 'asset-size', file: block.settings.static_image %} alt="{{ block.settings.title | escape }}" loading="lazy">
             {% else %}
               <div class="option-media-placeholder"></div>
             {% endif %}
