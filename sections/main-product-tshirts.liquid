@@ -261,7 +261,7 @@ rather than hard-coded. {%- endcomment -%}
           {{ section.settings.strip_1 | default: 'Ships in 24 Hours — Order by 5PM EST' }}
         </span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_2 | default: 'Free Local Delivery on $75+' }}</span>
-        <span class="pdp-topstrip-item">{{ section.settings.strip_3 | default: 'Free 45-Day Returns' }}</span>
+        <span class="pdp-topstrip-item">{{ section.settings.strip_3 | default: 'Free Reprint Guarantee' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_4 | default: 'No Minimums' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_5 | default: 'No Minimums' }}</span>
       </div>
@@ -340,7 +340,10 @@ rather than hard-coded. {%- endcomment -%}
 
     <div class="pdp-info">
       {%- if product.vendor != blank -%}
-        <a class="pdp-vendor-link" href="/collections/all?filter.p.vendor={{ product.vendor | url_encode }}">Browse All {{ product.vendor }}</a>
+        {%- comment -%} Brand collection when one exists; vendor filter URLs are blocked in robots.txt. {%- endcomment -%}
+        {%- assign vendor_handle = product.vendor | handleize -%}
+        {%- if collections[vendor_handle] != blank -%}{%- assign vendor_url = collections[vendor_handle].url -%}{%- else -%}{%- assign vendor_url = '/collections/all' -%}{%- endif -%}
+        <a class="pdp-vendor-link" href="{{ vendor_url }}">Browse All {{ product.vendor }}</a>
       {%- endif -%}
 
       <h1>{{ product.title }}</h1>
@@ -1038,7 +1041,7 @@ rather than hard-coded. {%- endcomment -%}
     { "type": "checkbox", "id": "show_info_strip", "label": "Show info strip", "default": true },
     { "type": "text", "id": "strip_1", "label": "Item 1", "default": "Ships in 24 Hours — Order by 5PM EST" },
     { "type": "text", "id": "strip_2", "label": "Item 2", "default": "Free Local Delivery on $75+" },
-    { "type": "text", "id": "strip_3", "label": "Item 3", "default": "Free 45-Day Returns" },
+    { "type": "text", "id": "strip_3", "label": "Item 3", "default": "Free Reprint Guarantee" },
     { "type": "text", "id": "strip_4", "label": "Item 4", "default": "No Minimums" },
     { "type": "text", "id": "strip_5", "label": "Item 5", "default": "No Minimums" },
 

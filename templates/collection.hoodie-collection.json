@@ -151,7 +151,7 @@
           "settings": {
             "name": "Team 365",
             "static_logo": "Team365_Logo.jpg",
-            "link": "/collections/all?filter.p.vendor=Team%20365"
+            "link": ""
           }
         },
         "brand_6": {
@@ -167,7 +167,7 @@
           "settings": {
             "name": "Independent Trading Co.",
             "static_logo": "Independent_Tradin_Co_Logo.jpg",
-            "link": "/collections/all?filter.p.vendor=Independent%20Trading%20Co."
+            "link": ""
           }
         },
         "brand_8": {
@@ -175,7 +175,7 @@
           "settings": {
             "name": "UltraClub",
             "static_logo": "UltraClub_Logo.jpg",
-            "link": "/collections/all?filter.p.vendor=UltraClub"
+            "link": ""
           }
         },
         "brand_9": {
@@ -183,7 +183,7 @@
           "settings": {
             "name": "Tultex",
             "static_logo": "Tultex_Logo.jpg",
-            "link": "/collections/all?filter.p.vendor=Tultex"
+            "link": ""
           }
         }
       },
