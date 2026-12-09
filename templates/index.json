@@ -15,21 +15,28 @@
         "badge_1": {
           "type": "badge",
           "settings": {
-            "text": "No Minimum Orders",
+            "text": "No Minimums",
             "icon": "check"
           }
         },
         "badge_2": {
           "type": "badge",
           "settings": {
-            "text": "Printed & Shipped in 24 Hours",
+            "text": "Ships in 24 Hours",
             "icon": "check"
           }
         },
         "badge_3": {
           "type": "badge",
           "settings": {
-            "text": "100+ Wash Durability",
+            "text": "9-Color Fineyst ULTRA",
+            "icon": "check"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "text": "Free Reprint Guarantee",
             "icon": "check"
           }
         },
@@ -101,6 +108,7 @@
         "badge_1",
         "badge_2",
         "badge_3",
+        "badge_4",
         "column_1_image_1",
         "column_1_image_2",
         "column_1_image_3",
@@ -114,18 +122,27 @@
       "settings": {
         "eyebrow": "PREMIUM CUSTOM TRANSFERS",
         "eyebrow_color": "#182c27",
-        "title": "Custom DTF Transfers",
+        "title": "Custom DTF Transfers,",
         "title_accent_word": "Transfers",
+        "title_line_2": "Ready to Press or",
+        "title_line_3": "Pressed for You",
         "trust_line_prefix": "Trusted by",
         "rotating_words": "Businesses, Brands, Customers, Creators",
-        "subtitle": "No Minimums, Ready to Press, Shipped in 24 Hours",
-        "highlight_word": "24 Hours",
+        "subtitle": "9-color prints with bright whites, no minimums and no setup fees. Printed and shipped in 24 hours.",
+        "highlight_word": "24 hours",
+        "rating_text": "★★★★★ 4.9 from 1,582 reviews",
+        "rating_link": "/pages/reviews",
         "description": "Bring your designs to life with vibrant, durable, ready-to-press DTF transfers for t-shirts, hoodies, and more. Order custom sizes or build your own gang sheet with no minimums or setup fees.",
         "primary_label": "Order Transfers by Size",
         "primary_link": "/products/dtf-transfers",
         "show_secondary_button": true,
         "secondary_label": "Build a Gang Sheet",
         "secondary_link": "/products/uv-dtf-gang-sheet-builder",
+        "show_tertiary_button": false,
+        "tertiary_label": "No Heat Press? We'll Press It",
+        "tertiary_link": "/pages/pressing-instructions",
+        "press_link_text": "No heat press? We'll press it for you →",
+        "press_link": "/pages/pressing-instructions",
         "show_badges": true,
         "show_scroll_images": true,
         "lime_color": "#82c341",
@@ -189,8 +206,8 @@
           "settings": {
             "icon": "truck",
             "icon_color": "#84cc16",
-            "title": "Free Shipping",
-            "text": "Available on qualifying orders."
+            "title": "Fast Shipping",
+            "text": "Printed and shipped in 24 hours. Free local delivery on orders $75+ within 10 miles."
           }
         },
         "lab-tested-durability": {
@@ -345,7 +362,7 @@
         "show_seo_content": true,
         "open_seo_by_default": false,
         "seo_toggle_label": "More about our custom transfers",
-        "seo_content": "<p>Looking for the best place to order custom DTF transfers that are vibrant, durable, and delivered fast? You have found it. At Fineyst Transfers, we are your go-to source for press-ready transfers with no order minimums, expert support, and no setup fees.</p><p><strong>HERE'S WHAT YOU SHOULD KNOW RIGHT AWAY:</strong></p><ul><li><strong>TURNAROUND TIME:</strong> Most orders are printed and shipped within 24 hours, with same-day options available.</li><li><strong>TRANSFER TYPES WE PRINT:</strong> Choose from <a href=\"/products/dtf-transfers\">DTF by size</a>, <a href=\"/products/uv-dtf-gang-sheet-builder\">gang sheets</a>, <a href=\"/products/uv-dtf-perma-stickers\">UV DTF</a>, <a href=\"/products/puff-transfers\" title=\"Puff Transfers\">puff</a>, <a href=\"/products/glitter-transfers\" title=\"Glitter Transfers\">glitter</a>, and <a href=\"/products/reflective-transfers\" title=\"REFLECTIVE TRANSFERS\">reflective transfers</a> - all press-ready.</li><li><strong>COMMON USES:</strong> Perfect for t-shirts, hoodies, hats, tote bags, team merch, uniforms, event apparel, and more.</li><li><strong>WHAT FABRICS WORK?</strong> Cotton, polyester, blends, canvas, denim, nylon, and more - light or dark, no special prep needed.</li><li><strong>DESIGN HELP & FILE PREP:</strong> Send a PNG, PDF, or AI file and we will handle the rest. Not print-ready? Our team will clean it up free.</li><li><strong>ARE DTF TRANSFERS EXPENSIVE? NOT HERE.</strong> You get wholesale pricing, volume discounts, free shipping, and no hidden fees.</li></ul><p><strong>Ready to Get Started?</strong></p><p>Upload your artwork today - it is fast, free to quote, and fully supported by real humans who care about print quality.</p>",
+        "seo_content": "<p>Looking for the best place to order custom DTF transfers that are vibrant, durable, and delivered fast? You have found it. At Fineyst Transfers, we are your go-to source for press-ready transfers with no order minimums, expert support, and no setup fees.</p><p><strong>HERE'S WHAT YOU SHOULD KNOW RIGHT AWAY:</strong></p><ul><li><strong>TURNAROUND TIME:</strong> Most orders are printed and shipped within 24 hours, with same-day options available.</li><li><strong>TRANSFER TYPES WE PRINT:</strong> Choose from <a href=\"/products/dtf-transfers\">DTF by size</a>, <a href=\"/products/uv-dtf-gang-sheet-builder\">gang sheets</a>, <a href=\"/products/uv-dtf-perma-stickers\">UV DTF</a>, <a href=\"/products/puff-transfers\" title=\"Puff Transfers\">puff</a>, <a href=\"/products/glitter-transfers\" title=\"Glitter Transfers\">glitter</a>, and <a href=\"/products/reflective-transfers\" title=\"REFLECTIVE TRANSFERS\">reflective transfers</a> - all press-ready.</li><li><strong>COMMON USES:</strong> Perfect for t-shirts, hoodies, hats, tote bags, team merch, uniforms, event apparel, and more.</li><li><strong>WHAT FABRICS WORK?</strong> Cotton, polyester, blends, canvas, denim, nylon, and more - light or dark, no special prep needed.</li><li><strong>DESIGN HELP & FILE PREP:</strong> Send a PNG, PDF, or AI file and we will handle the rest. Not print-ready? Our team will clean it up free.</li><li><strong>ARE DTF TRANSFERS EXPENSIVE? NOT HERE.</strong> You get wholesale pricing, volume discounts, no hidden fees, and fast shipping: printed and shipped in 24 hours.</li></ul><p><strong>Ready to Get Started?</strong></p><p>Upload your artwork today - it is fast, free to quote, and fully supported by real humans who care about print quality.</p>",
         "grid_heading": "\"Shop Custom Transfers by Type\"",
         "badge": "No minimum",
         "cta_label": "Get a Quote"
@@ -375,7 +392,7 @@
           "settings": {
             "icon": "shipping",
             "title": "Super Fast Shipping",
-            "text": "Lightning-fast production and reliable delivery mean your DTF transfers can arrive as soon as next day."
+            "text": "Lightning-fast production and reliable delivery mean your DTF transfers are printed and shipped in 24 hours."
           }
         },
         "f4": {
@@ -665,7 +682,7 @@
       "settings": {
         "eyebrow": "We Understand Consistency, Quality, and Speed Matter Most",
         "heading": "The Largest Linearized Fleet of 100+ DTF Printers",
-        "subtext": "G7 Color Standardized",
+        "subtext": "",
         "cta_label": "",
         "cta_link": "",
         "static_image": "",

@@ -53,6 +53,7 @@
             <div class="cart-item" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
 
               <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                <span class="visually-hidden">{{ item.product.title }}</span>
                 {%- if item.image -%}
                   {%- liquid
                     assign cart_alt = item.image.alt | default: item.product.title

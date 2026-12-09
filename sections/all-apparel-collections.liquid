@@ -9,7 +9,7 @@ T-SHIRTS::t-shirts|T-Shirts~short-sleeve|Short Sleeve~long-sleeve|Long Sleeve~3-
 HOODIES::crewnecks|Crewnecks~pullover-hoodies|Pullover Hoodies~full-zip-hoodies|Full-Zip Hoodies~multicolored-hoodies|Multicolored Hoodies~eco-friendly|Eco-Friendly##
 HATS::baseball-caps|Baseball Caps~performance-hats|Performance Hats~beanies|Beanies~trucker-hats|Trucker Hats~snapback-hats|Snapback Hats~5-panel|5-Panel~6-panel|6-Panel~bandanas|Bandanas##
 CATEGORIES::accessories|Accessories~drinkware-hard-goods|Drinkware & Hard Goods~bags|Bags~infant-toddler|Infant & Toddler~kids|Kids~outerwear|Outerwear~pants|Pants~polos|Polos~shorts|Shorts~women|Women~safety-shirts|Safety Shirts##
-BRANDS::bella-canvas|Bella + Canvas~big-accessories|Big Accessories~champion|Champion~comfort-colors|Comfort Colors~gildan|Gildan~hanes|Hanes~jerzees|Jerzees~nautica|Nautica~next-level|Next Level
+BRANDS::bella-canvas|Bella + Canvas~big-accessories|Big Accessories~comfort-colors|Comfort Colors~gildan|Gildan~hanes|Hanes~jerzees|Jerzees~next-level|Next Level~port-authority|Port Authority~sport-tek|Sport-Tek
 {%- endcapture -%}
 {%- assign fineyst_group_rows = fineyst_groups | strip | split: '##' -%}
 
@@ -113,9 +113,8 @@ BRANDS::bella-canvas|Bella + Canvas~big-accessories|Big Accessories~champion|Cha
   #fineyst-apparel-{{ section.id }} .fa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
   #fineyst-apparel-{{ section.id }} .fa-card{min-width:0;display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #e9eeeb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
   #fineyst-apparel-{{ section.id }} .fa-card:hover{transform:translateY(-3px);border-color:#c8dcd0;box-shadow:0 9px 24px rgba(11,61,46,.08)}
-  #fineyst-apparel-{{ section.id }} .fa-card-media{width:100%;aspect-ratio:5/4;overflow:hidden;background:#f0f5f1}
-  #fineyst-apparel-{{ section.id }} .fa-card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
-  #fineyst-apparel-{{ section.id }} .fa-card:hover img{transform:scale(1.04)}
+  #fineyst-apparel-{{ section.id }} .fa-card-media{width:100%;aspect-ratio:4/5;overflow:hidden;background:#f0f5f1}
+  #fineyst-apparel-{{ section.id }} .fa-card-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .35s}  #fineyst-apparel-{{ section.id }} .fa-card:hover img{transform:scale(1.04)}
   #fineyst-apparel-{{ section.id }} .fa-placeholder{width:100%;height:100%;display:grid;place-items:center;color:#9ab8a5;background:linear-gradient(145deg,#f3f8f4,#e4eee7)}
   #fineyst-apparel-{{ section.id }} .fa-card-info{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 14px 2px}
   #fineyst-apparel-{{ section.id }} .fa-card-title{font-size:15px;font-weight:800;line-height:1.35;color:#0B3D2E}

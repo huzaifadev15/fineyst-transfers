@@ -252,7 +252,7 @@
       <div class="coll-toolbar">
         <span class="coll-toolbar-note">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11l3 4h4v6h-2M3 7v10h2m0 0a2 2 0 1 0 4 0m-4 0h10m0 0a2 2 0 1 0 4 0m-4 0h2"/></svg>
-          {{ section.settings.delivery_note | default: 'Next-Day Delivery — Order by 5PM' }}
+          {{ section.settings.delivery_note | default: 'Ships in 24 Hours — Order by 5PM EST' }}
         </span>
         <span class="coll-count">Showing {{ collection.products_count }} product{% if collection.products_count != 1 %}s{% endif %}</span>
         <form id="collSortForm">
@@ -423,14 +423,14 @@
   "settings": [
     { "type": "checkbox", "id": "show_quick_nav", "label": "Show quick category nav", "default": true },
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 },
-    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Next-Day Delivery — Order by 5PM" }
+    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Ships in 24 Hours — Order by 5PM EST" }
   ],
   "blocks": [
     {
       "type": "badge",
       "name": "Info badge",
       "settings": [
-        { "type": "text", "id": "text", "label": "Badge text", "default": "Free shipping on $59+" }
+        { "type": "text", "id": "text", "label": "Badge text", "default": "Free local delivery on $75+" }
       ]
     },
     {
@@ -447,8 +447,8 @@
     {
       "name": "Hat Collection",
       "blocks": [
-        { "type": "badge", "settings": { "text": "Next-Day Delivery" } },
-        { "type": "badge", "settings": { "text": "Free Shipping on $59+" } },
+        { "type": "badge", "settings": { "text": "Ships in 24 Hours" } },
+        { "type": "badge", "settings": { "text": "Free local delivery on $75+" } },
         { "type": "badge", "settings": { "text": "No Minimums" } },
         { "type": "badge", "settings": { "text": "Bulk Discounts" } },
         { "type": "quick_link", "settings": { "label": "All Headwear", "link": "/collections/all" } },

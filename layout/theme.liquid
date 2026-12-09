@@ -3,9 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ page_title }}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
-  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
-  <link rel="canonical" href="{{ canonical_url }}">
+<title>{{ page_title }}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains 'Fineyst' %} | Fineyst Transfers{% endunless %}</title>  {%- assign meta_description = page_description -%}
+  {%- if template.name == 'list-collections' -%}
+    {%- assign meta_description = 'Browse all Fineyst Transfers collections: blank t-shirts, hoodies, hats, bags, drinkware and custom DTF transfers. Wholesale prices, no minimums.' -%}
+  {%- endif %}
+  {% if meta_description != blank %}<meta name="description" content="{{ meta_description | escape }}">{% endif %}
+  {%- comment -%} Paginated pages must have a self-referencing canonical (?page=N). Shopify's canonical_url drops it on /collections?page=N, so add it back when missing. {%- endcomment -%}
+  {%- assign canonical = canonical_url -%}
+  {%- if current_page > 1 -%}
+    {%- if template.name == 'list-collections' or template.name == 'collection' or template.name == 'blog' -%}
+      {%- unless canonical contains 'page=' -%}
+        {%- if canonical contains '?' -%}
+          {%- assign canonical = canonical | append: '&page=' | append: current_page -%}
+        {%- else -%}
+          {%- assign canonical = canonical | append: '?page=' | append: current_page -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif %}
+  <link rel="canonical" href="{{ canonical }}">
 
   {%- if settings.favicon != blank -%}
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">

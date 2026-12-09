@@ -169,7 +169,7 @@
         {%- if section.settings.intro != blank -%}<p class="rvw-hero-text">{{ section.settings.intro }}</p>{%- endif -%}
         <div class="rvw-hero-btns">
           <a class="rvw-btn rvw-btn--primary" href="#top-reviews">Explore Top Reviews</a>
-          <a class="rvw-btn rvw-btn--ghost" href="{{ section.settings.shop_link | default: '/collections' }}">{{ section.settings.shop_label }}</a>
+          <a class="rvw-btn rvw-btn--ghost" href="{{ section.settings.shop_link | default: 'pages/all-apparel-collections' }}">{{ section.settings.shop_label }}</a>
         </div>
       </div>
 

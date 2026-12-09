@@ -114,7 +114,7 @@
   /* ---- volume + dtf ---- */
   .pdp-mid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: start; margin-top: 52px; }
   .pdp-mid:not(:has(.pdp-volume)) { grid-template-columns: minmax(0, 1fr); }
-  .pdp-volume-hd { font-size: 1.3rem; font-weight: 800; margin: 0 0 4px; }
+  .pdp-volume-hd { font-size: 1.3rem; font-weight: 800; margin: 0 0 4px; color: #104241; }
   .pdp-volume-hd span { color: var(--nt-blue); }
   .pdp-volume-note { font-size: 0.78rem; color: #6B7280; margin: 0 0 16px; }
   .pdp-volume-table { width: 100%; border-collapse: collapse; }
@@ -127,7 +127,7 @@
 
   .pdp-dtf { text-align: center; min-width: 0; }
   .pdp-mid:not(:has(.pdp-volume)) .pdp-dtf { width: 100%; max-width: 760px; margin: 0 auto; }
-  .pdp-dtf-hd { font-size: 1.15rem; font-weight: 800; margin: 0 0 6px; }
+  .pdp-dtf-hd { font-size: 1.15rem; font-weight: 800; margin: 0 0 6px; color: #104241; }
   .pdp-dtf-sub { font-size: 0.85rem; color: #6B7280; margin: 0 0 18px; }
   .pdp-dtf-panel { width: 100%; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 16px; text-align: left; background: #E8F5E9; border: 2px dashed #B6F000; border-radius: 10px; padding: 22px; overflow: hidden; }
   .pdp-dtf-icon { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--nt-blue); display: flex; align-items: center; justify-content: center; }
@@ -145,11 +145,12 @@
   .pdp-detail:not(:has(.pdp-acc)) { grid-template-columns: minmax(0, 1fr); }
   .pdp-detail-left, .pdp-detail-right { min-width: 0; }
   .pdp-description > *:first-child { margin-top: 0; }
-  .pdp-section-hd { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; }
+  .pdp-section-hd { font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; color: #104241; }
   /* The accordion column opens with a 1px rule and an 18px header pad, so the
      Description heading mirrors that geometry (rule kept transparent) to put the
      two column headings on the same baseline. */
   .pdp-detail-left .pdp-section-hd { border-top: 1px solid transparent; padding: 18px 0 0; margin: 0 0 14px; }
+  .product-desc-heading { font-size: 20px; font-weight: 700; line-height: 1.3; color: #0B3D2E; margin: 0 0 10px; }
   .pdp-description { font-size: 0.88rem; line-height: 1.75; color: #374151; }
   .pdp-acc { border-top: 1px solid var(--pdp-line); }
   .pdp-acc:last-child { border-bottom: 1px solid var(--pdp-line); }
@@ -257,9 +258,9 @@ rather than hard-coded. {%- endcomment -%}
       <div class="container pdp-topstrip-inner">
         <span class="pdp-topstrip-item pdp-topstrip-item--accent">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          {{ section.settings.strip_1 | default: 'Order by 5PM, Receive it Tomorrow' }}
+          {{ section.settings.strip_1 | default: 'Ships in 24 Hours — Order by 5PM EST' }}
         </span>
-        <span class="pdp-topstrip-item">{{ section.settings.strip_2 | default: 'Free Shipping at $99' }}</span>
+        <span class="pdp-topstrip-item">{{ section.settings.strip_2 | default: 'Free Local Delivery on $75+' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_3 | default: 'Free 45-Day Returns' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_4 | default: 'No Minimums' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_5 | default: 'No Minimums' }}</span>
@@ -473,7 +474,7 @@ rather than hard-coded. {%- endcomment -%}
     <div class="container pdp-mid">
       {%- if tier_blocks.size > 0 -%}
         <div class="pdp-volume">
-          <h2 class="pdp-volume-hd">Buy More <span>Save More</span></h2>
+          <p class="pdp-volume-hd">Buy More <span>Save More</span></p>
           {%- if section.settings.volume_note != blank -%}
             <p class="pdp-volume-note">{{ section.settings.volume_note }}</p>
           {%- endif -%}
@@ -509,7 +510,7 @@ rather than hard-coded. {%- endcomment -%}
 
       {%- if section.settings.show_dtf_upload -%}
         <div class="pdp-dtf">
-          <h2 class="pdp-dtf-hd">{{ section.settings.dtf_heading | default: 'Add DTF Transfers to your order' }}</h2>
+          <p class="pdp-dtf-hd">{{ section.settings.dtf_heading | default: 'Add DTF Transfers to your order' }}</p>
           <p class="pdp-dtf-sub">{{ section.settings.dtf_sub }}</p>
           {%- comment -%} Drag/drop or browse hands the file to the DTF transfer
           product page, which does the real upload + pricing. {%- endcomment -%}
@@ -550,7 +551,8 @@ rather than hard-coded. {%- endcomment -%}
     <div class="container pdp-detail">
       <div class="pdp-detail-left">
         {%- if product.description != blank -%}
-          <h2 class="pdp-section-hd">Description</h2>
+          <p class="pdp-section-hd">Description</p>
+          <h2 class="product-desc-heading">About the {{ product.title | escape }}</h2>
           <div class="pdp-description rte">{{ product.description }}</div>
         {%- endif -%}
       </div>
@@ -1034,8 +1036,8 @@ rather than hard-coded. {%- endcomment -%}
   "settings": [
     { "type": "header", "content": "Top strip" },
     { "type": "checkbox", "id": "show_info_strip", "label": "Show info strip", "default": true },
-    { "type": "text", "id": "strip_1", "label": "Item 1", "default": "Order by 5PM, Receive it Tomorrow" },
-    { "type": "text", "id": "strip_2", "label": "Item 2", "default": "Free Shipping at $99" },
+    { "type": "text", "id": "strip_1", "label": "Item 1", "default": "Ships in 24 Hours — Order by 5PM EST" },
+    { "type": "text", "id": "strip_2", "label": "Item 2", "default": "Free Local Delivery on $75+" },
     { "type": "text", "id": "strip_3", "label": "Item 3", "default": "Free 45-Day Returns" },
     { "type": "text", "id": "strip_4", "label": "Item 4", "default": "No Minimums" },
     { "type": "text", "id": "strip_5", "label": "Item 5", "default": "No Minimums" },
@@ -1068,7 +1070,7 @@ rather than hard-coded. {%- endcomment -%}
     { "type": "text", "id": "promo_eyebrow", "label": "Eyebrow label" },
     { "type": "text", "id": "promo_heading", "label": "Heading" },
     { "type": "text", "id": "promo_text", "label": "Text" },
-    { "type": "text", "id": "promo_badges", "label": "Badges (comma separated)", "default": "No Minimums, Free Shipping, Rush Delivery" },
+    { "type": "text", "id": "promo_badges", "label": "Badges (comma separated)", "default": "No Minimums, Wholesale Prices, Ships in 24 Hours" },
     { "type": "text", "id": "promo_button", "label": "Button label", "default": "Print My Blanks" },
     { "type": "url", "id": "promo_link", "label": "Button link" },
     { "type": "image_picker", "id": "promo_image", "label": "Banner image" },

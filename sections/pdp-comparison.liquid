@@ -9,7 +9,7 @@
 
     <header class="pdp-nextgen-head">
       <h2>{{ section.settings.heading | default: 'The Next Generation of DTF Transfers' }}</h2>
-      <p>{{ section.settings.intro | default: 'Experience richer colors, smoother gradients, and sharper details with Fineyst VIVID+ DTF printing. Our expanded 9-color CMYK + RGBO + White ink system is designed to bring vibrant, full-color artwork to life—at no additional printing upgrade cost.' }}</p>
+      <p>{{ section.settings.intro | default: 'Experience richer colors, smoother gradients, and sharper details with Fineyst ULTRA DTF printing. Our expanded 9-color CMYK + RGBO + White ink system is designed to bring vibrant, full-color artwork to life—at no additional printing upgrade cost.' }}</p>
     </header>
 
     <div class="pdp-nextgen-media">
@@ -18,7 +18,7 @@
         {%- assign s = shot | split: ',' -%}
         {%- if forloop.first -%}
           {%- assign shot_file = section.settings.image_ours | default: 'comp-img1.webp' -%}
-          {%- assign shot_tag = section.settings.label_ours | default: 'VIVID+ 9-Color DTF' -%}
+          {%- assign shot_tag = section.settings.label_ours | default: 'Fineyst ULTRA 9-Color DTF' -%}
           {%- assign shot_mod = 'ours' -%}
         {%- else -%}
           {%- assign shot_file = section.settings.image_theirs | default: 'comp-img2.webp' -%}
@@ -36,7 +36,7 @@
       <div class="pdp-compare-head">
         <div class="pdp-compare-col pdp-compare-col--ours">
           <strong>{{ section.settings.ours_title | default: 'Fineyst Standard DTF' }}</strong>
-          <span>{{ section.settings.ours_sub | default: 'VIVID+, 9-Color Printing' }}</span>
+          <span>{{ section.settings.ours_sub | default: 'Fineyst ULTRA, 9-Color Printing' }}</span>
         </div>
         <div class="pdp-compare-col pdp-compare-col--theirs">
           <strong>{{ section.settings.theirs_title | default: "Competitor's Standard DTF" }}</strong>
@@ -72,11 +72,11 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "The Next Generation of DTF Transfers" },
     { "type": "textarea", "id": "intro", "label": "Intro" },
     { "type": "text", "id": "image_ours", "label": "Our sample file", "default": "dtf-2.jpg" },
-    { "type": "text", "id": "label_ours", "label": "Our sample label", "default": "VIVID+ 9-Color DTF" },
+    { "type": "text", "id": "label_ours", "label": "Our sample label", "default": "Fineyst ULTRA 9-Color DTF" },
     { "type": "text", "id": "image_theirs", "label": "Competitor sample file", "default": "spt 1.webp" },
     { "type": "text", "id": "label_theirs", "label": "Competitor sample label", "default": "Industry Standard 5-Color DTF" },
     { "type": "text", "id": "ours_title", "label": "Our column title", "default": "Fineyst Standard DTF" },
-    { "type": "text", "id": "ours_sub", "label": "Our column subtitle", "default": "VIVID+, 9-Color Printing" },
+    { "type": "text", "id": "ours_sub", "label": "Our column subtitle", "default": "Fineyst ULTRA, 9-Color Printing" },
     { "type": "text", "id": "theirs_title", "label": "Competitor column title", "default": "Competitor's Standard DTF" },
     { "type": "text", "id": "theirs_sub", "label": "Competitor column subtitle", "default": "Basic, 5-Color Printing" }
   ],
@@ -94,10 +94,8 @@
     {
       "name": "PDP Comparison",
       "blocks": [
-        { "type": "row", "settings": { "ours": "9-Color Printing (CMYK + RGBO + White)", "theirs": "5-Color Printing (CMYK)" } },
-        { "type": "row", "settings": { "ours": "16.7 Million Colors", "theirs": "~20,000 Colors" } },
-        { "type": "row", "settings": { "ours": "Noticeably Brighter & More Saturated Prints", "theirs": "Muted / Dull Prints" } },
-        { "type": "row", "settings": { "ours": "Near Perfect Pantone Matching", "theirs": "Inconsistent / Washed Out" } }
+        { "type": "row", "settings": { "ours": "9-Color Printing (CMYK + RGBO + White)", "theirs": "5-Color Printing (CMYK + White)" } },
+        { "type": "row", "settings": { "ours": "Noticeably Brighter & More Saturated Prints", "theirs": "Muted / Dull Prints" } }
       ]
     }
   ]

@@ -6,7 +6,7 @@
 
 <header class="site-header">
   <div class="topbar">
-    {{ section.settings.announcement | default: 'FREE SHIPPING ON ALL TRANSFER ORDERS — PRINTED &amp; SHIPPED IN 24 HOURS' }}
+    {{ section.settings.announcement | default: 'NO MINIMUMS — PRINTED &amp; SHIPPED IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES' }}
   </div>
 
   <div class="navbar-bg">
@@ -23,12 +23,14 @@
       <div class="logo-wrap">
         <a href="/" class="logo">
           <img src="{{ 'logo1.png' | asset_url }}" alt="{{ shop.name }}" width="2151" height="731" class="navbar-logo">
+          <span class="visually-hidden">Home</span>
         </a>
       </div>
 
       <!-- Mobile: cart -->
       <div class="mobile-only mobile-cart">
         <a href="{{ routes.cart_url }}" class="icon-btn cart-icon-link" aria-label="Cart">
+          <span class="visually-hidden">Cart</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           {%- if cart.item_count > 0 -%}
             <span class="cart-count-badge" aria-label="{{ cart.item_count }} items in cart">{% if cart.item_count > 99 %}99+{% else %}{{ cart.item_count }}{% endif %}</span>
@@ -189,20 +191,20 @@
                   <ul>
                     <li><a href="/collections/bella-canvas">Bella + Canvas</a></li>
                     <li><a href="/collections/big-accessories">Big Accessories</a></li>
-                    <li><a href="/collections/champion">Champion</a></li>
+                    <li><a href="/collections/port-authority">Port Authority</a></li>
                     <li><a href="/collections/comfort-colors">Comfort Colors</a></li>
                     <li><a href="/collections/gildan">Gildan</a></li>
                     <li><a href="/collections/hanes">Hanes</a></li>
                     <li><a href="/collections/jerzees">Jerzees</a></li>
-                    <li><a href="/collections/nautica">Nautica</a></li>
+                    <li><a href="/collections/sport-tek">Sport-Tek</a></li>
                     <li><a href="/collections/next-level">Next Level</a></li>
                   </ul>
                 </div>
               </div>
               <div class="mega-footer mega-footer--banner">
                 <span class="mega-footer-note">
-                  <svg class="mega-footer-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                  <strong>FREE SHIPPING</strong>&nbsp;on blank apparel orders $59+
+                  <svg class="mega-footer-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                  <strong>Wholesale prices</strong>&nbsp;on 2,700+ blanks
                 </span>
                 <a href="/pages/all-apparel-collections" class="mega-footer-btn">Shop All Blank Apparel &rarr;</a>
               </div>
@@ -237,12 +239,15 @@
           </a>
         </div>
         <button class="icon-btn" aria-label="Search" id="searchToggleBtn">
+          <span class="visually-hidden">Search</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         </button>
         <a href="{{ routes.account_login_url }}" class="icon-btn" aria-label="Account">
+          <span class="visually-hidden">Account</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
         <a href="{{ routes.cart_url }}" class="icon-btn cart-icon-link" aria-label="Cart">
+          <span class="visually-hidden">Cart</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           {%- if cart.item_count > 0 -%}
             <span class="cart-count-badge" aria-label="{{ cart.item_count }} items in cart">{% if cart.item_count > 99 %}99+{% else %}{{ cart.item_count }}{% endif %}</span>
@@ -282,6 +287,7 @@
     <div class="sidebar-header">
       <a href="/">
         <img src="{{ 'logo1.png' | asset_url }}" alt="{{ shop.name }}" width="2151" height="731" class="navbar-logo">
+        <span class="visually-hidden">Home</span>
       </a>
       <button class="sidebar-close" id="mobileMenuClose" aria-label="Close menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -349,7 +355,7 @@
     <div class="sidebar-footer">
       <p>Need Help?</p>
       <a href="tel:{{ section.settings.phone | default: '+18884997708' | remove: '-' | remove: ' ' }}">{{ section.settings.phone | default: '1-888-499-7708' }}</a>
-      <span>Mon-Fri: 9AM - 5PM EST</span>
+      <span>Mon–Sun: 9AM – 9PM EST</span>
     </div>
   </div>
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -479,7 +485,7 @@
 {
   "name": "Header",
   "settings": [
-    { "type": "text", "id": "announcement", "label": "Announcement bar text", "default": "FREE SHIPPING ON ALL TRANSFER ORDERS — PRINTED & SHIPPED IN 24 HOURS" },
+    { "type": "text", "id": "announcement", "label": "Announcement bar text", "default": "NO MINIMUMS — PRINTED & SHIPPED IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES" },
     { "type": "url", "id": "cta_link", "label": "Header CTA link" },
     { "type": "text", "id": "phone", "label": "Support phone", "default": "1-888-499-7708" }
   ]
