@@ -1349,7 +1349,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       resultsEl.innerHTML = filtered.map(function (r) {
-        var iconHtml = r.image ? '<img src="' + r.image + '" alt="' + r.title + '">' : pageIcon();
+        var iconHtml = r.image ? '<img src="' + r.image + '" alt="' + String(r.title || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '">' : pageIcon();
         var desc = r.body ? r.body.replace(/<[^>]+>/g, '').substring(0, 90) + '…' : '';
         return '<a href="' + r.url + '" class="search-result-item">'
           + '<div class="search-result-icon">' + iconHtml + '</div>'

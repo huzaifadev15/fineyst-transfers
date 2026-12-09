@@ -55,7 +55,13 @@
               <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
                 <span class="visually-hidden">{{ item.product.title }}</span>
                 {%- if item.image -%}
-                  {{ item.image | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '120px', loading: 'lazy', alt: '', width: 120, height: 120 }}
+                  {%- liquid
+                    assign cart_alt = item.image.alt | default: item.product.title
+                    unless item.product.has_only_default_variant
+                      assign cart_alt = cart_alt | append: ' - ' | append: item.variant.title
+                    endunless
+                  -%}
+                  {{ item.image | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '120px', loading: 'lazy', alt: cart_alt, width: 120, height: 120 }}
                 {%- else -%}
                   <span class="cart-item__media-fallback"></span>
                 {%- endif -%}

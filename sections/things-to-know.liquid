@@ -17,7 +17,7 @@
       {%- for item in media -%}
         {%- assign m = item | split: ',' -%}
         <div class="things-know__media-card things-know__media-card--{{ m[1] }}">
-          <img src="{{ m[0] | strip | asset_url }}" alt="" loading="lazy" width="520" height="520">
+          <img src="{{ m[0] | strip | asset_url }}" alt="{%- assign alt_fallback = section.settings.eyebrow | default: 'Things to Know' -%}{%- capture asset_alt -%}{% render 'asset-alt', file: m[0], fallback: alt_fallback %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy" width="520" height="520">
         </div>
       {%- endfor -%}
     </div>

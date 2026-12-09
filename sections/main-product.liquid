@@ -7,7 +7,7 @@
   <div class="container product-inner">
     <div class="product-media">
       {% if product.featured_image %}
-        {{ product.featured_image | image_url: width: 800 | image_tag }}
+        {{ product.featured_image | image_url: width: 800 | image_tag: alt: product.title }}
       {% else %}
         <div class="hero-media-placeholder"></div>
       {% endif %}

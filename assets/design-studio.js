@@ -216,7 +216,7 @@ function build() {
       p.innerHTML = `<button class="fs-add" id="ub">⬆  Upload image</button><input type="file" id="uf" accept="image/*" multiple hidden><p class="fs-note">PNG, JPG, SVG or WEBP. For PDF, AI, EPS or PSD files, use Browse Files on the product page.</p><div class="fs-grid" id="ug"></div>`;
       q('#ub').onclick = () => q('#uf').click();
       q('#uf').onchange = e => { [...e.target.files].forEach(f => { const r = new FileReader(); r.onload = () => { ups.unshift(r.result); if (ups.length > 12) ups.pop(); addImg(r.result); panel() }; r.readAsDataURL(f) }); e.target.value = '' };
-      ups.forEach(s => { const d = el(`<div class="fs-card"><img src="${s}" alt=""></div>`); d.onclick = () => addImg(s); q('#ug').appendChild(d) });
+      ups.forEach(s => { const d = el(`<div class="fs-card"><img src="${s}" alt="Uploaded image"></div>`); d.onclick = () => addImg(s); q('#ug').appendChild(d) });
     } else if (tab === 'elements') {
       p.innerHTML = `<h4>Shapes</h4>${sw(fill, 'fill')}<div class="fs-grid" id="eg"></div>`;
       qa('[data-sw] button').forEach(b => b.onclick = () => { fill = b.dataset.c; panel() });
@@ -235,7 +235,7 @@ function build() {
         const mx = Math.max(CW(), CH()), d = { id: Date.now(), name: q('#nm').value || 'Untitled design', w: S.w, h: S.h, json: snap(), thumb: fc.toDataURL({ format: 'png', multiplier: 160 / mx }) };
         fc.discardActiveObject(); if (putD([d].concat(getD())) ) { say('Saved.'); panel() } else say('Browser storage is full. Delete an older design and try again.');
       };
-      list.forEach(d => { const c = el(`<div class="fs-card"><img src="${d.thumb}" alt=""><small>${esc(d.name)}</small><button class="fs-btn" style="margin-top:6px;padding:3px 8px;font-size:12px">Delete</button></div>`);
+      list.forEach(d => { const c = el(`<div class="fs-card"><img src="${d.thumb}" alt="${esc(d.name)}"><small>${esc(d.name)}</small><button class="fs-btn" style="margin-top:6px;padding:3px 8px;font-size:12px">Delete</button></div>`);
         c.onclick = e => { if (e.target.tagName === 'BUTTON') { putD(getD().filter(x => x.id !== d.id)); return panel() }
           if (fc.getObjects().length && !confirm('Replace what is on the canvas with this design?')) return;
           S.w = d.w; S.h = d.h; q('#sz').value = d.w + 'x' + d.h; fc.setDimensions({ width: CW(), height: CH() }); q('#nm').value = d.name; restore(d.json); U.push(cur); fit() };

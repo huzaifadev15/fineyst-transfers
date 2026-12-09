@@ -408,6 +408,9 @@
       if (img && newSrc) {
         img.src = newSrc;
         img.removeAttribute('srcset');
+        var cardTitle = card.querySelector('.product-card-title');
+        var colorName = swatch.getAttribute('aria-label');
+        if (cardTitle && colorName) img.alt = cardTitle.textContent.trim() + ' - ' + colorName;
       }
     });
   });

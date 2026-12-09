@@ -1,0 +1,31 @@
+{%- comment -%}
+  Outputs plain-text (unescaped) alt text for a product image:
+  - the image's own alt text from Shopify admin, if set;
+  - otherwise the product title, plus the colour when the image is attached
+    to a variant, e.g. "Gildan 5000 Heavy Cotton T-Shirt - Black".
+
+  Escape it at the point of use:
+    {%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}
+    <img alt="{{ img_alt | escape }}">      or      image_tag: alt: img_alt
+{%- endcomment -%}
+{%- liquid
+  if image.alt != blank
+    echo image.alt
+  else
+    assign alt_text = product.title
+    assign color_index = nil
+    for option in product.options_with_values
+      assign option_name = option.name | downcase
+      if option_name == 'color' or option_name == 'colour'
+        assign color_index = forloop.index0
+      endif
+    endfor
+    if color_index != nil and image.variants.size > 0
+      assign color_value = image.variants.first.options[color_index]
+      if color_value != blank
+        assign alt_text = alt_text | append: ' - ' | append: color_value
+      endif
+    endif
+    echo alt_text
+  endif
+-%}
