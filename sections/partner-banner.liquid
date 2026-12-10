@@ -1,7 +1,6 @@
 {%- comment -%}
   Partner Banner — a full-width dark strip with a partner mark and line of text,
-  sitting between page content and the footer. Mirrors the Ninja Transfers
-  "Official Partner" strip.
+  sitting between page content and the footer. An "Official Partner" strip.
 {%- endcomment -%}
 
 <section class="partner-banner"{% if section.settings.static_bg != blank %} style="background-image: linear-gradient(rgba(6,40,27,0.86), rgba(6,40,27,0.86)), url('{{ section.settings.static_bg | strip | asset_url }}');"{% endif %}>
