@@ -23,6 +23,79 @@
   {%- endif %}
   <link rel="canonical" href="{{ canonical }}">
 
+  {%- if template.name == 'index' -%}
+    {%- comment -%} Homepage structured data: Organization, Store (LocalBusiness) and WebSite. Every Liquid value goes through | json. {%- endcomment -%}
+    {%- liquid
+      assign ld_logo = 'logo1.png' | asset_url | prepend: 'https:'
+      assign ld_search_target = shop.url | append: '/search?q={search_term_string}'
+      assign ld_social = ''
+      assign ld_social_keys = 'social_instagram_link,social_facebook_link,social_tiktok_link,social_youtube_link,social_twitter_link,social_pinterest_link,social_linkedin_link' | split: ','
+      for ld_key in ld_social_keys
+        assign ld_link = settings[ld_key] | strip
+        if ld_link != blank
+          assign ld_social = ld_social | append: ld_link | append: '|'
+        endif
+      endfor
+      assign ld_same_as = ld_social | split: '|'
+    -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": {{ shop.url | append: '/#organization' | json }},
+            "name": "Fineyst Transfers",
+            "url": {{ shop.url | json }},
+            "logo": {{ ld_logo | json }},
+            "email": "info@fineysttransfers.com",
+            "telephone": "+1-443-473-4243",
+            "sameAs": {{ ld_same_as | json }}
+          },
+          {
+            "@type": "Store",
+            "@id": {{ shop.url | append: '/#store' | json }},
+            "name": "Fineyst Transfers",
+            "parentOrganization": { "@id": {{ shop.url | append: '/#organization' | json }} },
+            "url": {{ shop.url | json }},
+            "telephone": "+1-443-473-4243",
+            "email": "info@fineysttransfers.com",
+            "image": {{ ld_logo | json }},
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "8 E Seminary Ave",
+              "addressLocality": "Timonium",
+              "addressRegion": "MD",
+              "postalCode": "21093",
+              "addressCountry": "US"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "09:00",
+                "closes": "21:00"
+              }
+            ],
+            "areaServed": "US"
+          },
+          {
+            "@type": "WebSite",
+            "@id": {{ shop.url | append: '/#website' | json }},
+            "url": {{ shop.url | json }},
+            "name": "Fineyst Transfers",
+            "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {{ ld_search_target | json }},
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
+  {%- endif %}
+
   {%- if settings.favicon != blank -%}
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
