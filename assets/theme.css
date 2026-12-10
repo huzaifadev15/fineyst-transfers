@@ -2191,7 +2191,7 @@ body.template-index main { padding-top: 0; }
 }
 
 /* =========================================================
-   PDP SECTIONS (structure mirrors the Ninja Transfers PDP)
+   PDP SECTIONS (structure mirrors the  Transfers PDP)
    ========================================================= */
 
 /* ----- Product Details + info accordion ----- */
@@ -2586,7 +2586,7 @@ body.template-index main { padding-top: 0; }
 .partner-banner-text { margin: 0; color: #fff; font-size: clamp(16px, 2vw, 22px); font-weight: 800; letter-spacing: -0.01em; }
 
 /* =========================================================
-   PDP TOP — gallery + upload card, matched to the Ninja layout
+   PDP TOP — gallery + upload card, matched to the layout
    ========================================================= */
 
 /* Gallery: taller main frame, arrows floated over it, promo card beneath */
