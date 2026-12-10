@@ -105,6 +105,9 @@
       }
     </script>
   {%- endif %}
+  {%- if template.name == 'product' or template.name == 'collection' -%}
+    {% render 'product-schema' %}
+  {%- endif %}
 
   {%- if settings.favicon != blank -%}
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
