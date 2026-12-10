@@ -1,7 +1,7 @@
 {%- comment -%}
   Structured data for product and collection pages. Rendered once in <head> from layout/theme.liquid.
   - Product (product template): name, description, url, up to 5 images, sku, gtin, brand, offers.
-    Offers only count variants priced above $0; with none (e.g. $0 gang sheet variants) "offers" is left out.
+    Offers only count variants priced above $0; with none (e.g. $0 gang sheet variants) the Product block is not output.
     No aggregateRating or review.
   - BreadcrumbList: Home > collection (when the URL carries one) > product, or Home > collection.
   Every Liquid value goes through | json.
@@ -73,7 +73,7 @@
     endif
   endif
 -%}
-{%- if template.name == 'product' -%}
+{%- if template.name == 'product' and o_count > 0 -%}
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
