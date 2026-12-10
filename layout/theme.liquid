@@ -48,6 +48,15 @@
             "name": "Fineyst Transfers",
             "url": {{ shop.url | json }},
             "logo": {{ ld_logo | json }},
+            "image": {{ ld_logo | json }},
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "8 E Seminary Ave",
+              "addressLocality": "Timonium",
+              "addressRegion": "MD",
+              "postalCode": "21093",
+              "addressCountry": "US"
+            },
             "email": "info@fineysttransfers.com",
             "telephone": "+1-443-473-4243",
             "sameAs": {{ ld_same_as | json }}
@@ -77,7 +86,8 @@
                 "closes": "21:00"
               }
             ],
-            "areaServed": "US"
+            "areaServed": "US",
+            "priceRange": "$$"
           },
           {
             "@type": "WebSite",
