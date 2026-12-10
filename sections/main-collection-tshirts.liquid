@@ -1,5 +1,5 @@
 <style>
-  /* ---- Ninja-style blanks collection ---- */
+  /* ---- Blanks collection ---- */
   .main-collection-tshirts { --coll-accent: var(--brand); --coll-ink: #0F0F1A; --coll-line: #E6E6EA; background: #fff; padding-bottom: 56px; }
   .coll-wide { max-width: 1400px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
 
@@ -594,7 +594,7 @@
     renderChips();
   }
 
-  // Count badge on each collapsed group header, like Ninja's.
+  // Count badge on each collapsed group header.
   function renderBadges() {
     document.querySelectorAll('[data-filter-group]').forEach(function (group) {
       var n = group.querySelectorAll('input[data-facet]:checked, .filter-swatch.is-active, input[name^="filter."]:checked').length;
