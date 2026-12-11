@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5CT2SFR9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page_title }}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains 'Fineyst' %} | Fineyst Transfers{% endunless %}</title>  {%- assign meta_description = page_description -%}
