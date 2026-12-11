@@ -2831,6 +2831,7 @@ body.template-index main { padding-top: 0; }
     margin: 0;
     padding: 4px 16px 12px;
     overflow-x: auto;
+    contain: layout;
     scroll-snap-type: x mandatory;
     scroll-padding-left: 16px;
     -webkit-overflow-scrolling: touch;
