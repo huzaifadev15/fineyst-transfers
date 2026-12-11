@@ -155,6 +155,8 @@
     {{ content_for_layout }}
   </main>
   {% section 'footer' %}
+  {% render 'cart-drawer' %}
+  <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
   <script src="{{ 'pdp-upsell.js' | asset_url }}" defer></script>
 </body>
