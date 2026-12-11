@@ -1,0 +1,27 @@
+<div class="fineyst-cart-drawer" data-fineyst-cart-drawer aria-hidden="true">
+  <button class="fineyst-cart-drawer__backdrop" type="button" data-cart-drawer-close aria-label="Close cart"></button>
+  <aside class="fineyst-cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="FineystCartDrawerTitle" tabindex="-1">
+    <header class="fineyst-cart-drawer__header">
+      <h2 id="FineystCartDrawerTitle">Your cart</h2>
+      <button class="fineyst-cart-drawer__close" type="button" data-cart-drawer-close aria-label="Close cart">&times;</button>
+    </header>
+
+    <p class="fineyst-cart-drawer__status" data-cart-drawer-status role="status" aria-live="polite" hidden></p>
+    <div class="fineyst-cart-drawer__items" data-cart-drawer-items></div>
+    <div class="fineyst-cart-drawer__empty" data-cart-drawer-empty hidden>
+      <p>Your cart is empty.</p>
+      <a href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+    </div>
+
+    <footer class="fineyst-cart-drawer__footer" data-cart-drawer-footer hidden>
+      <div class="fineyst-cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <strong data-cart-drawer-subtotal>$0.00</strong>
+      </div>
+      <p>Shipping and taxes are calculated at checkout.</p>
+      <button class="fineyst-cart-drawer__checkout" type="button" data-cart-drawer-checkout>Checkout</button>
+      <a class="fineyst-cart-drawer__view-cart" href="{{ routes.cart_url }}">View cart</a>
+      <button class="fineyst-cart-drawer__continue" type="button" data-cart-drawer-close>Continue shopping</button>
+    </footer>
+  </aside>
+</div>

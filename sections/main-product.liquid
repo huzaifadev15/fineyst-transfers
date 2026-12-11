@@ -17,16 +17,21 @@
       <p class="price-note">{{ product.price | money }}</p>
       <div class="product-description">{{ product.description }}</div>
       {% unless product.has_only_default_variant %}
-        {% for option in product.options_with_values %}
-          <label>{{ option.name }}
-            <select name="options[{{ option.name }}]">
-              {% for value in option.values %}
-                <option value="{{ value }}">{{ value }}</option>
-              {% endfor %}
-            </select>
-          </label>
-        {% endfor %}
+        <label>Choose an option
+          <select data-product-variant aria-label="Choose a product variant">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}"
+                {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}>
+                {{ variant.title }} — {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        </label>
       {% endunless %}
+      <label>Quantity
+        <input type="number" min="1" value="1" data-product-quantity>
+      </label>
       <div class="pdp-form">
         <span data-artwork-carriers hidden></span>
         <div class="pdp-buy">
@@ -35,7 +40,7 @@
             data-product-title="{{ product.title | escape }}"
             data-variant-price="{{ product.price | money_without_currency }}"
             {% unless product.available %}disabled{% endunless %}>
-            {% if product.available %}PROCEED TO CHECKOUT{% else %}SOLD OUT{% endif %}
+            {% if product.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
           </button>
         </div>
       </div>

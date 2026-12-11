@@ -5,6 +5,16 @@
   each line's custom attributes (artwork URL, sheet size, film).
 {%- endcomment -%}
 
+{%- assign cart_display_total = cart.total_price -%}
+{%- for item in cart.items -%}
+  {%- assign custom_unit_price = item.properties['_Fineyst unit price'] | plus: 0 -%}
+  {%- if custom_unit_price > 0 -%}
+    {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
+    {%- assign custom_line_cents = custom_unit_cents | times: item.quantity -%}
+    {%- assign cart_display_total = cart_display_total | minus: item.final_line_price | plus: custom_line_cents -%}
+  {%- endif -%}
+{%- endfor -%}
+
 <section class="cart-page" data-cart-root data-item-count="{{ cart.item_count }}">
   <div class="container cart-page__inner">
 
@@ -50,6 +60,13 @@
                 endif
               endif
             -%}
+            {%- assign custom_unit_price = item.properties['_Fineyst unit price'] | plus: 0 -%}
+            {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
+            {%- assign custom_base_price = item.properties['_Fineyst base unit price'] | plus: 0 -%}
+            {%- assign custom_base_cents = custom_base_price | times: 100 | round -%}
+            {%- assign artwork_preview = item.properties['_Fineyst artwork URL'] | default: item.properties['Artwork'] | default: item.properties['Artwork 1'] -%}
+            {%- assign artwork_protocol = artwork_preview | slice: 0, 8 | downcase -%}
+            {%- assign artwork_http_protocol = artwork_preview | slice: 0, 7 | downcase -%}
             <div class="cart-item" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
 
               <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
@@ -62,6 +79,8 @@
                     endunless
                   -%}
                   {{ item.image | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '120px', loading: 'lazy', alt: cart_alt, width: 120, height: 120 }}
+                {%- elsif artwork_protocol == 'https://' or artwork_http_protocol == 'http://' -%}
+                  <img src="{{ artwork_preview | escape }}" alt="Uploaded artwork preview" width="120" height="120" loading="lazy">
                 {%- else -%}
                   <span class="cart-item__media-fallback"></span>
                 {%- endif -%}
@@ -77,7 +96,14 @@
                 {%- assign has_props = false -%}
                 {%- for p in item.properties -%}
                   {%- assign first_char = p.first | slice: 0 -%}
+                  {%- assign is_artwork = false -%}
+                  {%- if p.first == '_Fineyst artwork URL' or p.first contains '_Fineyst artwork URL ' -%}
+                    {%- assign is_artwork = true -%}
+                  {%- endif -%}
                   {%- if p.last != blank and first_char != '_' -%}
+                    {%- assign has_props = true -%}
+                  {%- endif -%}
+                  {%- if p.last != blank and is_artwork -%}
                     {%- assign has_props = true -%}
                   {%- endif -%}
                 {%- endfor -%}
@@ -85,11 +111,32 @@
                 {%- if has_props -%}
                   <ul class="cart-item__props">
                     {%- for p in item.properties -%}
+                      {%- assign is_artwork = false -%}
+                      {%- if p.first == '_Fineyst artwork URL' or p.first contains '_Fineyst artwork URL ' -%}
+                        {%- assign is_artwork = true -%}
+                      {%- endif -%}
                       {%- assign first_char = p.first | slice: 0 -%}
+                      {%- assign prop_protocol = p.last | slice: 0, 8 | downcase -%}
+                      {%- assign prop_http_protocol = p.last | slice: 0, 7 | downcase -%}
+                      {%- assign show_property = false -%}
                       {%- if p.last != blank and first_char != '_' -%}
+                        {%- assign show_property = true -%}
+                      {%- endif -%}
+                      {%- if p.last != blank and is_artwork -%}
+                        {%- assign show_property = true -%}
+                      {%- endif -%}
+                      {%- if show_property -%}
                         <li>
-                          <span class="cart-item__prop-key">{{ p.first }}:</span>
-                          {%- if p.last contains 'http' -%}
+                          {%- unless is_artwork -%}<span class="cart-item__prop-key">{{ p.first }}:</span>{%- endunless -%}
+                          {%- if is_artwork or p.first == 'Artwork' or p.first contains 'Artwork ' -%}
+                            {%- if prop_protocol == 'https://' or prop_http_protocol == 'http://' -%}
+                              <a class="cart-item__artwork-link" href="{{ p.last | escape }}" target="_blank" rel="noopener">
+                                <img class="cart-item__artwork-preview" src="{{ p.last | escape }}" alt="Uploaded artwork preview" width="72" height="72" loading="lazy">
+                              </a>
+                            {%- else -%}
+                              {{ p.last }}
+                            {%- endif -%}
+                          {%- elsif prop_protocol == 'https://' or prop_http_protocol == 'http://' -%}
                             <a href="{{ p.last }}" target="_blank" rel="noopener">{{ p.last | split: '/' | last | truncate: 28 }}</a>
                           {%- else -%}
                             {{ p.last }}
@@ -108,7 +155,9 @@
                   </ul>
                 {%- endif -%}
 
-                <p class="cart-item__unit">{{ item.original_price | money }} each</p>
+                <p class="cart-item__unit" data-cart-item-unit>
+                  {% if custom_unit_cents > 0 %}{{ custom_unit_cents | money }}{% else %}{{ item.original_price | money }}{% endif %} each
+                </p>
               </div>
 
               <div class="cart-item__qty">
@@ -135,10 +184,20 @@
               </div>
 
               <div class="cart-item__total">
-                {%- if item.original_line_price != item.final_line_price -%}
-                  <s class="cart-item__was">{{ item.original_line_price | money }}</s>
+                {%- assign display_was_cents = item.original_line_price -%}
+                {%- if custom_unit_cents > 0 -%}
+                  {%- if custom_base_cents > custom_unit_cents -%}
+                    {%- assign display_was_cents = custom_base_cents | times: item.quantity -%}
+                  {%- else -%}
+                    {%- assign display_was_cents = 0 -%}
+                  {%- endif -%}
                 {%- endif -%}
-                <span class="cart-item__price">{{ item.final_line_price | money }}</span>
+                <s class="cart-item__was" data-cart-item-was {% if display_was_cents <= item.final_line_price %}hidden{% endif %}>
+                  {% if custom_unit_cents > 0 %}{{ display_was_cents | money }}{% else %}{{ item.original_line_price | money }}{% endif %}
+                </s>
+                <span class="cart-item__price" data-cart-item-price>
+                  {% if custom_unit_cents > 0 %}{{ custom_unit_cents | times: item.quantity | money }}{% else %}{{ item.final_line_price | money }}{% endif %}
+                </span>
               </div>
 
             </div>
@@ -150,7 +209,7 @@
 
           <div class="cart-summary__row">
             <span>Subtotal</span>
-            <span>{{ cart.total_price | money }}</span>
+            <span data-cart-subtotal>{{ cart_display_total | money }}</span>
           </div>
 
           {%- for d in cart.cart_level_discount_applications -%}
@@ -168,7 +227,7 @@
           <p class="cart-summary__note">Taxes and any discount codes are applied at checkout.</p>
 
           <button type="submit" name="checkout" class="btn btn-accent cart-summary__checkout" data-cart-checkout>
-            Checkout &middot; {{ cart.total_price | money }}
+            Checkout &middot; <span data-cart-checkout-price>{{ cart_display_total | money }}</span>
           </button>
 
           <p class="cart-checkout-msg" data-checkout-msg role="status" hidden></p>
@@ -195,14 +254,8 @@
               {
                 "variantId": {{ item.variant_id | json }},
                 "quantity": {{ item.quantity }},
-                "productTitle": {{ item.product.title | json }}
-                {%- for p in item.properties -%}
-                  {%- if p.last != blank -%}
-                    {%- if p.first == 'Artwork' %}, "artworkUrl": {{ p.last | json }}{% endif -%}
-                    {%- if p.first == 'Sheet Length' %}, "sheetFt": {{ p.last | json }}{% endif -%}
-                    {%- if p.first == 'Film' %}, "film": {{ p.last | json }}{% endif -%}
-                  {%- endif -%}
-                {%- endfor -%}
+                "productTitle": {{ item.product.title | json }},
+                "properties": {{ item.properties | json }}
               }{% unless forloop.last %},{% endunless %}
             {%- endfor -%}
           ]
@@ -293,6 +346,7 @@
         current.replaceWith(next);
 
         updateHeaderCount(r.data.item_count);
+        if (window.FineystCartDrawer) window.FineystCartDrawer.refreshCartPagePricing();
         announce(quantity === 0 ? 'Item removed from cart.' : 'Cart updated.');
         setBusy(false);
       })
@@ -386,12 +440,26 @@
     }
 
     var payloadEl = document.querySelector('[data-cart-payload]');
-    var payload = null;
-    if (payloadEl) {
-      try { payload = JSON.parse(payloadEl.textContent); } catch (err) { payload = null; }
+    if (!payloadEl || !window.FineystCartDrawer) {
+      showAlert('Cart checkout is unavailable. Please refresh the page and try again.');
+      return;
     }
-    if (!payload || !payload.lineItems || !payload.lineItems.length) {
-      window.location.href = '/checkout';
+
+    var payload;
+    try {
+      payload = JSON.parse(payloadEl.textContent);
+    } catch (err) {
+      showAlert('Could not read your cart. Please refresh the page and try again.');
+      return;
+    }
+    if (!payload.lineItems || !payload.lineItems.length) {
+      showAlert('Your cart is empty.');
+      return;
+    }
+    try {
+      payload.lineItems = window.FineystCartDrawer.prepareCheckout(payload.lineItems);
+    } catch (err) {
+      showAlert(err.message);
       return;
     }
 
@@ -419,14 +487,14 @@
         window.location.href = r2.data.invoiceUrl;
       })
       .catch(function (err) {
-        // Never strand the customer: fall back to Shopify's own checkout.
+        // Keep customers in the cart when custom pricing cannot be prepared.
         btn.textContent = label;
         btn.classList.remove('is-loading');
         if (msg) {
-          msg.textContent = err.message + ' Continuing with standard checkout…';
+          msg.textContent = err.message;
           msg.hidden = false;
         }
-        setTimeout(function () { window.location.href = '/checkout'; }, 1200);
+        setBusy(false);
       });
   }
 })();

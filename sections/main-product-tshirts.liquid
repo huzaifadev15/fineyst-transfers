@@ -465,7 +465,7 @@ rather than hard-coded. {%- endcomment -%}
 
         <button type="button" class="pdp-add-to-cart" data-checkout-btn
           data-variant-id="gid://shopify/ProductVariant/{{ product.selected_or_first_available_variant.id }}"
-          data-product-title="{{ product.title | escape }}">PROCEED TO CHECKOUT</button>
+          data-product-title="{{ product.title | escape }}">ADD TO CART</button>
         <p class="pdp-cart-msg" data-cart-msg hidden></p>
       </form>
     </div>
@@ -871,52 +871,11 @@ rather than hard-coded. {%- endcomment -%}
 
   /* ---------- Add to cart (multi-variant) ---------- */
   var form = root.querySelector('[data-pdp-form]');
-  var msg = root.querySelector('[data-cart-msg]');
-  var addBtn = root.querySelector('[data-add-to-cart]');
-
-  function showMsg(text, kind) {
-    if (!msg) return;
-    msg.textContent = text;
-    msg.className = 'pdp-cart-msg ' + (kind === 'error' ? 'is-error' : 'is-success');
-    msg.hidden = false;
-  }
-
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var items = [];
-      sizeGrid.querySelectorAll('[data-variant-qty]').forEach(function (input) {
-        var n = parseInt(input.value, 10) || 0;
-        if (n > 0) items.push({ id: parseInt(input.dataset.variantQty, 10), quantity: n });
-      });
-
-      if (!items.length) {
-        showMsg('Enter a quantity for at least one size.', 'error');
-        return;
-      }
-
-      addBtn.disabled = true;
-      addBtn.textContent = 'ADDING…';
-
-      fetch('/cart/add.js', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: items })
-      })
-        .then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body }; }); })
-        .then(function (res) {
-          if (!res.ok) throw new Error(res.body && res.body.description ? res.body.description : 'Could not add to cart.');
-          var count = items.reduce(function (n, i) { return n + i.quantity; }, 0);
-          showMsg(count + (count === 1 ? ' item' : ' items') + ' added to your cart.', 'success');
-          sizeGrid.querySelectorAll('[data-variant-qty]').forEach(function (i) { i.value = 0; });
-          updateSummary();
-          document.dispatchEvent(new CustomEvent('cart:updated'));
-        })
-        .catch(function (err) { showMsg(err.message, 'error'); })
-        .finally(function () {
-          addBtn.disabled = false;
-          addBtn.textContent = 'ADD TO CART';
-        });
+      var button = form.querySelector('[data-checkout-btn]');
+      if (button) button.click();
     });
   }
 

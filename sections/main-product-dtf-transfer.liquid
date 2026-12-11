@@ -690,7 +690,7 @@
         </div>
       </div>
 
-      <h2 class="editor-step editor-checkout-heading"><span>Add Another Design</span> or Checkout</h2>
+      <h2 class="editor-step editor-checkout-heading"><span>Add Another Design</span> or Add to Cart</h2>
 
       {% if section.settings.show_buy_form %}
       {%- comment -%} Artwork is uploaded to Shopify Files via the app proxy and
@@ -701,7 +701,7 @@
           <button type="button" class="btn-checkout" data-checkout-btn
             data-variant-id="gid://shopify/ProductVariant/{{ product.selected_or_first_available_variant.id }}"
             data-product-title="{{ product.title | escape }}">
-            PROCEED TO CHECKOUT
+            ADD TO CART
           </button>
         </div>
       </div>
@@ -937,19 +937,6 @@
   zone.addEventListener('drop', function (e) {
     if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
   });
-
-  /* ---------- Proceed to checkout: add to cart then redirect ---------- */
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var btn = form.querySelector('[type="submit"]');
-      if (btn) { btn.disabled = true; btn.textContent = 'Adding to cart…'; }
-      var data = new FormData(form);
-      fetch('/cart/add.js', { method: 'POST', body: data })
-        .then(function() { window.location.href = '/checkout'; })
-        .catch(function() { form.submit(); });
-    });
-  }
 
   /* ---------- Cashback amount: update from dtf:total-updated event ---------- */
   document.addEventListener('dtf:total-updated', function(e) {
