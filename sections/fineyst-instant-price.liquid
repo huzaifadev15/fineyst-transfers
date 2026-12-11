@@ -144,6 +144,22 @@
 
 <script>
 (function(){
+  /* DTF by size: price per piece from print area (sq in), in 10 sq-in slabs between anchor prices. */
+  const DTF_ANCH=[[9,0.37],[19,1.09],[29,1.90],[39,2.28],[49,3.33],[59,3.96],[69,4.28],[79,5.43],[89,5.81],[99,6.34],[109,7.39],[119,8.12],[129,8.65],[139,9.17],[149,9.70],[159,10.01],[169,10.26],[189,11.31],[199,11.84],[209,12.36],[269,15.51],[309,16.56],[359,17.61],[399,18.14],[449,18.66],[519,19.99]];
+  function dtfBase(w,h){
+    const a=w*h;
+    if(a<=9) return 0.37;
+    const b=Math.ceil((a-9)/10-1e-9)*10+9;   // 10 sq-in slabs: 9,19,29,39...
+    if(b>=519) return 19.99;
+    for(let i=0;i<DTF_ANCH.length;i++){
+      const [k,p]=DTF_ANCH[i];
+      if(k===b) return p;
+      if(k>b){const [k0,p0]=DTF_ANCH[i-1];return Math.round((p0+(p-p0)*(b-k0)/(k-k0))*100)/100;}
+    }
+    return 19.99;
+  }
+  /* DTF by size quantity tiers [min qty, discount]: 1-14 0%, 15-49 20%, 50-99 30%, 100-249 40%, 250+ 50%. */
+  const DTF_TIERS=[[1,0],[15,.2],[50,.3],[100,.4],[250,.5]];
   function init(scope){
   scope.querySelectorAll('.fx-wrap[data-fx]').forEach(function(root){
     if(root.dataset.ready)return; root.dataset.ready=1;
@@ -212,7 +228,7 @@
       }).catch(function(){c.loading=0});
     }
     var C={
-      dtf:{label:'DTF by size',rate:num(d.dtfRate,.045),min:num(d.dtfMin,.18),url:d.dtfUrl,pre:presets(d.dtfPresets)},
+      dtf:{label:'DTF by size',price:dtfBase,tiers:DTF_TIERS,url:d.dtfUrl,pre:presets(d.dtfPresets)},
       uv:{label:'UV DTF by size',rate:num(d.uvRate,.08),min:num(d.uvMin,.3),url:d.uvUrl,pre:presets(d.uvPresets),sizes:sizeList(d.uvSizes)},
       gang:{label:'DTF gang sheet',rate:num(d.gangRate,.02),min:num(d.gangMin,6),url:d.gangUrl,pre:presets(''),sheet:true,sizesStr:d.gangSizes,product:d.gangProduct},
       uvgang:{label:'UV DTF gang sheet',rate:num(d.uvgangRate,.06),min:num(d.uvgangMin,8),url:d.uvgangUrl,pre:presets(''),sheet:true,sizesStr:d.uvgangSizes,product:d.uvgangProduct}
@@ -231,6 +247,11 @@
     });
     function unit(c,w,h){
       var a=w+'x'+h,b=h+'x'+w;
+      /* DTF by size: chips and typed sizes both use dtfBase(); shorter side over the max is too big. */
+      if(c.price){
+        if(Math.min(w,h)>maxSide)return {p:0,tooBig:true};
+        return {p:c.price(w,h),preset:c.pre.map[a]!=null||c.pre.map[b]!=null};
+      }
       if(c.pre.map[a]!=null)return {p:c.pre.map[a],preset:true,sheet:c.sheet?a:null};
       if(c.pre.map[b]!=null)return {p:c.pre.map[b],preset:true,sheet:c.sheet?b:null};
       /* Gang sheets are sold by sheet: a typed size costs the cheapest real sheet it fits on,
@@ -247,14 +268,18 @@
       return {p:Math.max(c.min,w*h*c.rate),preset:false};
     }
     var sheetDisc=d.sheetDisc==='true';
-    function disc(c,q){if(c.sheet&&!sheetDisc)return 0;var x=0;tiers.forEach(function(t){if(q>=t[0])x=t[1]});return x}
+    function disc(c,q){if(c.sheet&&!sheetDisc)return 0;var x=0;(c.tiers||tiers).forEach(function(t){if(q>=t[0])x=t[1]});return x}
+    /* Per-piece price after discount; DTF by size rounds UP to the cent. */
+    function perPiece(c,p,dc){return c.tiers?Math.ceil(Math.round(p*(1-dc)*10000)/100)/100:p*(1-dc)}
 
     function render(){
       var c=C[type],W=parseFloat(inW.value),H=parseFloat(inH.value),q=Math.max(1,parseInt(inQ.value)||1),maxH=c.maxH;
       if(c.sheet)loadSheets(c);
-      inH.max=maxH;
-      if(W>maxSide){W=maxSide;inW.value=maxSide}
-      if(H>maxH){H=maxH;inH.value=maxH}
+      inH.max=c.price?'':maxH;inW.max=c.price?'':maxSide;
+      if(!c.price){
+        if(W>maxSide){W=maxSide;inW.value=maxSide}
+        if(H>maxH){H=maxH;inH.value=maxH}
+      }
       Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===type)});
       sizes.innerHTML='';
       /* Chips: preset sizes (DTF, gang sheets) or a size list priced by the same unit() the inputs use (UV DTF). */
@@ -262,7 +287,7 @@
         return {w:s.w,h:s.h,label:s.w+' × '+s.h+'"'+(s.note?' ('+s.note.replace(/[<>&"]/g,'')+')':''),price:unit(c,+s.w,+s.h).p};
       }):c.pre.list.map(function(s){
         var p=s.split('x');
-        return {w:p[0],h:p[1],label:(c.pre.labels&&c.pre.labels[s])||p[0]+' × '+p[1]+'"',price:c.pre.map[s]};
+        return {w:p[0],h:p[1],label:(c.pre.labels&&c.pre.labels[s])||p[0]+' × '+p[1]+'"',price:c.price?unit(c,+p[0],+p[1]).p:c.pre.map[s]};
       });
       chips.forEach(function(x){
         var b=document.createElement('button');b.type='button';b.className='fx-size';
@@ -275,10 +300,10 @@
       if(!(W>0)||!(H>0)){$('[data-err]').textContent='Enter a width and height.';$('[data-total]').textContent='$0.00';return}
 
       $('[data-err]').textContent='';
-      var u=unit(c,W,H),dc=disc(c,q),per=u.p*(1-dc),total=per*q;
+      var u=unit(c,W,H),dc=disc(c,q),per=perPiece(c,u.p,dc),total=per*q;
       var unitName=c.sheet?(q>1?' sheets':' sheet'):' pcs';
       $('[data-what]').textContent=c.label+' · '+W+' × '+H+'"'+(q>1||c.sheet?' · '+q+unitName:'');
-      if(c.sheet&&!u.sheet){
+      if((c.sheet&&!u.sheet)||u.tooBig){
         $('[data-total]').textContent=u.loading?'…':'—';
         $('[data-rate]').textContent=u.loading?'Loading sheet prices':'Too big for one sheet';
         $('[data-per]').textContent='—';
@@ -370,7 +395,7 @@
       "type": "textarea",
       "id": "dtf_presets",
       "label": "DTF popular size prices",
-      "default": "2x2:0.18, 4x2:0.36, 3x3:0.41, 5x3:0.68, 4x4:0.73, 5x5:1.14, 6x6:1.64, 7x7:2.23, 11x5:2.50, 8x8:2.91, 9x9:3.68, 9x11:4.50, 10x10:4.55, 11x11:5.50"
+      "default": "2x2:0.37, 3x3:0.37, 4x4:1.09, 5x5:1.90, 6x6:2.28, 7x7:3.33, 8x8:4.28, 9x9:5.81, 10x10:7.39, 11x11:8.65, 12x12:9.70"
     },
     {
       "type": "text",
