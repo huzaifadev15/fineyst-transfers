@@ -384,7 +384,10 @@
           </div>
         </div>
 
-        {%- assign film_block_count = section.blocks | where: 'type', 'film_style' | size -%}
+        {%- assign film_blocks = section.blocks | where: 'type', 'film_style' -%}
+        {%- assign film_block_count = film_blocks.size -%}
+        {%- comment -%} The loop runs over every block (sizes first), so forloop.first never hits a film: compare ids with the first film block instead. {%- endcomment -%}
+        {%- assign first_film_id = film_blocks.first.id -%}
         {%- if film_block_count > 0 %}
         <div class="gang-film-section">
           <h2 class="gang-section-title">Select film style</h2>
@@ -393,18 +396,18 @@
               {% if block.type == 'film_style' %}
                 <button
                   type="button"
-                  class="gang-film-btn {% if forloop.first %}is-active{% endif %}"
+                  class="gang-film-btn {% if block.id == first_film_id %}is-active{% endif %}"
                   {{ block.shopify_attributes }}
                   data-gang-film
                   data-film-id="{{ block.settings.option_value }}"
-                  aria-pressed="{{ forloop.first }}"
+                  aria-pressed="{% if block.id == first_film_id %}true{% else %}false{% endif %}"
                 >
                   {% if block.settings.badge != blank %}
                     <span class="gang-film-badge">{{ block.settings.badge }}</span>
                   {% endif %}
                   <span class="gang-film-swatch" style="background: {{ block.settings.swatch_css }};"></span>
                   <span class="gang-film-name">{{ block.settings.label }}</span>
-                  {% if forloop.first %}<span class="gang-film-check" aria-hidden="true">
+                  {% if block.id == first_film_id %}<span class="gang-film-check" aria-hidden="true">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
                   </span>{% endif %}
                 </button>
