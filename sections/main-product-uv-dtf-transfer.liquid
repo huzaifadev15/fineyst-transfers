@@ -631,8 +631,9 @@
         <div class="pdp-buy">
           <button type="button" class="btn-checkout" data-checkout-btn
             data-variant-id="gid://shopify/ProductVariant/{{ product.selected_or_first_available_variant.id }}"
-            data-product-title="{{ product.title | escape }}">
-            ADD TO CART
+            data-product-title="{{ product.title | escape }}"
+            {% unless product.available %}disabled{% endunless %}>
+            {% if product.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
           </button>
         </div>
       </div>
