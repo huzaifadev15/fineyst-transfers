@@ -384,6 +384,8 @@
           </div>
         </div>
 
+        {%- assign film_block_count = section.blocks | where: 'type', 'film_style' | size -%}
+        {%- if film_block_count > 0 %}
         <div class="gang-film-section">
           <h2 class="gang-section-title">Select film style</h2>
           <div class="gang-films" data-gang-films>
@@ -410,13 +412,16 @@
             {% endfor %}
           </div>
         </div>
+        {%- endif %}
 
         <div class="gang-selection-summary" data-gang-summary>
           <span class="gang-selection-label">Your selection</span>
           <span class="gang-selection-value">
             <strong data-gang-summary-size>—</strong>
+            {%- if film_block_count > 0 %}
             <span class="gang-selection-sep">·</span>
             <strong data-gang-summary-film>—</strong>
+            {%- endif %}
           </span>
           <span class="gang-selection-price">
             <strong data-gang-summary-price>—</strong>
