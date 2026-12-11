@@ -130,6 +130,10 @@
     return t;
   }
   function money(n) { return isFinite(n) ? '$' + n.toFixed(2) : '\u2014'; }
+  // Match product tier pricing by rounding discounts up to the nearest cent.
+  function discounted(base, pct) {
+    return Math.ceil(Number((base * (1 - pct / 100) * 100).toFixed(6))) / 100;
+  }
   function num(el, d) { var v = parseFloat(el.value); return isFinite(v) ? v : d; }
   function clampSize(v) { return Math.min(maxWidth(), Math.max(MIN_SIZE, v)); }
   function rangeLabel(t) { return t.max > 0 ? (t.max === t.min ? '' + t.min : t.min + '\u2013' + t.max) : t.min + '+'; }
@@ -141,7 +145,7 @@
     if (!tiers.length) tiers = [{ min: 1, max: 0, pct: 0 }];
     var base = basePrice(w, h, bands);
     var t = tierFor(q, tiers);
-    var per = base * (1 - t.pct / 100);
+    var per = discounted(base, t.pct);
     return { w: w, h: h, q: q, base: base, tiers: tiers, tier: t, per: per, total: per * q };
   }
 
@@ -150,7 +154,7 @@
     rowsEl.innerHTML = s.tiers.map(function (t) {
       var on = t === s.tier ? ' class="is-active"' : '';
       var d = t.pct ? '<span class="fyc-off">' + t.pct + '% off</span>' : '\u2014';
-      return '<tr' + on + '><td>' + rangeLabel(t) + '</td><td>' + d + '</td><td>' + money(s.base * (1 - t.pct / 100)) + '</td></tr>';
+      return '<tr' + on + '><td>' + rangeLabel(t) + '</td><td>' + d + '</td><td>' + money(discounted(s.base, t.pct)) + '</td></tr>';
     }).join('');
     perEl.textContent = money(s.per);
     subEl.textContent = s.q > 1 ? 'Total for ' + s.q + ' pcs: ' + money(s.total) : '';
