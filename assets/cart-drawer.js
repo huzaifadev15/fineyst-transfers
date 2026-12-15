@@ -28,14 +28,16 @@
 
   function artworkUrlsFor(itemProperties) {
     var keys = Object.keys(itemProperties).filter(function (key) {
-      return key === '_Fineyst artwork URL' ||
+      return key === '_Artwork' ||
+        /^_Artwork \d+$/.test(key) ||
+        key === '_Fineyst artwork URL' ||
         /^_Fineyst artwork URL \d+$/.test(key) ||
         key === 'Artwork' ||
         /^Artwork \d+$/.test(key);
     });
     keys.sort(function (a, b) {
       function order(key) {
-        var match = key.match(/(?:_Fineyst artwork URL |Artwork )(\d+)$/);
+        var match = key.match(/(?:_Artwork |_Fineyst artwork URL |Artwork )(\d+)$/);
         return match ? Number(match[1]) : 1;
       }
       return order(a) - order(b);
@@ -252,6 +254,35 @@
       .then(function (response) { return readJsonResponse(response, 'Could not load your cart.'); });
   }
 
+  function requestCheckout(payload) {
+    if (typeof AbortController === 'undefined') {
+      return Promise.reject(new Error('Checkout is not supported by this browser. Please update your browser and try again.'));
+    }
+
+    var controller = new AbortController();
+    var timeout = window.setTimeout(function () { controller.abort(); }, 45000);
+    return fetch('/apps/gang-sheet-builder/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    })
+      .then(function (response) { return readJsonResponse(response, 'Could not start checkout.'); })
+      .then(function (data) {
+        if (data.ok === false || !data.invoiceUrl) {
+          throw new Error(data.message || 'Could not start checkout.');
+        }
+        return data.invoiceUrl;
+      })
+      .catch(function (error) {
+        if (error.name === 'AbortError') {
+          throw new Error('Checkout timed out. If a checkout was already created, do not submit again; refresh and check your cart.');
+        }
+        throw error;
+      })
+      .finally(function () { window.clearTimeout(timeout); });
+  }
+
   function openDrawer(currentCart) {
     if (!drawer.classList.contains('is-open')) previousFocus = document.activeElement;
     drawer.classList.add('is-open');
@@ -374,15 +405,9 @@
       return;
     }
 
-    fetch('/apps/gang-sheet-builder/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ lineItems: lines })
-    })
-      .then(function (response) { return readJsonResponse(response, 'Could not start checkout.'); })
-      .then(function (data) {
-        if (!data.ok || !data.invoiceUrl) throw new Error(data.message || 'Could not start checkout.');
-        window.location.href = data.invoiceUrl;
+    requestCheckout({ lineItems: lines })
+      .then(function (invoiceUrl) {
+        window.location.href = invoiceUrl;
       })
       .catch(function (error) { showStatus(error.message, true); })
       .finally(function () {
@@ -505,6 +530,7 @@
       openDrawer();
     },
     prepareCheckout: prepareCheckout,
+    requestCheckout: requestCheckout,
     refreshCartPagePricing: refreshCartPagePricing
   };
 })();

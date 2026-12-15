@@ -625,7 +625,7 @@
 
       {% if section.settings.show_buy_form %}
       {%- comment -%} Artwork is uploaded to Shopify Files via the app proxy and
-      travels as a URL in properties[Artwork], so this form posts plain fields. {%- endcomment -%}
+      travels as a URL in private line-item properties, so this form posts plain fields. {%- endcomment -%}
       <div class="pdp-form">
         <span data-artwork-carriers hidden></span>
         <div class="pdp-buy">
@@ -716,6 +716,31 @@
   // entries: { file, name, size, status: 'uploading'|'done'|'error', url, error }
   var entries = [];
 
+  function waitForUploads() {
+    var pending = entries.filter(function (entry) {
+      return entry.status === 'uploading' && entry.promise;
+    }).map(function (entry) {
+      return entry.promise;
+    });
+
+    return Promise.all(pending).then(function () {
+      if (entries.some(function (entry) { return entry.status === 'uploading'; })) {
+        return waitForUploads();
+      }
+      var failed = entries.find(function (entry) { return entry.status === 'error'; });
+      if (failed) throw new Error(failed.error || 'Artwork upload failed.');
+      return entries.filter(function (entry) { return entry.status === 'done' && entry.url; })
+        .map(function (entry) { return entry.url; });
+    });
+  }
+
+  window.FineystArtworkUploader = {
+    isPending: function () {
+      return entries.some(function (entry) { return entry.status === 'uploading'; });
+    },
+    waitForUploads: waitForUploads
+  };
+
   function humanSize(n) {
     if (n < 1024) return n + ' B';
     if (n < 1048576) return (n / 1024).toFixed(0) + ' KB';
@@ -771,9 +796,16 @@
       .forEach(function (e, i) {
         var el = document.createElement('input');
         el.type = 'hidden';
-        el.name = 'properties[Artwork' + (i === 0 ? '' : ' ' + (i + 1)) + ']';
+        el.name = 'properties[_Artwork' + (i === 0 ? '' : ' ' + (i + 1)) + ']';
         el.value = e.url;
         carriers.appendChild(el);
+        if (i === 0) {
+          var preview = document.createElement('input');
+          preview.type = 'hidden';
+          preview.name = 'properties[_Preview]';
+          preview.value = e.url;
+          carriers.appendChild(preview);
+        }
       });
   }
 
@@ -822,7 +854,7 @@
       if (dupe) return;
       var entry = { file: f, name: f.name, size: f.size, status: 'uploading' };
       entries.push(entry);
-      uploadEntry(entry);
+      entry.promise = uploadEntry(entry);
       if (!firstImage && f.type.indexOf('image/') === 0) firstImage = f;
     });
     render();

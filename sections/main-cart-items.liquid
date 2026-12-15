@@ -64,7 +64,7 @@
             {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
             {%- assign custom_base_price = item.properties['_Fineyst base unit price'] | plus: 0 -%}
             {%- assign custom_base_cents = custom_base_price | times: 100 | round -%}
-            {%- assign artwork_preview = item.properties['_Fineyst artwork URL'] | default: item.properties['Artwork'] | default: item.properties['Artwork 1'] -%}
+            {%- assign artwork_preview = item.properties['_Preview'] | default: item.properties['_Artwork'] | default: item.properties['_Fineyst artwork URL'] | default: item.properties['Artwork'] | default: item.properties['Artwork 1'] -%}
             {%- assign artwork_protocol = artwork_preview | slice: 0, 8 | downcase -%}
             {%- assign artwork_http_protocol = artwork_preview | slice: 0, 7 | downcase -%}
             <div class="cart-item" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
@@ -470,21 +470,9 @@
     btn.textContent = 'Preparing checkout…';
     if (msg) msg.hidden = true;
 
-    fetch('/apps/gang-sheet-builder/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (d) {
-          return { ok: res.ok, data: d };
-        });
-      })
-      .then(function (r2) {
-        if (!r2.ok || !r2.data.invoiceUrl) {
-          throw new Error(r2.data.message || 'Could not start checkout.');
-        }
-        window.location.href = r2.data.invoiceUrl;
+    window.FineystCartDrawer.requestCheckout(payload)
+      .then(function (invoiceUrl) {
+        window.location.href = invoiceUrl;
       })
       .catch(function (err) {
         // Keep customers in the cart when custom pricing cannot be prepared.
