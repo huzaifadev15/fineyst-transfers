@@ -64,7 +64,7 @@
             {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
             {%- assign custom_base_price = item.properties['_Fineyst base unit price'] | plus: 0 -%}
             {%- assign custom_base_cents = custom_base_price | times: 100 | round -%}
-            {%- assign artwork_preview = item.properties['_Preview'] | default: item.properties['_Artwork'] | default: item.properties['_Fineyst artwork URL'] | default: item.properties['Artwork'] | default: item.properties['Artwork 1'] -%}
+            {%- assign artwork_preview = item.properties['_Preview'] | default: item.properties['_Artwork'] | default: item.properties['_Artwork 1'] | default: item.properties['_Fineyst artwork URL'] | default: item.properties['Artwork'] | default: item.properties['Artwork 1'] | default: item.properties['Preview'] -%}
             {%- assign artwork_protocol = artwork_preview | slice: 0, 8 | downcase -%}
             {%- assign artwork_http_protocol = artwork_preview | slice: 0, 7 | downcase -%}
             <div class="cart-item" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
@@ -93,52 +93,104 @@
                   <p class="cart-item__variant">{{ item.variant.title }}</p>
                 {%- endunless -%}
 
+                {%- assign has_artwork_property = false -%}
+                {%- for p in item.properties -%}
+                  {%- assign is_artwork_property = false -%}
+                  {%- assign artwork_name_prefix = p.first | slice: 0, 8 -%}
+                  {%- assign private_artwork_name_prefix = p.first | slice: 0, 9 -%}
+                  {%- assign legacy_artwork_name_prefix = p.first | slice: 0, 21 -%}
+                  {%- if p.first == 'Artwork' or artwork_name_prefix == 'Artwork ' or p.first == '_Artwork' or private_artwork_name_prefix == '_Artwork ' or p.first == '_Fineyst artwork URL' or legacy_artwork_name_prefix == '_Fineyst artwork URL ' -%}
+                    {%- assign is_artwork_property = true -%}
+                  {%- endif -%}
+                  {%- if p.last != blank and is_artwork_property -%}
+                    {%- assign has_artwork_property = true -%}
+                  {%- endif -%}
+                {%- endfor -%}
                 {%- assign has_props = false -%}
                 {%- for p in item.properties -%}
                   {%- assign first_char = p.first | slice: 0 -%}
-                  {%- assign is_artwork = false -%}
-                  {%- if p.first == '_Fineyst artwork URL' or p.first contains '_Fineyst artwork URL ' -%}
-                    {%- assign is_artwork = true -%}
+                  {%- assign is_artwork_property = false -%}
+                  {%- assign artwork_name_prefix = p.first | slice: 0, 8 -%}
+                  {%- assign private_artwork_name_prefix = p.first | slice: 0, 9 -%}
+                  {%- assign legacy_artwork_name_prefix = p.first | slice: 0, 21 -%}
+                  {%- if p.first == 'Artwork' or artwork_name_prefix == 'Artwork ' or p.first == '_Artwork' or private_artwork_name_prefix == '_Artwork ' or p.first == '_Fineyst artwork URL' or legacy_artwork_name_prefix == '_Fineyst artwork URL ' -%}
+                    {%- assign is_artwork_property = true -%}
                   {%- endif -%}
-                  {%- if p.last != blank and first_char != '_' -%}
+                  {%- assign is_preview_property = false -%}
+                  {%- assign preview_name_prefix = p.first | slice: 0, 8 -%}
+                  {%- assign private_preview_name_prefix = p.first | slice: 0, 9 -%}
+                  {%- if p.first == 'Preview' or preview_name_prefix == 'Preview ' or p.first == '_Preview' or private_preview_name_prefix == '_Preview ' -%}
+                    {%- assign is_preview_property = true -%}
+                  {%- endif -%}
+                  {%- assign is_image_count = false -%}
+                  {%- if p.first == 'Images' or p.first == '_Fineyst image count' -%}
+                    {%- assign is_image_count = true -%}
+                  {%- endif -%}
+                  {%- if p.last != blank and first_char != '_' and is_artwork_property == false and is_preview_property == false -%}
                     {%- assign has_props = true -%}
                   {%- endif -%}
-                  {%- if p.last != blank and is_artwork -%}
+                  {%- if p.last != blank and is_image_count -%}
+                    {%- assign has_props = true -%}
+                  {%- endif -%}
+                  {%- if p.last != blank and is_artwork_property -%}
+                    {%- assign has_props = true -%}
+                  {%- endif -%}
+                  {%- if p.last != blank and is_preview_property and has_artwork_property == false -%}
                     {%- assign has_props = true -%}
                   {%- endif -%}
                 {%- endfor -%}
-
                 {%- if has_props -%}
                   <ul class="cart-item__props">
                     {%- for p in item.properties -%}
-                      {%- assign is_artwork = false -%}
-                      {%- if p.first == '_Fineyst artwork URL' or p.first contains '_Fineyst artwork URL ' -%}
-                        {%- assign is_artwork = true -%}
+                      {%- assign is_artwork_property = false -%}
+                      {%- assign artwork_name_prefix = p.first | slice: 0, 8 -%}
+                      {%- assign private_artwork_name_prefix = p.first | slice: 0, 9 -%}
+                      {%- assign legacy_artwork_name_prefix = p.first | slice: 0, 21 -%}
+                      {%- if p.first == 'Artwork' or artwork_name_prefix == 'Artwork ' or p.first == '_Artwork' or private_artwork_name_prefix == '_Artwork ' or p.first == '_Fineyst artwork URL' or legacy_artwork_name_prefix == '_Fineyst artwork URL ' -%}
+                        {%- assign is_artwork_property = true -%}
+                      {%- endif -%}
+                      {%- assign is_preview_property = false -%}
+                      {%- assign preview_name_prefix = p.first | slice: 0, 8 -%}
+                      {%- assign private_preview_name_prefix = p.first | slice: 0, 9 -%}
+                      {%- if p.first == 'Preview' or preview_name_prefix == 'Preview ' or p.first == '_Preview' or private_preview_name_prefix == '_Preview ' -%}
+                        {%- assign is_preview_property = true -%}
+                      {%- endif -%}
+                      {%- assign is_image_count = false -%}
+                      {%- if p.first == 'Images' or p.first == '_Fineyst image count' -%}
+                        {%- assign is_image_count = true -%}
                       {%- endif -%}
                       {%- assign first_char = p.first | slice: 0 -%}
                       {%- assign prop_protocol = p.last | slice: 0, 8 | downcase -%}
                       {%- assign prop_http_protocol = p.last | slice: 0, 7 | downcase -%}
+                      {%- assign is_http_url = false -%}
+                      {%- if prop_protocol == 'https://' or prop_http_protocol == 'http://' -%}
+                        {%- assign is_http_url = true -%}
+                      {%- endif -%}
+                      {%- assign show_artwork_preview = is_artwork_property -%}
+                      {%- if is_preview_property and has_artwork_property == false -%}
+                        {%- assign show_artwork_preview = true -%}
+                      {%- endif -%}
                       {%- assign show_property = false -%}
-                      {%- if p.last != blank and first_char != '_' -%}
+                      {%- if p.last != blank and first_char != '_' and is_artwork_property == false and is_preview_property == false -%}
                         {%- assign show_property = true -%}
                       {%- endif -%}
-                      {%- if p.last != blank and is_artwork -%}
+                      {%- if p.last != blank and is_image_count -%}
+                        {%- assign show_property = true -%}
+                      {%- endif -%}
+                      {%- if p.last != blank and show_artwork_preview and is_http_url -%}
                         {%- assign show_property = true -%}
                       {%- endif -%}
                       {%- if show_property -%}
                         <li>
-                          {%- unless is_artwork -%}<span class="cart-item__prop-key">{{ p.first }}:</span>{%- endunless -%}
-                          {%- if is_artwork or p.first == 'Artwork' or p.first contains 'Artwork ' -%}
-                            {%- if prop_protocol == 'https://' or prop_http_protocol == 'http://' -%}
-                              <a class="cart-item__artwork-link" href="{{ p.last | escape }}" target="_blank" rel="noopener">
-                                <img class="cart-item__artwork-preview" src="{{ p.last | escape }}" alt="Uploaded artwork preview" width="72" height="72" loading="lazy">
-                              </a>
-                            {%- else -%}
-                              {{ p.last }}
-                            {%- endif -%}
+                          {%- if show_artwork_preview -%}
+                            <a class="cart-item__artwork-link" href="{{ p.last | escape }}" target="_blank" rel="noopener">
+                              <img class="cart-item__artwork-preview" src="{{ p.last | escape }}" alt="Uploaded artwork preview" width="72" height="72" loading="lazy">
+                            </a>
                           {%- elsif prop_protocol == 'https://' or prop_http_protocol == 'http://' -%}
+                            {%- if p.first == '_Fineyst image count' -%}<span class="cart-item__prop-key">Images:</span>{%- else -%}<span class="cart-item__prop-key">{{ p.first }}:</span>{%- endif -%}
                             <a href="{{ p.last }}" target="_blank" rel="noopener">{{ p.last | split: '/' | last | truncate: 28 }}</a>
                           {%- else -%}
+                            {%- if p.first == '_Fineyst image count' -%}<span class="cart-item__prop-key">Images:</span>{%- else -%}<span class="cart-item__prop-key">{{ p.first }}:</span>{%- endif -%}
                             {{ p.last }}
                           {%- endif -%}
                         </li>
@@ -242,26 +294,6 @@
 
       </form>
 
-      {%- comment -%}
-        Cart line items handed to the gang sheet app's checkout route. Rendered
-        as JSON rather than read from /cart.js so the properties are already in
-        the shape the route expects.
-      {%- endcomment -%}
-      <script type="application/json" data-cart-payload>
-        {
-          "lineItems": [
-            {%- for item in cart.items -%}
-              {
-                "variantId": {{ item.variant_id | json }},
-                "quantity": {{ item.quantity }},
-                "productTitle": {{ item.product.title | json }},
-                "properties": {{ item.properties | json }}
-              }{% unless forloop.last %},{% endunless %}
-            {%- endfor -%}
-          ]
-        }
-      </script>
-
     {%- endif -%}
   </div>
 </section>
@@ -277,6 +309,12 @@
   var busy = false;
 
   function root() { return document.querySelector('[data-cart-root]'); }
+  function cartUrl(path) {
+    var routeRoot = window.Shopify && window.Shopify.routes && window.Shopify.routes.root;
+    if (typeof routeRoot !== 'string' || !routeRoot) routeRoot = '/';
+    if (routeRoot.charAt(routeRoot.length - 1) !== '/') routeRoot += '/';
+    return routeRoot + String(path || '').replace(/^\/+/, '');
+  }
 
   function showAlert(text) {
     var el = document.querySelector('[data-cart-alert]');
@@ -322,7 +360,7 @@
     setBusy(true);
     showAlert('');
 
-    fetch('/cart/change.js', {
+    fetch(cartUrl('cart/change.js'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ line: line, quantity: quantity, sections: [SECTION_ID] })
@@ -439,27 +477,8 @@
       return;
     }
 
-    var payloadEl = document.querySelector('[data-cart-payload]');
-    if (!payloadEl || !window.FineystCartDrawer) {
+    if (!window.FineystCartDrawer) {
       showAlert('Cart checkout is unavailable. Please refresh the page and try again.');
-      return;
-    }
-
-    var payload;
-    try {
-      payload = JSON.parse(payloadEl.textContent);
-    } catch (err) {
-      showAlert('Could not read your cart. Please refresh the page and try again.');
-      return;
-    }
-    if (!payload.lineItems || !payload.lineItems.length) {
-      showAlert('Your cart is empty.');
-      return;
-    }
-    try {
-      payload.lineItems = window.FineystCartDrawer.prepareCheckout(payload.lineItems);
-    } catch (err) {
-      showAlert(err.message);
       return;
     }
 
@@ -470,7 +489,7 @@
     btn.textContent = 'Preparing checkout…';
     if (msg) msg.hidden = true;
 
-    window.FineystCartDrawer.requestCheckout(payload)
+    window.FineystCartDrawer.checkoutCart()
       .then(function (invoiceUrl) {
         window.location.href = invoiceUrl;
       })

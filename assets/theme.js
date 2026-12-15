@@ -1100,10 +1100,12 @@ document.addEventListener('click', function (e) {
     var failed = document.querySelector('[data-upload-file-list] .upload-file-err');
     if (failed) return Promise.reject(new Error('Fix the artwork upload error before adding this item.'));
 
-    var urls = Array.prototype.map.call(
-      document.querySelectorAll('[data-artwork-carriers] input'),
-      function (input) { return input.value; }
-    ).filter(Boolean);
+    var urls = [];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-artwork-carriers] input'), function (input) {
+      if (/^properties\[(?:_?Artwork|_Fineyst artwork URL)(?: \d+)?\]$/.test(input.name || '') && input.value) {
+        urls.push(input.value);
+      }
+    });
     if (urls.length) return Promise.resolve(urls);
 
     var preview = document.querySelector('.main-product-premium-dtf [data-gang-preview-img]');
@@ -1267,18 +1269,20 @@ document.addEventListener('click', function (e) {
         properties['_Fineyst pricing key'] = line.pricingKey;
         properties['_Fineyst product title'] = line.productTitle;
         if (line.sheetFt) properties['_Fineyst sheet ft'] = String(line.sheetFt);
-        if (line.imageCount) properties['_Fineyst image count'] = String(line.imageCount);
         if (line.film) properties.Film = line.film;
         if (line.size) properties.Size = line.size;
         if (line.sheetLength) properties['Sheet Length'] = line.sheetLength;
         if (line.preCut) properties['Pre-cut Transfers'] = line.preCut;
-        (line.artworkUrls || artworkUrls).forEach(function (url, index) {
-          if (url) {
-            properties[index === 0 ? '_Artwork' : '_Artwork ' + (index + 1)] = url;
-            if (index === 0) properties._Preview = url;
-          }
-        });
       }
+      var lineArtworkUrls = line.artworkUrls || artworkUrls;
+      if (line.imageCount || lineArtworkUrls.length) {
+        properties['_Fineyst image count'] = String(line.imageCount || lineArtworkUrls.length);
+      }
+      lineArtworkUrls.forEach(function (url, index) {
+        if (url) properties[index === 0 ? '_Artwork' : '_Artwork ' + (index + 1)] = url;
+      });
+      var previewUrl = line.previewUrl || (line.previewUrls && line.previewUrls[0]) || lineArtworkUrls[0];
+      if (previewUrl) properties._Preview = previewUrl;
       return { id: line.variantId, quantity: line.quantity, properties: properties };
     });
   }
