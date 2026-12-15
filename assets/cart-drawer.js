@@ -26,8 +26,8 @@
     return /^https?:\/\//i.test(url) ? url : '';
   }
 
-  function artworkUrlsFor(itemProperties) {
-    var keys = Object.keys(itemProperties).filter(function (key) {
+  function artworkPropertyKeys(itemProperties) {
+    return Object.keys(itemProperties).filter(function (key) {
       return key === '_Artwork' ||
         /^_Artwork \d+$/.test(key) ||
         key === '_Fineyst artwork URL' ||
@@ -35,14 +35,37 @@
         key === 'Artwork' ||
         /^Artwork \d+$/.test(key);
     });
+  }
+
+  function previewPropertyKeys(itemProperties) {
+    return Object.keys(itemProperties).filter(function (key) {
+      return key === '_Preview' || /^_Preview \d+$/.test(key) ||
+        key === 'Preview' || /^Preview \d+$/.test(key);
+    });
+  }
+
+  function propertyUrls(itemProperties, keys, orderPattern) {
     keys.sort(function (a, b) {
       function order(key) {
-        var match = key.match(/(?:_Artwork |_Fineyst artwork URL |Artwork )(\d+)$/);
+        var match = key.match(orderPattern);
         return match ? Number(match[1]) : 1;
       }
       return order(a) - order(b);
     });
     return keys.map(function (key) { return safeArtworkUrl(itemProperties[key]); }).filter(Boolean);
+  }
+
+  function artworkUrlsFor(itemProperties) {
+    var keys = artworkPropertyKeys(itemProperties);
+    if (!keys.length) keys = previewPropertyKeys(itemProperties);
+    return propertyUrls(itemProperties, keys, /(?:_Artwork |_Fineyst artwork URL |Artwork |_Preview |Preview )(\d+)$/);
+  }
+
+  function previewUrlsFor(itemProperties, artworkUrls) {
+    var keys = previewPropertyKeys(itemProperties);
+    return keys.length
+      ? propertyUrls(itemProperties, keys, /(?:_Preview |Preview )(\d+)$/)
+      : artworkUrls;
   }
 
   function scheduleFor(item) {
@@ -165,9 +188,10 @@
       details.appendChild(variant);
     }
 
-    ['Size', 'Film', 'Sheet Length', 'Pre-cut Transfers'].forEach(function (key) {
+    ['Size', 'Film', 'Sheet Length', 'Width', 'Height', 'Custom dimensions', 'Pre-cut Transfers'].forEach(function (key) {
       appendProperty(details, key, p[key]);
     });
+    appendProperty(details, 'Images', p.Images || p['_Fineyst image count']);
     artworkUrls.forEach(function (url, index) {
       var preview = document.createElement('a');
       preview.className = 'fineyst-cart-drawer__artwork-link';
@@ -250,8 +274,220 @@
   }
 
   function fetchCart() {
-    return fetch('/cart.js', { headers: { Accept: 'application/json' } })
+    return fetch(cartUrl('cart.js'), { headers: { Accept: 'application/json' }, cache: 'no-store' })
       .then(function (response) { return readJsonResponse(response, 'Could not load your cart.'); });
+  }
+
+  function cartUrl(path) {
+    var root = window.Shopify && window.Shopify.routes && window.Shopify.routes.root;
+    if (typeof root !== 'string' || !root) root = '/';
+    if (root.charAt(root.length - 1) !== '/') root += '/';
+    return root + String(path || '').replace(/^\/+/, '');
+  }
+
+  function isPublicArtworkProperty(key) {
+    return /^(Artwork|Preview)( \d+)?$/.test(key);
+  }
+
+  function needsArtworkPropertyNormalization(itemProperties) {
+    return Object.keys(itemProperties).some(isPublicArtworkProperty);
+  }
+
+  function makeArtworkPropertiesPrivate(itemProperties) {
+    var next = Object.assign({}, itemProperties);
+    var changed = false;
+
+    Object.keys(itemProperties).forEach(function (key) {
+      var match = key.match(/^(Artwork|Preview)( \d+)?$/);
+      if (!match) return;
+
+      var privateKey = '_' + match[1] + (match[2] || '');
+      if (Object.prototype.hasOwnProperty.call(next, privateKey)) {
+        if (next[privateKey] === itemProperties[key]) {
+          delete next[key];
+          changed = true;
+          return;
+        }
+        var suffix = 2;
+        var baseKey = '_' + match[1];
+        while (Object.prototype.hasOwnProperty.call(next, baseKey + ' ' + suffix)) suffix += 1;
+        privateKey = baseKey + ' ' + suffix;
+      }
+
+      next[privateKey] = itemProperties[key];
+      delete next[key];
+      changed = true;
+    });
+
+    return { properties: next, changed: changed };
+  }
+
+  function sameProperties(left, right) {
+    var leftKeys = Object.keys(left).sort();
+    var rightKeys = Object.keys(right).sort();
+    return leftKeys.length === rightKeys.length && leftKeys.every(function (key, index) {
+      return key === rightKeys[index] && left[key] === right[key];
+    });
+  }
+
+  function sellingPlanId(item) {
+    var allocation = item.selling_plan_allocation;
+    var plan = allocation && allocation.selling_plan;
+    return plan && plan.id != null ? String(plan.id) : String(item.selling_plan_id || '');
+  }
+
+  function sameVariantAndPlan(left, right) {
+    var leftVariant = left.variant_id || left.id || left.variantId;
+    var rightVariant = right.variant_id || right.id || right.variantId;
+    return String(leftVariant || '') === String(rightVariant || '') &&
+      sellingPlanId(left) === sellingPlanId(right);
+  }
+
+  function migrationMarkerKey(itemProperties, currentCart) {
+    var base = '_Fineyst artwork migration id';
+    var key = base;
+    var suffix = 2;
+    function keyIsUsed(candidate) {
+      return Object.prototype.hasOwnProperty.call(itemProperties, candidate) ||
+        currentCart.items.some(function (item) {
+          return Object.prototype.hasOwnProperty.call(properties(item), candidate);
+        });
+    }
+    while (keyIsUsed(key)) {
+      key = base + ' ' + suffix;
+      suffix += 1;
+    }
+    return key;
+  }
+
+  function legacyArtworkLineCount(items) {
+    return items.filter(function (item) {
+      return needsArtworkPropertyNormalization(properties(item));
+    }).length;
+  }
+
+  function cartQuantity(items) {
+    return items.reduce(function (total, item) {
+      return total + (Number(item.quantity) || 0);
+    }, 0);
+  }
+
+  function sameCartLineData(left, right) {
+    return sameVariantAndPlan(left, right) &&
+      Number(left.quantity) === Number(right.quantity) &&
+      ['price', 'original_price', 'final_price', 'line_price', 'original_line_price', 'final_line_price']
+        .every(function (key) { return left[key] === right[key]; });
+  }
+
+  function sameCartTotals(left, right) {
+    return ['total_price', 'original_total_price', 'items_subtotal_price', 'total_discount']
+      .every(function (key) { return left[key] === right[key]; });
+  }
+
+  function updateCartLineProperties(item, itemProperties) {
+    if (!item.key) {
+      return Promise.reject(new Error('Could not safely identify a cart item to update. Refresh the cart and try again.'));
+    }
+
+    var payload = {
+      id: item.key,
+      quantity: Number(item.quantity),
+      properties: itemProperties
+    };
+    var planId = sellingPlanId(item);
+    if (planId) payload.selling_plan = planId;
+
+    return fetch(cartUrl('cart/change.js'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      return readJsonResponse(response, 'Could not safely update artwork properties in your cart.');
+    });
+  }
+
+  function normalizeCartArtworkProperties() {
+    return fetchCart().then(function (currentCart) {
+      var expectedLineCount = currentCart.items.length;
+      var expectedQuantity = cartQuantity(currentCart.items);
+
+      function updateNextLine() {
+        var target = currentCart.items.find(function (item) {
+          return needsArtworkPropertyNormalization(properties(item));
+        });
+        if (!target) return Promise.resolve(currentCart);
+
+        var targetProperties = properties(target);
+        var normalized = makeArtworkPropertiesPrivate(targetProperties);
+        if (!normalized.changed) return Promise.resolve(currentCart);
+        var updatedProperties = normalized.properties;
+        var willMerge = currentCart.items.some(function (item) {
+          return item.key !== target.key &&
+            sameVariantAndPlan(target, item) &&
+            sameProperties(updatedProperties, properties(item));
+        });
+
+        if (willMerge) {
+          updatedProperties[migrationMarkerKey(updatedProperties, currentCart)] =
+            Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+        }
+
+        var remainingBefore = legacyArtworkLineCount(currentCart.items);
+        return updateCartLineProperties(target, updatedProperties)
+          .then(fetchCart)
+          .then(function (freshCart) {
+            if (freshCart.items.length !== expectedLineCount ||
+                cartQuantity(freshCart.items) !== expectedQuantity ||
+                !sameCartTotals(currentCart, freshCart)) {
+              throw new Error('Your cart changed while artwork links were being secured. Refresh the cart before checking out.');
+            }
+
+            var remainingAfter = legacyArtworkLineCount(freshCart.items);
+            if (remainingAfter >= remainingBefore) {
+              throw new Error('Shopify did not update the artwork properties. Your checkout was stopped to protect the cart.');
+            }
+
+            var updatedLineExists = freshCart.items.some(function (item) {
+              return sameCartLineData(target, item) &&
+                sameProperties(properties(item), updatedProperties);
+            });
+            var otherLinesPreserved = currentCart.items.every(function (item) {
+              if (item.key === target.key) return true;
+              return freshCart.items.some(function (freshItem) {
+                return freshItem.key === item.key &&
+                  sameCartLineData(item, freshItem) &&
+                  sameProperties(properties(item), properties(freshItem));
+              });
+            });
+            if (!updatedLineExists || !otherLinesPreserved) {
+              throw new Error('Could not verify the updated artwork properties. Your checkout was stopped to protect the cart.');
+            }
+
+            currentCart = freshCart;
+            cart = freshCart;
+            if (drawer.classList.contains('is-open')) render(freshCart);
+            return updateNextLine();
+          });
+      }
+
+      return updateNextLine().catch(function (error) {
+        return fetchCart().then(function (freshCart) {
+          currentCart = freshCart;
+          cart = freshCart;
+          if (drawer.classList.contains('is-open')) render(freshCart);
+          throw error;
+        }, function (refreshError) {
+          throw new Error(error.message + ' Cart refresh also failed: ' + refreshError.message);
+        });
+      });
+    });
+  }
+
+  function checkoutCart() {
+    return normalizeCartArtworkProperties().then(function (currentCart) {
+      if (!currentCart.items.length) throw new Error('Your cart is empty.');
+      return requestCheckout({ lineItems: prepareCheckout(currentCart.items) });
+    });
   }
 
   function requestCheckout(payload) {
@@ -337,8 +573,11 @@
     if (artworkUrls.length) {
       line.artworkUrl = artworkUrls[0];
       line.artworkUrls = artworkUrls;
-      line.previewUrl = artworkUrls[0];
-      line.previewUrls = artworkUrls;
+    }
+    var previewUrls = previewUrlsFor(p, artworkUrls);
+    if (previewUrls.length) {
+      line.previewUrl = previewUrls[0];
+      line.previewUrls = previewUrls;
     }
     return line;
   }
@@ -351,7 +590,7 @@
 
   function addItems(items) {
     if (!items.length) return Promise.reject(new Error('Please select at least one item.'));
-    return fetch('/cart/add.js', {
+    return fetch(cartUrl('cart/add.js'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ items: items })
@@ -370,7 +609,7 @@
     busy = true;
     drawer.classList.add('is-busy');
     drawer.querySelectorAll('button').forEach(function (button) { button.disabled = true; });
-    fetch('/cart/change.js', {
+    fetch(cartUrl('cart/change.js'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ id: key, quantity: quantity })
@@ -388,24 +627,13 @@
       });
   }
 
-  function checkout(currentCart) {
+  function checkout() {
     if (busy) return;
     busy = true;
     checkoutButton.disabled = true;
     checkoutButton.textContent = 'Preparing checkout\u2026';
     showStatus('', false);
-    var lines;
-    try {
-      lines = prepareCheckout(currentCart.items);
-    } catch (error) {
-      busy = false;
-      checkoutButton.disabled = false;
-      checkoutButton.textContent = 'Checkout';
-      showStatus(error.message, true);
-      return;
-    }
-
-    requestCheckout({ lineItems: lines })
+    checkoutCart()
       .then(function (invoiceUrl) {
         window.location.href = invoiceUrl;
       })
@@ -474,7 +702,7 @@
       return;
     }
     if (event.target.closest('[data-cart-drawer-checkout]')) {
-      if (cart) checkout(cart);
+      checkout();
     }
   });
 
@@ -529,7 +757,10 @@
       showStatus(message, true);
       openDrawer();
     },
+    cartUrl: cartUrl,
     prepareCheckout: prepareCheckout,
+    normalizeCartArtworkProperties: normalizeCartArtworkProperties,
+    checkoutCart: checkoutCart,
     requestCheckout: requestCheckout,
     refreshCartPagePricing: refreshCartPagePricing
   };
