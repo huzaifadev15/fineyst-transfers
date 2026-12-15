@@ -1077,6 +1077,7 @@ document.addEventListener('click', function (e) {
 (function () {
   var btn = document.querySelector('[data-checkout-btn]');
   if (!btn) return;
+  var addingToCart = false;
 
   function parseVariantId(value) {
     var match = String(value || '').match(/(\d+)$/);
@@ -1088,6 +1089,12 @@ document.addEventListener('click', function (e) {
   }
 
   function getArtworkUrls() {
+    var uploader = window.FineystArtworkUploader;
+    if (uploader && typeof uploader.waitForUploads === 'function') {
+      if (uploader.isPending()) btn.textContent = 'WAITING FOR UPLOAD\u2026';
+      return uploader.waitForUploads();
+    }
+
     var pending = document.querySelector('[data-upload-file-list] .upload-file-progress-msg');
     if (pending) return Promise.reject(new Error('Please wait for your artwork upload to finish.'));
     var failed = document.querySelector('[data-upload-file-list] .upload-file-err');
@@ -1267,7 +1274,8 @@ document.addEventListener('click', function (e) {
         if (line.preCut) properties['Pre-cut Transfers'] = line.preCut;
         (line.artworkUrls || artworkUrls).forEach(function (url, index) {
           if (url) {
-            properties[index === 0 ? '_Fineyst artwork URL' : '_Fineyst artwork URL ' + (index + 1)] = url;
+            properties[index === 0 ? '_Artwork' : '_Artwork ' + (index + 1)] = url;
+            if (index === 0) properties._Preview = url;
           }
         });
       }
@@ -1276,18 +1284,20 @@ document.addEventListener('click', function (e) {
   }
 
   btn.addEventListener('click', function () {
-    if (btn.disabled) return;
+    if (addingToCart || btn.disabled) return;
     if (!window.FineystCartDrawer) {
       window.alert('Cart is unavailable right now. Please refresh the page and try again.');
       return;
     }
 
+    addingToCart = true;
     btn.disabled = true;
     btn.textContent = 'ADDING TO CART\u2026';
     var artworkUrls = [];
 
     getArtworkUrls()
       .then(function (urls) {
+        btn.textContent = 'ADDING TO CART\u2026';
         artworkUrls = urls;
         var lines = sizeLineItems(btn, artworkUrls);
         if (!lines) lines = gangSheetLineItems(btn, artworkUrls);
@@ -1312,6 +1322,7 @@ document.addEventListener('click', function (e) {
         window.FineystCartDrawer.showError(error.message);
       })
       .finally(function () {
+        addingToCart = false;
         btn.disabled = false;
         btn.textContent = 'ADD TO CART';
       });
