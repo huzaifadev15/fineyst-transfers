@@ -368,16 +368,12 @@
 
   <ul class="upload-file-list" data-upload-file-list></ul>
 </div>
-
-
-
-
-
-
-          <a class="upload-phone" href="{{ section.settings.phone_upload_link | default: '#' }}">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M17 20h4M14 20h1"/></svg>
-            Upload from your phone
-          </a>
+          {% comment %}
+            <a class="upload-phone" href="{{ section.settings.phone_upload_link | default: '#' }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M17 20h4M14 20h1"/></svg>
+              Upload from your phone
+            </a>
+          {% endcomment %}
         </div>
 
         {% if section.settings.show_ai_tools %}

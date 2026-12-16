@@ -1478,7 +1478,7 @@ body.template-index main { padding-top: 0; }
 .upload-sub { color: var(--pdp-muted); font-size: 0.88rem; margin: 0 0 20px; }
 .upload-file-list { list-style: none; margin: 18px 0 0; padding: 0; text-align: left; font-size: 0.85rem; color: #344054; }
 .upload-file-list li { padding: 8px 12px; background: #fff; border: 1px solid #E8EAEE; border-radius: 8px; margin-bottom: 6px; }
-.upload-phone { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #F1F3F6; color: var(--brand-text); font-size: 0.88rem; font-weight: 600; }
+.upload-phone { display: none !important; }
 .upload-phone:hover { text-decoration: underline; }
 
 .btn-blue { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 34px; border: none; border-radius: 8px; background: #0B3D2E; color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
