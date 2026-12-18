@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "favicon": "shopify://shop_images/Fineyst-Favicon-32x32.png",
     "color_primary": "#0B3D2E",
     "color_accent": "#FF6A3D",
     "color_background": "#FAF9F6",
