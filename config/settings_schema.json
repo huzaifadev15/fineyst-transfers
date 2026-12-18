@@ -7,6 +7,22 @@
     "theme_support_email": "muhammadhuzaifa.dev@gmail.com",
     "theme_documentation_url": "https://github.com/huzaifadev15/fineyst-transfers"
   },
+
+
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Recommended size: 32 x 32 px PNG"
+      }
+    ]
+  },
+
+
+
   {
     "name": "Colors",
     "settings": [
