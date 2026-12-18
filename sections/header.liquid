@@ -22,7 +22,9 @@
       <!-- Logo -->
       <div class="logo-wrap">
         <a href="/" class="logo">
-          <img src="{{ 'logo1.png' | asset_url }}" alt="{{ shop.name }}" width="2151" height="731" class="navbar-logo">
+          <img src="{{ 'logo1-280.png' | asset_url }}"
+               srcset="{{ 'logo1-180.png' | asset_url }} 180w, {{ 'logo1-280.png' | asset_url }} 280w, {{ 'logo1-360.png' | asset_url }} 360w, {{ 'logo1-560.png' | asset_url }} 560w"
+               sizes="280px" alt="{{ shop.name }}" width="280" height="95" class="navbar-logo" loading="eager" decoding="async">
           <span class="visually-hidden">Home</span>
         </a>
       </div>
@@ -286,7 +288,9 @@
   <div class="mobile-sidebar" id="mobileSidebar">
     <div class="sidebar-header">
       <a href="/">
-        <img src="{{ 'logo1.png' | asset_url }}" alt="{{ shop.name }}" width="2151" height="731" class="navbar-logo">
+        <img src="{{ 'logo1-280.png' | asset_url }}"
+             srcset="{{ 'logo1-180.png' | asset_url }} 180w, {{ 'logo1-280.png' | asset_url }} 280w, {{ 'logo1-360.png' | asset_url }} 360w, {{ 'logo1-560.png' | asset_url }} 560w"
+             sizes="280px" alt="{{ shop.name }}" width="280" height="95" class="navbar-logo" loading="eager" decoding="async">
         <span class="visually-hidden">Home</span>
       </a>
       <button class="sidebar-close" id="mobileMenuClose" aria-label="Close menu">
@@ -364,12 +368,15 @@
   <div class="search-overlay" id="searchOverlay" aria-hidden="true" role="dialog" aria-label="Search">
     <div class="search-overlay-header">
       <img
-  src="{{ 'logo1.png' | asset_url }}"
+  src="{{ 'logo1-280.png' | asset_url }}"
+  srcset="{{ 'logo1-180.png' | asset_url }} 180w, {{ 'logo1-280.png' | asset_url }} 280w, {{ 'logo1-360.png' | asset_url }} 360w, {{ 'logo1-560.png' | asset_url }} 560w"
+  sizes="280px"
   alt="{{ shop.name | escape }}"
-  width="180"
-  height="61"
+  width="280"
+  height="95"
   class="search-overlay-logo"
   loading="eager"
+  decoding="async"
 >
       <button class="search-close-btn" id="searchCloseBtn" aria-label="Close search">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>

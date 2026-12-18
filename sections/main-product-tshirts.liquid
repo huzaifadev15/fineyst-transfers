@@ -294,15 +294,18 @@ rather than hard-coded. {%- endcomment -%}
                   capture img_alt
                     render 'product-image-alt', image: image, product: product
                   endcapture
-                  if forloop.first
+                  if forloop.index <= 2
                     assign img_loading = 'eager'
-                    assign img_priority = 'high'
                   else
                     assign img_loading = 'lazy'
+                  endif
+                  if forloop.first
+                    assign img_priority = 'high'
+                  else
                     assign img_priority = 'auto'
                   endif
                 -%}
-                {{ image | image_url: width: 1400 | image_tag: widths: '360, 540, 720, 900, 1100, 1400', sizes: '(min-width: 990px) 45vw, 100vw', loading: img_loading, fetchpriority: img_priority, alt: img_alt }}
+                {{ image | image_url: width: 1400 | image_tag: widths: '360, 540, 720, 900, 1100, 1400', sizes: '(min-width: 1440px) 550px, (min-width: 1101px) 40vw, (min-width: 768px) 36vw, calc(100vw - 48px)', loading: img_loading, decoding: 'async', fetchpriority: img_priority, alt: img_alt }}
               </div>
             {%- endfor -%}
           {%- else -%}
@@ -323,7 +326,7 @@ rather than hard-coded. {%- endcomment -%}
             <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                     data-gallery-thumb data-index="{{ forloop.index0 }}"
                     aria-label="View image {{ forloop.index }}">
-              {%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: img_alt }}
+              {%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', decoding: 'async', alt: img_alt }}
             </button>
           {%- endfor -%}
         </div>

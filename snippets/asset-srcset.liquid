@@ -1,0 +1,53 @@
+{%- liquid
+  assign asset_file = file | strip
+  assign source_width = 0
+  assign widths_list = '160, 360, 720' | split: ','
+
+  case asset_file
+    when 't3.webp', 't11.webp', 'dtf images 1.webp', 'dtf image 3.webp', 'dtf image 4.webp', 'upload dtf.webp', 'dtf upload 1.webp', 'dtf upload 2.webp', 't1.webp', 't2.webp', 't15.webp', 'uv img.jpg'
+      assign source_width = 1254
+    when 'dtf images 2.webp'
+      assign source_width = 1254
+      assign widths_list = '160, 360' | split: ','
+    when 'uv img1.webp'
+      assign source_width = 1144
+    when 'uv img 2.webp'
+      assign source_width = 1445
+    when 'uv img3.webp'
+      assign source_width = 955
+      assign widths_list = '160, 360' | split: ','
+    when 'uv img4.webp', 'uv img5.webp'
+      assign source_width = 1086
+      assign widths_list = '160, 360' | split: ','
+    when 'dtf-transfer-by-size.webp', 'uv-dtf-transfers.webp', 'puff-print.webp', 'glitter-print.webp', 'foil-transfers.webp', 'sublimation-transfer.webp'
+      assign source_width = 640
+      assign widths_list = '160, 360' | split: ','
+    when 'reflective-dtf.webp'
+      assign source_width = 640
+      assign widths_list = '160' | split: ','
+    when 't8.webp'
+      assign source_width = 1199
+    when 'glitter DTF.webp'
+      assign source_width = 1200
+  endcase
+
+  assign asset_parts = asset_file | split: '.'
+  assign asset_basename = asset_parts.first
+  assign srcset_out = ''
+
+  for width in widths_list
+    assign image_width = width | strip | plus: 0
+    if source_width > image_width
+      assign variant_file = asset_basename | append: '-' | append: image_width | append: '.webp'
+      assign variant_url = variant_file | asset_url
+      assign srcset_out = srcset_out | append: variant_url | append: ' ' | append: image_width | append: 'w, '
+    endif
+  endfor
+
+  if source_width > 0
+    assign original_url = asset_file | asset_url
+    assign srcset_out = srcset_out | append: original_url | append: ' ' | append: source_width | append: 'w'
+  endif
+
+  echo srcset_out
+-%}
