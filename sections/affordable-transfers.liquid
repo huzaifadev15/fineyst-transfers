@@ -401,14 +401,17 @@
               <figure class="patch-card-fig">
                 <span class="patch-badge">{{ section.settings.badge | default: 'No minimum' }}</span>
                 {%- if block.settings.image != blank -%}
-                  {{ block.settings.image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', width: 225, height: 225, alt: block.settings.title }}
+                  {{ block.settings.image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw', loading: 'lazy', width: 225, height: 225, alt: block.settings.title }}
                 {%- elsif block.settings.fallback_asset != blank -%}
                   <img src="{{ block.settings.fallback_asset | strip | asset_url }}"
+                       srcset="{% render 'asset-srcset', file: block.settings.fallback_asset %}"
+                       sizes="(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw"
+                       {% render 'asset-size', file: block.settings.fallback_asset %}
                        alt="{{ block.settings.title | escape }}"
-                       width="225" height="225" loading="lazy">
+                       loading="lazy" decoding="async">
                 {%- elsif transfer_product.featured_image != blank -%}
                   {%- assign patch_alt = transfer_product.featured_image.alt | default: block.settings.title -%}
-                  {{ transfer_product.featured_image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', width: 225, height: 225, alt: patch_alt }}
+                  {{ transfer_product.featured_image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw', loading: 'lazy', width: 225, height: 225, alt: patch_alt }}
                 {%- endif -%}
               </figure>
               <div class="patch-card-body">
@@ -440,11 +443,14 @@
               <span class="patch-badge">{{ section.settings.badge | default: 'No minimum' }}</span>
               {%- if parts[4] != blank -%}
                 <img src="{{ parts[4] | strip | asset_url }}"
+                     srcset="{% render 'asset-srcset', file: parts[4] %}"
+                     sizes="(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw"
+                     {% render 'asset-size', file: parts[4] %}
                      alt="{{ parts[0] | escape }}"
-                     width="225" height="225" loading="lazy">
+                     loading="lazy" decoding="async">
               {%- elsif transfer_image != blank -%}
                 {%- assign patch_alt = transfer_image.alt | default: parts[0] -%}
-                {{ transfer_image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', width: 225, height: 225, alt: patch_alt }}
+                {{ transfer_image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw', loading: 'lazy', width: 225, height: 225, alt: patch_alt }}
               {%- endif -%}
             </figure>
             <div class="patch-card-body">

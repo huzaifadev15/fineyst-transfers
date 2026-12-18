@@ -456,11 +456,19 @@
                   {%- for v in opt.values -%}{%- assign p_sizes = p_sizes | append: v | append: '|' -%}{%- endfor -%}
                 {%- endif -%}
               {%- endfor -%}
+              {%- liquid
+                assign card_image_loading = 'lazy'
+                assign card_image_priority = 'auto'
+                if forloop.first
+                  assign card_image_loading = 'eager'
+                  assign card_image_priority = 'high'
+                endif
+              -%}
 
               <a class="product-card" href="{{ product.url }}" data-cut="|{{ p_cut }}|" data-colors="{{ p_color_names | escape }}" data-brand="|{{ product.vendor | escape }}|" data-style="{{ p_styles | escape }}" data-size="{{ p_sizes | escape }}">
                 <span class="product-card-media">
                   {%- if product.featured_image -%}
-                    {{ product.featured_image | image_url: width: 500 | image_tag: widths: '180, 250, 360, 500', sizes: '(min-width: 1281px) 20vw, (min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', alt: product.title }}
+                    {{ product.featured_image | image_url: width: 500 | image_tag: widths: '180, 250, 360, 500', sizes: '(min-width: 1281px) 300px, (min-width: 901px) 20vw, (min-width: 601px) 30vw, 46vw', loading: card_image_loading, decoding: 'async', fetchpriority: card_image_priority, alt: product.title }}
                   {%- else -%}
                     <span class="hero-media-placeholder"></span>
                   {%- endif -%}

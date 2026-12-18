@@ -12,7 +12,9 @@
       <div class="ft-brand">
         <div class="ft-logo-wrap">
           <a href="/">
-            <img src="{{ 'logo1.png' | asset_url }}" alt="Fineyst Transfers" class="ft-logo" width="2151" height="731">
+            <img src="{{ 'logo1-280.png' | asset_url }}"
+                 srcset="{{ 'logo1-180.png' | asset_url }} 180w, {{ 'logo1-280.png' | asset_url }} 280w, {{ 'logo1-360.png' | asset_url }} 360w, {{ 'logo1-560.png' | asset_url }} 560w"
+                 sizes="280px" alt="Fineyst Transfers" class="ft-logo" width="280" height="95" decoding="async">
             <span class="visually-hidden">Home</span>
           </a>
           <p class="ft-tagline">Premium DTF Transfers, Printed &amp; Shipped in 24 Hours</p>
