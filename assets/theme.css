@@ -2955,15 +2955,16 @@ body.template-index main { padding-top: 0; }
   .gallery-main .hero-media-placeholder { aspect-ratio: 1 / 1; max-height: 340px; }
 }
 
-/* ===== GALLERY: square frame keeps the crop light =====
-   A 4:3 landscape frame sliced the top and bottom off square/portrait product
-   graphics. A square frame still fills the full width edge to edge but crops
-   far less, since these images are roughly square to begin with. */
+/* Keep gallery dimensions independent of each image's intrinsic aspect ratio. */
+.gallery-main { aspect-ratio: 1 / 1; }
+.gallery-slide { position: absolute; inset: 0; }
 .gallery-main img,
 .gallery-main .hero-media-placeholder {
+  width: 100%;
+  height: 100%;
   aspect-ratio: 1 / 1;
   max-height: none;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Product videos live below the thumbnails, not in the carousel */
@@ -2985,6 +2986,12 @@ body.template-index main { padding-top: 0; }
 }
 
 @media (max-width: 768px) {
+  .product-gallery {
+    width: min(220px, calc(100vw - 32px));
+    height: min(220px, calc(100vw - 32px));
+    margin-inline: auto;
+  }
+  .gallery-main { width: 100%; height: 100%; }
   .gallery-main img,
   .gallery-main .hero-media-placeholder { aspect-ratio: 1 / 1; max-height: none; }
 }
