@@ -210,6 +210,7 @@
   assign size_index = -1
 -%}
 
+{% render 'product-schema' %}
 {%- comment -%} Locate Color / Size options by name so the grid works regardless
 of the order Shopify stored them in. {%- endcomment -%}
 {%- for opt in product.options_with_values -%}
@@ -544,7 +545,7 @@ rather than hard-coded. {%- endcomment -%}
             {%- if section.settings.dtf_image -%}
               <img class="pdp-dtf-img" src="{{ section.settings.dtf_image | image_url: width: 600 }}" width="{{ section.settings.dtf_image.width }}" height="{{ section.settings.dtf_image.height }}" srcset="{% render 'image-srcset', image: section.settings.dtf_image, widths: '320, 480, 600' %}" sizes="320px" alt="{{ section.settings.dtf_image.alt | default: section.settings.dtf_heading | default: 'Add DTF Transfers to your order' | escape }}" loading="lazy">
             {%- elsif section.settings.dtf_static_image != blank -%}
-              <img class="pdp-dtf-img" src="{{ section.settings.dtf_static_image | strip | asset_url }}"{% render 'asset-size', file: section.settings.dtf_static_image %} alt="{%- assign alt_fallback = section.settings.dtf_heading | default: 'Add DTF Transfers to your order' -%}{%- capture asset_alt -%}{% render 'asset-alt', file: section.settings.dtf_static_image, fallback: alt_fallback %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
+              <img class="pdp-dtf-img" src="{{ section.settings.dtf_static_image | strip | asset_url }}"{% render 'asset-size', file: section.settings.dtf_static_image %} width="{% if section.settings.dtf_static_image == 'heat-press-real.webp' %}487{% elsif section.settings.dtf_static_image == 't1.webp' or section.settings.dtf_static_image == 't2.webp' or section.settings.dtf_static_image == 't3.webp' %}1254{% elsif section.settings.dtf_static_image == 'any fab img.webp' %}940{% elsif section.settings.dtf_static_image == 'color-spec.webp' or section.settings.dtf_static_image == 'stretch-duriable.webp' %}940{% else %}1254{% endif %}" height="{% if section.settings.dtf_static_image == 'heat-press-real.webp' %}257{% elsif section.settings.dtf_static_image == 't1.webp' or section.settings.dtf_static_image == 't2.webp' or section.settings.dtf_static_image == 't3.webp' %}1254{% elsif section.settings.dtf_static_image == 'any fab img.webp' %}702{% elsif section.settings.dtf_static_image == 'color-spec.webp' or section.settings.dtf_static_image == 'stretch-duriable.webp' %}940{% else %}1254{% endif %}" alt="{%- assign alt_fallback = section.settings.dtf_heading | default: 'Add DTF Transfers to your order' -%}{%- capture asset_alt -%}{% render 'asset-alt', file: section.settings.dtf_static_image, fallback: alt_fallback %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
             {%- endif -%}
           </div>
         </div>
@@ -667,7 +668,7 @@ rather than hard-coded. {%- endcomment -%}
         {%- if section.settings.promo_image -%}
           <img class="pdp-promo-img" src="{{ section.settings.promo_image | image_url: width: 1200 }}" width="{{ section.settings.promo_image.width }}" height="{{ section.settings.promo_image.height }}" srcset="{% render 'image-srcset', image: section.settings.promo_image, widths: '400, 600, 800, 1200' %}" sizes="(min-width: 990px) 600px, 100vw" alt="{{ section.settings.promo_image.alt | default: section.settings.promo_heading | default: 'Fineyst Transfers promotion' | escape }}" loading="lazy">
         {%- elsif section.settings.promo_static_image != blank -%}
-          <img class="pdp-promo-img" src="{{ section.settings.promo_static_image | strip | asset_url }}"{% render 'asset-size', file: section.settings.promo_static_image %} alt="{%- assign alt_fallback = section.settings.promo_heading | default: 'Fineyst Transfers promotion' -%}{%- capture asset_alt -%}{% render 'asset-alt', file: section.settings.promo_static_image, fallback: alt_fallback %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
+          <img class="pdp-promo-img" src="{{ section.settings.promo_static_image | strip | asset_url }}"{% render 'asset-size', file: section.settings.promo_static_image %} width="{% if section.settings.promo_static_image == 'spt 1.webp' %}1024{% elsif section.settings.promo_static_image == 'PrinthousePromo1.jpg' %}1200{% elsif section.settings.promo_static_image == 't1.webp' or section.settings.promo_static_image == 't2.webp' or section.settings.promo_static_image == 't3.webp' %}1254{% elsif section.settings.promo_static_image == 'heat-press-real.webp' %}487{% else %}1254{% endif %}" height="{% if section.settings.promo_static_image == 'spt 1.webp' %}691{% elsif section.settings.promo_static_image == 'PrinthousePromo1.jpg' %}408{% elsif section.settings.promo_static_image == 't1.webp' or section.settings.promo_static_image == 't2.webp' or section.settings.promo_static_image == 't3.webp' %}1254{% elsif section.settings.promo_static_image == 'heat-press-real.webp' %}257{% else %}1254{% endif %}" alt="{%- assign alt_fallback = section.settings.promo_heading | default: 'Fineyst Transfers promotion' -%}{%- capture asset_alt -%}{% render 'asset-alt', file: section.settings.promo_static_image, fallback: alt_fallback %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy">
         {%- endif -%}
       </div>
     </div>
@@ -904,7 +905,7 @@ rather than hard-coded. {%- endcomment -%}
             colors = Object.keys(seen).length;
           }
           return '<a class="pdp-rec-card" href="' + p.url + '">' +
-            (img ? '<img src="' + img + '" alt="' + escapeHtml(p.title) + '" loading="lazy">' : '') +
+            (img ? '<img src="' + img + '" width="120" height="120" alt="' + escapeHtml(p.title) + '" loading="lazy">' : '') +
             '<div class="pdp-rec-body">' +
               (colors > 1 ? '<div class="pdp-rec-colors">' + colors + ' colors</div>' : '') +
               '<div class="pdp-rec-lbl">Starting at</div>' +

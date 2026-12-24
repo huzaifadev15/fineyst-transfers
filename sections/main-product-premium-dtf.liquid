@@ -236,7 +236,6 @@
 </style>
 
 {%- liquid
-  assign rating = product.metafields.reviews.rating | default: section.settings.rating_value
   assign rating_count = product.metafields.reviews.rating_count | default: section.settings.rating_count
   assign has_product_reviews = false
   if product.metafields.reviews.rating_count != blank
@@ -273,6 +272,7 @@
             {%- for asset in custom_gallery_assets -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ asset | asset_url }}"
+                     width="1254" height="1254"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
@@ -311,6 +311,8 @@
               {%- endcapture -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ slide_image_src }}"
+                     width="{% if slide_file != blank %}1254{% else %}{{ image.width }}{% endif %}"
+                     height="{% if slide_file != blank %}1254{% else %}{{ image.height }}{% endif %}"
                      srcset="{{ slide_srcset | strip }}"
                      {% if slide_file != blank %}{% render 'asset-size', file: slide_file %}{% else %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
                      alt="{%- if slide_file != blank -%}{%- capture img_alt -%}{% render 'asset-alt', file: slide_file, fallback: product.title %}{%- endcapture -%}{%- else -%}{%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{%- endif -%}{{ img_alt | escape }}"
@@ -324,6 +326,7 @@
             {%- assign t3_index = image_count | plus: 1 -%}
             <div class="gallery-slide" data-gallery-slide>
               <img src="{{ 'upload dtf.webp' | asset_url }}"
+                   width="1254" height="1254"
                    srcset="{% render 'asset-srcset', file: 'upload dtf.webp' %}"
                    {% render 'asset-size', file: 'upload dtf.webp' %}
                    alt="{% render 'asset-alt', file: 'upload dtf.webp', fallback: 'DTF gang sheet upload' %}"
@@ -332,6 +335,7 @@
             </div>
             <div class="gallery-slide" data-gallery-slide>
               <img src="{{ 't3.webp' | asset_url }}"
+                   width="1254" height="1254"
                    srcset="{% render 'asset-srcset', file: 't3.webp' %}"
                    {% render 'asset-size', file: 't3.webp' %}
                    alt="{% render 'asset-alt', file: 't3.webp', fallback: 'DTF transfer print' %}"
@@ -358,6 +362,7 @@
                       data-gallery-thumb data-index="{{ forloop.index0 }}"
                       aria-label="View image {{ forloop.index }}">
                 <img src="{{ asset | asset_url }}"
+                     width="1254" height="1254"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      sizes="80px" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
@@ -385,14 +390,14 @@
             <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
                     data-gallery-thumb data-index="{{ forloop.index0 }}"
                     aria-label="View image {{ forloop.index }}">
-              {% unless thumb_image_src contains '/assets/' %}{%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}{{ image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', decoding: 'async', alt: img_alt }}{% else %}{%- assign thumb_file = thumb_image_src | split: '/' | last | split: '?' | first | url_decode -%}<img src="{{ thumb_image_src }}" srcset="{% render 'asset-srcset', file: thumb_file %}"{% render 'asset-size', file: thumb_file %} sizes="80px" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: thumb_file, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy" decoding="async">{% endunless %}
+              {% unless thumb_image_src contains '/assets/' %}{%- capture img_alt -%}{% render 'product-image-alt', image: image, product: product %}{%- endcapture -%}<img src="{{ image | image_url: width: 200 }}" srcset="{% render 'image-srcset', image: image, widths: '100, 200' %}" width="{{ image.width }}" height="{{ image.height }}" sizes="80px" loading="lazy" decoding="async" alt="{{ img_alt | escape }}">{% else %}{%- assign thumb_file = thumb_image_src | split: '/' | last | split: '?' | first | url_decode -%}<img src="{{ thumb_image_src }}" srcset="{% render 'asset-srcset', file: thumb_file %}" width="1254" height="1254" sizes="80px" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: thumb_file, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}" loading="lazy" decoding="async">{% endunless %}
             </button>
           {%- endfor -%}
           <button class="gallery-thumb" type="button" data-gallery-thumb data-index="{{ upload_dtf_index }}" aria-label="View image {{ upload_dtf_index | plus: 1 }}">
-            <img src="{{ 'upload dtf.webp' | asset_url }}" srcset="{% render 'asset-srcset', file: 'upload dtf.webp' %}"{% render 'asset-size', file: 'upload dtf.webp' %} sizes="80px" alt="{% render 'asset-alt', file: 'upload dtf.webp', fallback: 'DTF gang sheet upload' %}" loading="lazy" decoding="async">
+            <img src="{{ 'upload dtf.webp' | asset_url }}" width="1254" height="1254" srcset="{% render 'asset-srcset', file: 'upload dtf.webp' %}"{% render 'asset-size', file: 'upload dtf.webp' %} sizes="80px" alt="{% render 'asset-alt', file: 'upload dtf.webp', fallback: 'DTF gang sheet upload' %}" loading="lazy" decoding="async">
           </button>
           <button class="gallery-thumb" type="button" data-gallery-thumb data-index="{{ t3_index }}" aria-label="View image {{ t3_index | plus: 1 }}">
-            <img src="{{ 't3.webp' | asset_url }}" srcset="{% render 'asset-srcset', file: 't3.webp' %}"{% render 'asset-size', file: 't3.webp' %} sizes="80px" alt="{% render 'asset-alt', file: 't3.webp', fallback: 'DTF transfer print' %}" loading="lazy" decoding="async">
+            <img src="{{ 't3.webp' | asset_url }}" width="1254" height="1254" srcset="{% render 'asset-srcset', file: 't3.webp' %}"{% render 'asset-size', file: 't3.webp' %} sizes="80px" alt="{% render 'asset-alt', file: 't3.webp', fallback: 'DTF transfer print' %}" loading="lazy" decoding="async">
           </button>
           {%- endif -%}
         </div>
@@ -597,7 +602,7 @@
               <div class="gang-preview-dim gang-preview-dim--h"><span data-gang-preview-h>—</span></div>
               <span class="gang-preview-rail gang-preview-rail--left"></span>
               <span class="gang-preview-rail gang-preview-rail--right"></span>
-              <img class="gang-preview-img" data-gang-preview-img alt="Your uploaded artwork">
+              <img class="gang-preview-img" data-gang-preview-img width="600" height="600" alt="Your uploaded artwork">
             </div>
             <p class="gang-preview-caption"><strong>Preview:</strong> The image will print as shown above.</p>
             <button type="button" class="gang-preview-enlarge" data-gang-preview-enlarge>
@@ -710,6 +715,10 @@
 
       {%- comment -%} Cross-sell the blanks these transfers press onto. {%- endcomment -%}
       {% render 'pdp-upsell' %}
+       {%- assign gang_offer_block = section.blocks | where: 'type', 'sheet_size' | first -%}
+       {%- if gang_offer_block != blank -%}
+         {% render 'product-schema', offer_price_override: gang_offer_block.settings.price, offer_width_inches: section.settings.sheet_width, offer_height_inches: 12 %}
+       {%- endif -%}
        {%- comment -%}
       {% if product.description != blank %}
         <div class="pdp-description rte">{{ product.description }}</div>

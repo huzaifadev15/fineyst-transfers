@@ -1,26 +1,49 @@
 {%- comment -%}
   Structured data for product and collection pages. Rendered once in <head> from layout/theme.liquid.
-  - Product (product template): name, description, url, up to 5 images, sku, gtin, brand, offers.
-    Offers only count variants priced above $0; with none (e.g. $0 gang sheet variants) the Product block is not output.
-    No aggregateRating or review.
+  - Product (product template): name, description, url, up to 5 images, sku, gtin, brand,
+    and an Offer or AggregateOffer only for accurately priced blank apparel variants.
+  - Custom DTF and calculator/builder/upload products receive truthful Product data without offers
+    unless a purchasable, non-placeholder blank-apparel configuration can be identified.
+  - AggregateRating is emitted only from genuine product-specific review metafields.
   - BreadcrumbList: Home > collection (when the URL carries one) > product, or Home > collection.
   Every Liquid value goes through | json.
 {%- endcomment -%}
 {%- liquid
   assign site_url = shop.url
+  assign p_is_blank_apparel = false
 
   if template.name == 'product'
     assign p_url = canonical_url
+    if p_url == blank
+      assign p_url = shop.url | append: product.url
+    else
+      assign p_url_prefix = p_url | slice: 0, 4
+      if p_url_prefix != 'http'
+        assign p_url = shop.url | append: p_url
+      endif
+    endif
     assign p_variant = product.selected_or_first_available_variant
 
     assign p_description = product.description | strip_html | strip | truncate: 5000
 
     assign p_images = ''
     for img in product.images limit: 5
-      assign p_img = img | image_url: width: 1200 | prepend: 'https:'
+      assign p_img = img | image_url: width: 1200
+      assign p_img_prefix = p_img | slice: 0, 4
+      if p_img_prefix != 'http'
+        assign p_img = 'https:' | append: p_img
+      endif
       assign p_images = p_images | append: p_img | append: '|'
     endfor
-    assign p_images = p_images | split: '|'
+    assign p_images = p_images | split: '|' | compact
+    if p_images == blank and product.featured_image != blank
+      assign p_featured = product.featured_image | image_url: width: 1200
+      assign p_featured_prefix = p_featured | slice: 0, 4
+      if p_featured_prefix != 'http'
+        assign p_featured = 'https:' | append: p_featured
+      endif
+      assign p_images = p_featured
+    endif
 
     assign p_sku = p_variant.sku | strip
 
@@ -35,80 +58,169 @@
       endif
     endif
 
-    assign p_brand = product.vendor | strip
-    if p_brand == blank or p_brand == 'My Store' or p_brand == 'Gang Sheet Builder'
+    assign p_template_suffix = template.suffix | downcase
+    assign p_product_type = product.type | downcase
+    if p_template_suffix == 't-shirt-product' or p_template_suffix == 'hoodie-product' or p_template_suffix == 'hat-product'
+      assign p_is_blank_apparel = true
+    elsif p_product_type contains 't-shirt' or p_product_type contains 'tee'
+      assign p_is_blank_apparel = true
+    elsif p_product_type contains 'hoodie' or p_product_type contains 'sweatshirt'
+      assign p_is_blank_apparel = true
+    elsif p_product_type contains 'hat' or p_product_type contains 'cap' or p_product_type contains 'blank apparel'
+      assign p_is_blank_apparel = true
+    endif
+
+    if p_is_blank_apparel
+      assign p_brand = product.vendor | strip
+      if p_brand == blank or p_brand == 'My Store'
+        assign p_brand = 'Fineyst Transfers'
+      endif
+    else
       assign p_brand = 'Fineyst Transfers'
     endif
 
-    # Offers: variants priced above 0 only
+    # Blank apparel offers use Shopify variant pricing only.
     assign o_count = 0
     assign o_low = 0
     assign o_high = 0
     assign o_available = false
     assign o_single = false
-    for v in product.variants
-      if v.price > 0
-        assign o_count = o_count | plus: 1
-        if o_count == 1
-          assign o_low = v.price
-          assign o_high = v.price
-          assign o_single = v
-        else
-          if v.price < o_low
-            assign o_low = v.price
-          endif
-          if v.price > o_high
-            assign o_high = v.price
-          endif
-        endif
-        if v.available
-          assign o_available = true
+    assign o_override = offer_price_override | strip
+    assign o_override_ok = false
+    if o_override != blank
+      assign o_override_value = o_override | replace: '$', '' | replace: ',', '' | plus: 0
+      if o_override_value > 0
+        assign o_override_handle = product.handle
+        if o_override_handle == 'premium-dtf-gang-sheets' or o_override_handle == 'uv-dtf-gang-sheet-upload'
+          assign o_override_ok = true
         endif
       endif
-    endfor
-    assign o_low_s = o_low | money_without_currency | remove: ','
-    assign o_high_s = o_high | money_without_currency | remove: ','
+    endif
+    if p_is_blank_apparel
+      for v in product.variants
+        if v.price > 0
+          assign o_count = o_count | plus: 1
+          if o_count == 1
+            assign o_low = v.price
+            assign o_high = v.price
+            assign o_single = v
+          else
+            if v.price < o_low
+              assign o_low = v.price
+            endif
+            if v.price > o_high
+              assign o_high = v.price
+            endif
+          endif
+          if v.available
+            assign o_available = true
+          endif
+        endif
+      endfor
+    endif
+    assign o_low_s = o_low | divided_by: 100.0
+    assign o_high_s = o_high | divided_by: 100.0
     if o_single
-      assign o_single_price = o_single.price | money_without_currency | remove: ','
+      assign o_single_price = o_single.price | divided_by: 100.0
+    endif
+
+    # Genuine product-specific rating data only.
+    assign p_rating = blank
+    assign p_review_count = blank
+    assign p_app_rating = product.metafields.reviews.rating.value
+    assign p_app_review_count = product.metafields.reviews.rating_count.value
+    if p_app_rating == blank
+      assign p_app_rating = product.metafields.reviews.rating
+    endif
+    if p_app_review_count == blank
+      assign p_app_review_count = product.metafields.reviews.rating_count
+    endif
+    if p_app_rating != blank and p_app_review_count != blank
+      assign p_rating = p_app_rating
+      assign p_review_count = p_app_review_count
+    else
+      assign p_review_json = product.metafields.custom.review_json.value
+      if p_review_json != blank
+        if p_review_json.average != blank and p_review_json.total != blank
+          assign p_rating = p_review_json.average
+          assign p_review_count = p_review_json.total
+        endif
+      endif
+    endif
+    if p_rating != blank and p_review_count != blank
+      assign p_rating_number = p_rating | replace: ',', '' | plus: 0
+      assign p_review_count_number = p_review_count | replace: ',', '' | plus: 0
+      assign p_rating_valid = false
+      if p_rating_number >= 1 and p_rating_number <= 5 and p_review_count_number > 0
+        assign p_rating_valid = true
+      endif
     endif
   endif
 -%}
-{%- if template.name == 'product' and o_count > 0 -%}
+{%- if template.name == 'product' -%}
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": {{ p_url | append: '#product' | json }},
     "name": {{ product.title | json }},
+    {%- if p_description != blank %}
     "description": {{ p_description | json }},
+    {%- endif %}
     "url": {{ p_url | json }},
+    {%- if p_images != blank %}
     "image": {{ p_images | json }},
+    {%- endif %}
     {%- if p_sku != blank %}
     "sku": {{ p_sku | json }},
     {%- endif %}
     {%- if p_gtin_ok %}
     "gtin": {{ p_gtin | json }},
     {%- endif %}
-    {%- if o_count == 1 %}
+    "brand": { "@type": "Brand", "name": {{ p_brand | json }} },
+    "itemCondition": "https://schema.org/NewCondition"
+    {%- if p_rating_valid %},
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": {{ p_rating_number | json }},
+      "reviewCount": {{ p_review_count_number | json }},
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+    {%- endif %}
+    {%- if o_override_ok %},
+    "offers": {
+      "@type": "Offer",
+      "price": {{ o_override_value | json }},
+      "priceCurrency": {{ shop.currency | json }},
+      "availability": "https://schema.org/InStock",
+      "url": {{ p_url | json }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": { "@id": {{ site_url | append: '/#organization' | json }} }
+    }
+    {%- elsif o_count == 1 %},
     "offers": {
       "@type": "Offer",
       "price": {{ o_single_price | json }},
-      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "priceCurrency": {{ shop.currency | json }},
       "availability": {% if o_single.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
       "url": {{ p_url | json }},
+      "itemCondition": "https://schema.org/NewCondition",
       "seller": { "@id": {{ site_url | append: '/#organization' | json }} }
-    },
-    {%- elsif o_count > 1 %}
+    }
+    {%- elsif o_count > 1 %},
     "offers": {
       "@type": "AggregateOffer",
       "lowPrice": {{ o_low_s | json }},
       "highPrice": {{ o_high_s | json }},
       "offerCount": {{ o_count | json }},
-      "priceCurrency": {{ cart.currency.iso_code | json }},
-      "availability": {% if o_available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %}
-    },
+      "priceCurrency": {{ shop.currency | json }},
+      "availability": {% if o_available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
+      "url": {{ p_url | json }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": { "@id": {{ site_url | append: '/#organization' | json }} }
+    }
     {%- endif %}
-    "brand": { "@type": "Brand", "name": {{ p_brand | json }} }
   }
 </script>
 {%- endif -%}

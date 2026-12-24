@@ -15,7 +15,6 @@
     <div class="pdp-nextgen-media">
       {%- assign shots = 'ours,mine|theirs,theirs' | split: '|' -%}
       {%- for shot in shots -%}
-        {%- assign s = shot | split: ',' -%}
         {%- if forloop.first -%}
           {%- assign shot_file = section.settings.image_ours | default: 'comp-img1.webp' -%}
           {%- assign shot_tag = section.settings.label_ours | default: 'Fineyst ULTRA 9-Color DTF' -%}
