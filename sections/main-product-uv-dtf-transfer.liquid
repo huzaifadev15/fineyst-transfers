@@ -82,7 +82,17 @@
   <div class="container pdp-inner">
 
     <div class="pdp-media">
-      {% render 'product-schema' %}
+      {%- comment -%} One sticker at the minimum size makes the displayed per-sticker price the total Offer price. {%- endcomment -%}
+      {%- assign uv_offer_price = section.settings.unit_price | remove: '$' | split: ' ' | first | strip -%}
+      {%- capture uv_offer_name -%}
+        1 sticker, {{ section.settings.min_print_size }} x {{ section.settings.min_print_size }} in
+      {%- endcapture -%}
+      {%- assign uv_offer_name = uv_offer_name | strip -%}
+      {% render 'product-schema',
+        offer_price_override: uv_offer_price,
+        offer_name: uv_offer_name,
+        offer_availability: product.available
+      %}
       {%- comment -%}
         The full image list travels on the gallery element so the arrows work
         even when there is no thumbnail row (single-image products), and so the
