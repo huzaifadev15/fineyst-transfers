@@ -1529,6 +1529,8 @@ body.template-index main { padding-top: 0; }
 .mockup-size { font-size: 0.78rem; font-weight: 700; text-align: center; margin-bottom: 6px; color: #1A1A1A; }
 .mockup-tile { position: relative; isolation: isolate; aspect-ratio: 1; border-radius: 8px; background: transparent; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease, box-shadow 0.18s ease; }
 .mockup-tile img:not(.mockup-art) { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+.main-product-dtf-transfer .mockup-art,
+.main-product-uv-dtf-transfer .mockup-art { height: auto; object-fit: contain; }
 .main-product-dtf-transfer .mockup-art { position: absolute; z-index: 2; transform: translate(-50%, -50%); mix-blend-mode: multiply; pointer-events: none; }
 .mockup-placeholder { font-size: 0.7rem; color: #B4BAC4; text-align: center; padding: 0 6px; }
 .main-product-uv-dtf-transfer .mockup-art { transform: translate(-50%, -50%); }
