@@ -404,6 +404,8 @@
                   {{ block.settings.image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw', loading: 'lazy', width: 225, height: 225, alt: block.settings.title }}
                 {%- elsif block.settings.fallback_asset != blank -%}
                   <img src="{{ block.settings.fallback_asset | strip | asset_url }}"
+                       width="{% case block.settings.fallback_asset %}{% when 'dtf-transfer-by-size.webp' %}640{% when 'spt 1.webp' %}1024{% when 'uv-dtf-transfers.webp' %}640{% when 'puff-print.webp' %}640{% when 'glitter DTF.webp' %}1200{% when 'reflactive transfers.webp' %}640{% when 'foil-transfers.webp' %}640{% when 'sublimation-transfer.webp' %}640{% else %}1254{% endcase %}"
+                       height="{% case block.settings.fallback_asset %}{% when 'dtf-transfer-by-size.webp' %}640{% when 'spt 1.webp' %}691{% when 'uv-dtf-transfers.webp' %}640{% when 'puff-print.webp' %}640{% when 'glitter DTF.webp' %}675{% when 'reflactive transfers.webp' %}640{% when 'foil-transfers.webp' %}512{% when 'sublimation-transfer.webp' %}512{% else %}1254{% endcase %}"
                        srcset="{% render 'asset-srcset', file: block.settings.fallback_asset %}"
                        sizes="(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw"
                        {% render 'asset-size', file: block.settings.fallback_asset %}
@@ -443,6 +445,8 @@
               <span class="patch-badge">{{ section.settings.badge | default: 'No minimum' }}</span>
               {%- if parts[4] != blank -%}
                 <img src="{{ parts[4] | strip | asset_url }}"
+                     width="{% case parts[4] %}{% when 'dtf-transfer-by-size.webp' %}640{% when 'spt 1.webp' %}1024{% when 'uv-dtf-transfers.webp' %}640{% when 'puff-print.webp' %}640{% when 'glitter DTF.webp' %}1200{% when 'reflactive transfers.webp' %}640{% when 'foil-transfers.webp' %}640{% when 'sublimation-transfer.webp' %}640{% else %}1254{% endcase %}"
+                     height="{% case parts[4] %}{% when 'dtf-transfer-by-size.webp' %}640{% when 'spt 1.webp' %}691{% when 'uv-dtf-transfers.webp' %}640{% when 'puff-print.webp' %}640{% when 'glitter DTF.webp' %}675{% when 'reflactive transfers.webp' %}640{% when 'foil-transfers.webp' %}512{% when 'sublimation-transfer.webp' %}512{% else %}1254{% endcase %}"
                      srcset="{% render 'asset-srcset', file: parts[4] %}"
                      sizes="(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw"
                      {% render 'asset-size', file: parts[4] %}

@@ -188,7 +188,6 @@
 </style>
 
 {%- liquid
-  assign rating = product.metafields.reviews.rating | default: section.settings.rating_value
   assign rating_count = product.metafields.reviews.rating_count | default: section.settings.rating_count
   assign has_product_reviews = false
   if product.metafields.reviews.rating_count != blank
@@ -197,6 +196,7 @@
 -%}
 
 <section class="main-product main-product-dtf-upload pdp">
+  {% render 'product-schema' %}
   <div class="container pdp-inner">
 
     <div class="pdp-media">
@@ -231,6 +231,7 @@
             {%- for asset in custom_gallery_assets -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ asset | asset_url }}"
+                     width="1254" height="1254"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
@@ -273,6 +274,7 @@
                       data-gallery-thumb data-index="{{ forloop.index0 }}"
                       aria-label="View image {{ forloop.index }}">
                 <img src="{{ asset | asset_url }}"
+                     width="1254" height="1254"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      sizes="80px" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"

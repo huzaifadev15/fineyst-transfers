@@ -57,15 +57,12 @@
   assign c2 = 0
   assign c1 = 0
   assign sum_ratings = 0
-  assign has_counts = false
-
   if rj.breakdown != blank
     assign c5 = rj.breakdown['5'] | plus: 0
     assign c4 = rj.breakdown['4'] | plus: 0
     assign c3 = rj.breakdown['3'] | plus: 0
     assign c2 = rj.breakdown['2'] | plus: 0
     assign c1 = rj.breakdown['1'] | plus: 0
-    assign has_counts = true
   elsif rv_items != blank
     for r in rv_items
       assign rr = r.rating | default: 5 | plus: 0
@@ -83,7 +80,6 @@
           assign c1 = c1 | plus: 1
       endcase
     endfor
-    assign has_counts = true
   else
     assign fb = section.settings.breakdown | default: '21792,752,139,72,106' | split: ','
     assign c5 = fb[0] | plus: 0
@@ -91,7 +87,6 @@
     assign c3 = fb[2] | plus: 0
     assign c2 = fb[3] | plus: 0
     assign c1 = fb[4] | plus: 0
-    assign has_counts = true
   endif
 
   assign counted = c5 | plus: c4 | plus: c3 | plus: c2 | plus: c1

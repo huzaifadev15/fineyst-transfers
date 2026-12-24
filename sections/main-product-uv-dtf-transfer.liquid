@@ -71,7 +71,6 @@
 </style>
 
 {%- liquid
-  assign rating = product.metafields.reviews.rating | default: section.settings.rating_value
   assign rating_count = product.metafields.reviews.rating_count | default: section.settings.rating_count
   assign has_product_reviews = false
   if product.metafields.reviews.rating_count != blank
@@ -83,6 +82,7 @@
   <div class="container pdp-inner">
 
     <div class="pdp-media">
+      {% render 'product-schema' %}
       {%- comment -%}
         The full image list travels on the gallery element so the arrows work
         even when there is no thumbnail row (single-image products), and so the
@@ -110,6 +110,7 @@
             {%- for asset in custom_gallery_assets -%}
               <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ asset | asset_url }}"
+                     width="1254" height="1254"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
@@ -152,6 +153,7 @@
                       data-gallery-thumb data-index="{{ forloop.index0 }}"
                       aria-label="View image {{ forloop.index }}">
                 <img src="{{ asset | asset_url }}"
+                     width="1254" height="1254"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      sizes="80px"
@@ -376,11 +378,21 @@
                         {% if block.settings.image %}
                           <img class="mockup-product" src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
                            {% elsif block.settings.asset_name != blank %}
-                            <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
+                            {% if block.settings.asset_name == '500x615bottle.webp' or block.settings.asset_name == '500x615-phone.webp' or block.settings.asset_name == '500x615-ambulance.webp' %}
+                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="738" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
+                            {% elsif block.settings.asset_name == 'uv-blank.webp' %}
+                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="429" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
+                            {% elsif block.settings.asset_name == 'uv-blank1.webp' %}
+                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="577" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
+                            {% elsif block.settings.asset_name == 'uv-blank2.webp' %}
+                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="400" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
+                            {% else %}
+                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="738" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
+                            {% endif %}
                               {% else %}
                             <span class="mockup-placeholder">{{ block.settings.label }}</span>
                          {% endif %}
-                        <img class="mockup-art" data-mockup-art alt="" style="width: {{ block.settings.art_width }}%; left: {{ block.settings.art_left | default: 50 }}%; top: {{ block.settings.art_top }}%;">
+                        <img class="mockup-art" data-mockup-art alt="" width="300" height="300" style="width: {{ block.settings.art_width }}%; left: {{ block.settings.art_left | default: 50 }}%; top: {{ block.settings.art_top }}%;">
                       </div>
                     </figure>
                   {% endif %}
@@ -470,7 +482,7 @@
                   <button type="button" class="canvas-btn canvas-btn--zoom" data-canvas-zoom aria-label="Zoom artwork">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg>
                   </button>
-                  <img class="canvas-art" data-canvas-art alt="Your uploaded artwork">
+                  <img class="canvas-art" data-canvas-art width="600" height="450" alt="Your uploaded artwork">
                 </div>
               </div>
             </div>

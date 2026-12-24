@@ -7,7 +7,7 @@
     {% elsif section.settings.static_video != blank %}
       <video src="{{ section.settings.static_video | asset_url }}" autoplay loop muted playsinline></video>
     {% elsif section.settings.static_image != blank %}
-      <img src="{{ section.settings.static_image | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+      <img src="{{ section.settings.static_image | asset_url }}"{% render 'asset-size', file: section.settings.static_image %} width="1920" height="1080" alt="{{ section.settings.heading | escape }}" loading="lazy">
     {% else %}
       <div class="media-banner-placeholder"></div>
     {% endif %}
