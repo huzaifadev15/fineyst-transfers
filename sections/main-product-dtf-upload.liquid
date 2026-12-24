@@ -305,7 +305,7 @@
 
     <div class="pdp-info">
       <div class="pdp-title-row">
-        <h1>{{ product.title }}</h1>
+        <h1>{% if product.handle == 'premium-dtf-gang-sheets' %}Custom DTF Gang Sheet Printing{% elsif product.handle == 'build-your-own-gang-sheet' %}DTF Gang Sheet Builder{% else %}{{ product.title }}{% endif %}</h1>
         {% if section.settings.badge_text != blank %}
           <span class="pdp-flag">{{ section.settings.badge_text }}</span>
         {% endif %}

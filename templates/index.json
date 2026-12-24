@@ -122,22 +122,22 @@
       "settings": {
         "eyebrow": "PREMIUM CUSTOM TRANSFERS",
         "eyebrow_color": "#182c27",
-        "title": "Custom DTF Transfers,",
+        "title": "Custom DTF Transfers",
         "title_accent_word": "Transfers",
-        "title_line_2": "Ready to Press or",
-        "title_line_3": "Pressed for You",
+        "title_line_2": "Ready to Press. Built to Last.",
+        "title_line_3": "",
         "trust_line_prefix": "Trusted by",
         "rotating_words": "Businesses, Brands, Customers, Creators",
-        "subtitle": "9-color prints with bright whites, no minimums and no setup fees. Printed and shipped in 24 hours.",
+        "subtitle": "Vibrant 9-color DTF prints with no minimums and no setup fees. Printed and shipped in 24 hours.",
         "highlight_word": "24 hours",
         "rating_text": "★★★★★ 4.9 from 1,582 reviews",
         "rating_link": "/pages/reviews",
-        "description": "Bring your designs to life with vibrant, durable, ready-to-press DTF transfers for t-shirts, hoodies, and more. Order custom sizes or build your own gang sheet with no minimums or setup fees.",
+        "description": "Order custom DTF transfers by size or build your own gang sheet\nfor t-shirts, hoodies, and more.",
         "primary_label": "Order Transfers by Size",
         "primary_link": "/products/dtf-transfers",
         "show_secondary_button": true,
         "secondary_label": "Build a Gang Sheet",
-        "secondary_link": "/products/uv-dtf-gang-sheet-builder",
+        "secondary_link": "/products/build-your-own-gang-sheet",
         "show_tertiary_button": false,
         "tertiary_label": "No Heat Press? We'll Press It",
         "tertiary_link": "/pages/pressing-instructions",
@@ -328,7 +328,7 @@
       "settings": {
         "show_badge": true,
         "badge_text": "WHY CHOOSE US",
-        "heading": "Affordable Custom DTF Transfers",
+        "heading": "Why Choose Fineyst Transfers?",
         "subheading": "High-quality, ready-to-press DTF transfers with no minimum orders, vibrant colors, and fast turnaround.",
         "show_divider": true,
         "columns_desktop": "3",
@@ -362,8 +362,8 @@
         "show_seo_content": true,
         "open_seo_by_default": false,
         "seo_toggle_label": "More about our custom transfers",
-        "seo_content": "<p>Looking for the best place to order custom DTF transfers that are vibrant, durable, and delivered fast? You have found it. At Fineyst Transfers, we are your go-to source for press-ready transfers with no order minimums, expert support, and no setup fees.</p><p><strong>HERE'S WHAT YOU SHOULD KNOW RIGHT AWAY:</strong></p><ul><li><strong>TURNAROUND TIME:</strong> Most orders are printed and shipped within 24 hours. Order by 5PM EST.</li><li><strong>TRANSFER TYPES WE PRINT:</strong> Choose from <a href=\"/products/dtf-transfers\">DTF by size</a>, <a href=\"/products/uv-dtf-gang-sheet-builder\">gang sheets</a>, <a href=\"/products/uv-dtf-perma-stickers\">UV DTF</a>, <a href=\"/products/puff-transfers\" title=\"Puff Transfers\">puff</a>, <a href=\"/products/glitter-transfers\" title=\"Glitter Transfers\">glitter</a>, and <a href=\"/products/reflective-transfers\" title=\"REFLECTIVE TRANSFERS\">reflective transfers</a> - all press-ready.</li><li><strong>COMMON USES:</strong> Perfect for t-shirts, hoodies, hats, tote bags, team merch, uniforms, event apparel, and more.</li><li><strong>WHAT FABRICS WORK?</strong> Cotton, polyester, blends, canvas, denim, nylon, and more - light or dark, no special prep needed.</li><li><strong>DESIGN HELP & FILE PREP:</strong> Send a PNG, PDF, or AI file and we will handle the rest. Not print-ready? Our team will clean it up free.</li><li><strong>ARE DTF TRANSFERS EXPENSIVE? NOT HERE.</strong> You get wholesale pricing, volume discounts, no hidden fees, and fast shipping: printed and shipped in 24 hours.</li></ul><p><strong>Ready to Get Started?</strong></p><p>Upload your artwork today - it is fast, free to quote, and fully supported by real humans who care about print quality.</p>",
-        "grid_heading": "\"Shop Custom Transfers by Type\"",
+        "seo_content": "<p>Looking for the best place to order custom DTF transfers that are vibrant, durable, and delivered fast? You have found it. At Fineyst Transfers, we are your go-to source for press-ready transfers with no order minimums, expert support, and no setup fees.</p><p><strong>HERE'S WHAT YOU SHOULD KNOW RIGHT AWAY:</strong></p><ul><li><strong>TURNAROUND TIME:</strong> Most orders are printed and shipped within 24 hours. Order by 5PM EST.</li><li><strong>TRANSFER TYPES WE PRINT:</strong> Choose from <a href=\"/products/dtf-transfers\">DTF by size</a>, <a href=\"/products/build-your-own-gang-sheet\">gang sheets</a>, <a href=\"/products/uv-dtf-perma-stickers\">UV DTF</a>, <a href=\"/products/puff-transfers\" title=\"Puff Transfers\">puff</a>, <a href=\"/products/glitter-transfers\" title=\"Glitter Transfers\">glitter</a>, and <a href=\"/products/reflective-transfers\" title=\"REFLECTIVE TRANSFERS\">reflective transfers</a> - all press-ready.</li><li><strong>COMMON USES:</strong> Perfect for t-shirts, hoodies, hats, tote bags, team merch, uniforms, event apparel, and more.</li><li><strong>WHAT FABRICS WORK?</strong> Cotton, polyester, blends, canvas, denim, nylon, and more - light or dark, no special prep needed.</li><li><strong>DESIGN HELP & FILE PREP:</strong> Send a PNG, PDF, or AI file and we will handle the rest. Not print-ready? Our team will clean it up free.</li><li><strong>ARE DTF TRANSFERS EXPENSIVE? NOT HERE.</strong> You get wholesale pricing, volume discounts, no hidden fees, and fast shipping: printed and shipped in 24 hours.</li></ul><p><strong>Ready to Get Started?</strong></p><p>Upload your artwork today - it is fast, free to quote, and fully supported by real humans who care about print quality.</p>",
+        "grid_heading": "Shop Custom DTF Transfers by Type",
         "badge": "No minimum",
         "cta_label": "Get a Quote"
       }
@@ -375,48 +375,48 @@
           "type": "feature",
           "settings": {
             "icon": "quality",
-            "title": "Free Reprint Guarantee",
-            "text": "If a print arrives with a defect, we reprint it free. Free art review and zero hidden fees."
+            "title": "Free Artwork Review",
+            "text": "Every custom DTF transfer includes free artwork review to help catch print-quality issues before production."
           }
         },
         "f2": {
           "type": "feature",
           "settings": {
             "icon": "minimums",
-            "title": "No Minimums",
-            "text": "Order exactly what you need with no minimum quantity required for any purchase."
+            "title": "No Minimum Orders",
+            "text": "Order one custom DTF print or a bulk quantity with no minimum order requirement."
           }
         },
         "f3": {
           "type": "feature",
           "settings": {
             "icon": "shipping",
-            "title": "Super Fast Shipping",
-            "text": "Lightning-fast production and reliable delivery mean your DTF transfers are printed and shipped in 24 hours."
+            "title": "Fast USA Shipping",
+            "text": "Our DTF printing workflow supports fast production and reliable USA shipping."
           }
         },
         "f4": {
           "type": "feature",
           "settings": {
             "icon": "color",
-            "title": "Unmatched Color & Detail",
-            "text": "Our DTF transfers produce up to 16.7 million colors with stunning detail and vibrancy."
+            "title": "Premium 9-Color DTF Prints",
+            "text": "Fineyst 9-color DTF printing delivers rich color, fine details and crisp white coverage."
           }
         },
         "f5": {
           "type": "feature",
           "settings": {
             "icon": "heat",
-            "title": "Works with a Heatpress, Iron, or Cricut",
-            "text": "Achieve smooth, professional results with our easy press-and-peel application process."
+            "title": "24-Hour DTF Printing",
+            "text": "Qualifying DTF transfer and gang sheet orders are prepared with a 24-hour production target."
           }
         },
         "f6": {
           "type": "feature",
           "settings": {
             "icon": "durability",
-            "title": "Lab-Tested Durability",
-            "text": "Our DTF transfers are tested to last 100+ washes without fading, cracking, or peeling."
+            "title": "Wash-Durable Transfers",
+            "text": "Premium DTF transfers are designed for flexible, long-lasting application on compatible garments."
           }
         }
       },
@@ -435,8 +435,8 @@
     "what-is-dtf": {
       "type": "what-is-dtf",
       "settings": {
-        "heading": "What is DTF?",
-        "text": "<p><br/>DTF (Direct to Film) is a printing method that creates vibrant, durable designs for custom apparel.<strong> </strong><a href=\"/products/dtf-transfers\" title=\"DTF transfers\"><strong>Ready-to-press DTF transfers</strong></a> can be applied to cotton, polyester, blends, and other compatible fabrics using a heat press. Whether you're creating custom t-shirts, hoodies, business merchandise, or personalized gifts, <a href=\"/products/premium-dtf-gang-sheets\" title=\"DTF Gang Sheet - Upload\"><strong>DTF printing</strong></a> delivers sharp details and full-color designs without the need for minimum orders.<br/><br/></p>",
+        "heading": "What Are DTF Transfers?",
+        "text": "<p>Direct-to-film (DTF) transfers are full-color designs printed onto a special transfer film and applied to garments using heat and pressure. They work on cotton, polyester, blends and many other compatible fabrics.</p><p>At Fineyst Transfers, you can order <a href=\"/products/dtf-transfers\" title=\"Custom DTF transfers by size\"><strong>individual DTF prints by size</strong></a> or combine multiple designs into a <a href=\"/products/build-your-own-gang-sheet\" title=\"Build a DTF gang sheet\"><strong>custom gang sheet</strong></a>. Whether you're creating a single personalized shirt or producing bulk apparel for your business, you can order exactly what you need with no minimums or setup fees. For application help, follow our <a href=\"/pages/pressing-instructions\" title=\"DTF pressing instructions\">pressing instructions</a>.</p>",
         "cta_label": "",
         "cta_link": ""
       }
@@ -445,7 +445,7 @@
       "type": "fineyst-instant-price",
       "name": "Fineyst instant price",
       "settings": {
-        "heading": "Check Your Price Instantly",
+        "heading": "Instant DTF Pricing Calculator",
         "subheading": "Get an instant price estimate for custom DTF transfers, UV DTF transfers, and gang sheets. Simply enter your size and quantity to see estimated printing costs before uploading your artwork.",
         "disclaimer": "Estimated printing price only. Final checkout pricing may vary. Blank garments, shipping and tax are not included.",
         "primary_color": "#0f3d2e",
@@ -476,6 +476,17 @@
         "trust_text": "25,000+ Trusted Customers",
         "cta_text": "Get Started",
         "cta_url": "/products/dtf-transfers",
+        "static_image": "quality-check.webp"
+      }
+    },
+    "wholesale-dtf": {
+      "type": "bulk-orders",
+      "settings": {
+        "heading": "Wholesale DTF Transfers for Businesses & Clothing Brands",
+        "description": "From independent clothing brands to established print shops, Fineyst Transfers provides custom DTF printing for businesses of all sizes. Order bulk DTF transfers, create custom gang sheets and produce professional-quality apparel without investing in expensive printing equipment. Every order is printed in-house with no minimum quantities, flexible sizing and volume pricing options.",
+        "trust_text": "Wholesale DTF Printing",
+        "cta_text": "Explore DTF Gang Sheets",
+        "cta_url": "/products/build-your-own-gang-sheet",
         "static_image": "quality-check.webp"
       }
     },
@@ -671,7 +682,7 @@
         "t8"
       ],
       "settings": {
-        "heading": "Features of our DTF Transfers",
+        "heading": "DTF Transfer Features",
         "subheading": "Discover vibrant, ready-to-press DTF transfers with sharp details, flexible prints, and lasting color. Perfect for custom t-shirts, hoodies, and other compatible apparel."
       }
     },
@@ -835,7 +846,7 @@
         "q10"
       ],
       "settings": {
-        "heading": "DTF Transfers FAQ",
+        "heading": "DTF Transfer FAQs",
         "subheading": "Find answers to common questions about custom DTF transfers, ordering, shipping, and application."
       }
     },
@@ -1046,6 +1057,7 @@
     "feature-tiles",
     "fleet-banner",
     "things-to-know",
+    "wholesale-dtf",
     "faq",
     "scrolling_reviews_PG6qLj"
   ]
