@@ -245,7 +245,7 @@
 
     <div class="pdp-info">
       <div class="pdp-title-row">
-        <h1>{{ product.title }}</h1>
+        <h1>{% if request.page_type == 'product' and product.handle == 'dtf-transfers' %}Custom DTF Transfers by Size{% else %}{{ product.title }}{% endif %}</h1>
         {% if section.settings.badge_text != blank %}
           <span class="pdp-flag">{{ section.settings.badge_text }}</span>
         {% endif %}

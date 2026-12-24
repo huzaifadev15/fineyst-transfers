@@ -426,7 +426,7 @@
 
     <div class="pdp-info">
       <div class="pdp-title-row">
-        <h1>{{ product.title }}</h1>
+        <h1>{% if product.handle == 'premium-dtf-gang-sheets' %}Custom DTF Gang Sheet Printing{% else %}{{ product.title }}{% endif %}</h1>
         {% if section.settings.badge_text != blank %}
           <span class="pdp-flag">{{ section.settings.badge_text }}</span>
         {% endif %}

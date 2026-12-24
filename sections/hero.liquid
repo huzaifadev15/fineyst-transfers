@@ -54,8 +54,8 @@
   {%- assign seo_desc = section.settings.description | escape | newline_to_br -%}
 
   {%- assign seo_desc = seo_desc
-    | replace: 'DTF transfers', '<a href="/products/dtf-transfers">DTF transfers</a>'
-    | replace: 'gang sheet', '<a href="/products/premium-dtf-gang-sheets">gang sheet</a>'
+    | replace: 'custom DTF transfers', '<a href="/products/dtf-transfers">custom DTF transfers</a>'
+    | replace: 'gang sheet', '<a href="/products/build-your-own-gang-sheet">gang sheet</a>'
   -%}
 
   <div class="hero-desc">{{ seo_desc }}</div>
@@ -289,14 +289,16 @@
     margin: 0 auto;
     padding: calc(var(--nav-bottom, 0px) + var(--hero-padding-top)) 16px var(--hero-padding-bottom);
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 28px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 48px;
     align-items: center;
   }
   #shopify-section-{{ section.id }} .hero-left { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
   #shopify-section-{{ section.id }} .hero-inner {
     position: relative;
     max-width: 740px;
+    width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -322,6 +324,8 @@
   }
   #shopify-section-{{ section.id }} .hero-title-main {
     display: block;
+    width: 100%;
+    max-width: 100%;
     font-family: var(--font-primary, sans-serif) !important;
     font-weight: var(--hero-title-weight);
     text-transform: none;
@@ -332,8 +336,16 @@
     -webkit-text-fill-color: var(--hero-title-color) !important;
     background: none !important;
     margin: 0 0 10px;
+    overflow-wrap: normal;
+    word-break: normal;
   }
-  #shopify-section-{{ section.id }} .hero-title-line { display: block; white-space: nowrap; }
+  #shopify-section-{{ section.id }} .hero-title-line {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
   #shopify-section-{{ section.id }} .hero-title-line--main > span:not(:last-child) { margin-right: -0.1em; }
   #shopify-section-{{ section.id }} .hero-title-line--main .hero-title-accent {
     color: var(--hero-title-color) !important;
@@ -524,6 +536,7 @@
   }
 
   @media (max-width: 1100px) {
+    #shopify-section-{{ section.id }} .hero-inner-wrap { gap: 40px; }
     #shopify-section-{{ section.id }} .hero-cols-inner { height: 520px; gap: 12px; padding-left: 12px; }
   }
   @media (max-width: 749px) {
@@ -623,11 +636,11 @@
     { "type": "text", "id": "title_line_3", "label": "Title line 3", "info": "Third line of the heading, shown in the accent color.", "default": "Pressed for You" },
     { "type": "text", "id": "trust_line_prefix", "label": "Rotating headline prefix (no longer used)", "default": "Trusted by" },
     { "type": "text", "id": "rotating_words", "label": "Rotating headline words (no longer used)", "default": "Businesses, Brands, Customers, Creators" },
-    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "9-color prints with bright whites, no minimums and no setup fees. Printed and shipped in 24 hours." },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Vibrant 9-color DTF prints with no minimums and no setup fees. Printed and shipped in 24 hours." },
     { "type": "text", "id": "highlight_word", "label": "Subtitle highlight word", "info": "Subtitle ka exact matching text lime highlight hoga.", "default": "24 hours" },
     { "type": "text", "id": "rating_text", "label": "Rating line", "default": "★★★★★ 4.9 from 1,582 reviews" },
     { "type": "url", "id": "rating_link", "label": "Rating line link" },
-    { "type": "textarea", "id": "description", "label": "Description", "default": "Vibrant, durable direct-to-film transfers for shirts, hoodies, hats, and more. No setup fees, no order minimums, full-color detail every time." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Order custom DTF transfers by size or build your own gang sheet\nfor t-shirts, hoodies, and more." },
     { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Order Transfers by Size" },
     { "type": "url", "id": "primary_link", "label": "Primary button link" },
     { "type": "checkbox", "id": "show_secondary_button", "label": "Show secondary button", "default": true },
