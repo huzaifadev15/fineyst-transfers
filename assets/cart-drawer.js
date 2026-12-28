@@ -21,6 +21,54 @@
     return item.properties || {};
   }
 
+  var bySizeProductIds = {
+    '8107666636899': true,
+    '8123821391971': true
+  };
+  var bySizeProductHandles = {
+    'dtf-transfers': true,
+    'uv-dtf-perma-stickers': true
+  };
+  var bySizeTierSchedule = [[15, 20], [50, 30], [100, 40], [250, 50]];
+
+  function isBySizeProduct(item) {
+    return !!(bySizeProductIds[String(item.product_id || item.productId || '')] ||
+      bySizeProductHandles[String(item.handle || item.product_handle || '')]);
+  }
+
+  function baseUnitCents(item) {
+    var base = Number(properties(item)['_Fineyst base unit price']);
+    if (!isFinite(base) || base <= 0) return null;
+    var cents = Math.round(base * 100);
+    return Number.isSafeInteger(cents) && cents > 0 ? cents : null;
+  }
+
+  function isEligibleBySizeLine(item) {
+    var quantity = Number(item.quantity);
+    return isBySizeProduct(item) &&
+      !!String(properties(item).Size || '').trim() &&
+      baseUnitCents(item) !== null &&
+      Number.isSafeInteger(quantity) && quantity > 0;
+  }
+
+  function eligibleBySizeQuantity(items) {
+    return items.reduce(function (total, item) {
+      return total + (isEligibleBySizeLine(item) ? Number(item.quantity) : 0);
+    }, 0);
+  }
+
+  function bySizeDiscountPercent(quantity) {
+    var discount = 0;
+    bySizeTierSchedule.forEach(function (tier) {
+      if (quantity >= tier[0]) discount = tier[1];
+    });
+    return discount;
+  }
+
+  function discountedUnitCents(baseCents, percent) {
+    return Math.floor((baseCents * (100 - percent) + 99) / 100);
+  }
+
   function safeArtworkUrl(value) {
     var url = String(value || '');
     return /^https?:\/\//i.test(url) ? url : '';
@@ -91,11 +139,20 @@
 
   function customUnitCents(item, items) {
     var p = properties(item);
+    var baseCents = baseUnitCents(item);
+    if (isBySizeProduct(item)) {
+      if (isEligibleBySizeLine(item)) {
+        return discountedUnitCents(baseCents, bySizeDiscountPercent(eligibleBySizeQuantity(items)));
+      }
+      var bySizeFixed = parseFloat(p['_Fineyst unit price']);
+      return isFinite(bySizeFixed) && bySizeFixed > 0 ? Math.round(bySizeFixed * 100) : null;
+    }
+
     var base = parseFloat(p['_Fineyst base unit price']);
     if (isFinite(base) && base > 0) {
       var key = pricingKey(item);
       var quantity = items.reduce(function (total, candidate) {
-        return total + (pricingKey(candidate) === key ? Number(candidate.quantity) || 0 : 0);
+        return total + (!isBySizeProduct(candidate) && pricingKey(candidate) === key ? Number(candidate.quantity) || 0 : 0);
       }, 0);
       var discount = 0;
       scheduleFor(item).forEach(function (tier) {
