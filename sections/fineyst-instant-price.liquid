@@ -9,7 +9,7 @@
 {%- if uvgang_p == blank -%}{%- assign uvgang_p = all_products['uv-dtf-gang-sheet-builder'] -%}{%- endif -%}
 <section class="fx-wrap" data-fx data-section-id="{{ section.id }}"
   data-dtf-rate="{{ section.settings.dtf_rate | escape }}" data-dtf-min="{{ section.settings.dtf_min | escape }}" data-dtf-url="{{ section.settings.dtf_url | default: '/products/dtf-transfers' | escape }}" data-dtf-presets="{{ section.settings.dtf_presets | escape }}"
-  data-uv-bands="{{ section.settings.uv_price_bands | escape }}" data-uv-url="{{ section.settings.uv_url | default: '/products/uv-dtf-transfers' | escape }}" data-uv-presets="{{ section.settings.uv_presets | escape }}" data-uv-sizes="{{ section.settings.uv_sizes | escape }}"
+  data-uv-bands="{% render 'fineyst-uv-bands', rates: section.settings.uv_price_bands %}" data-uv-url="{{ section.settings.uv_url | default: '/products/uv-dtf-perma-stickers' | escape }}" data-uv-presets="{{ section.settings.uv_presets | escape }}" data-uv-sizes="{{ section.settings.uv_sizes | escape }}"
   data-gang-rate="{{ section.settings.gang_rate | escape }}" data-gang-min="{{ section.settings.gang_min | escape }}" data-gang-url="{{ section.settings.gang_url | default: '/pages/gang-sheet-builder' | escape }}" data-gang-sizes="{{ section.settings.gang_sizes | escape }}" data-gang-product="{{ gang_p.url | escape }}"
   data-uvgang-rate="{{ section.settings.uvgang_rate | escape }}" data-uvgang-min="{{ section.settings.uvgang_min | escape }}" data-uvgang-url="{{ section.settings.uvgang_url | default: '/pages/uv-gang-sheet-builder' | escape }}" data-uvgang-sizes="{{ section.settings.uvgang_sizes | escape }}" data-uvgang-product="{{ uvgang_p.url | escape }}"
   data-tiers="{{ section.settings.tiers | escape }}" data-sheet-disc="{{ section.settings.sheet_discounts }}"
@@ -144,8 +144,7 @@
 
 <script>
 (function(){
-  /* DTF by size: price per piece from print area (sq in), in 10 sq-in slabs between anchor prices. */
-  const DTF_ANCH=[[9,0.37],[19,1.09],[29,1.90],[39,2.28],[49,3.33],[59,3.96],[69,4.28],[79,5.43],[89,5.81],[99,6.34],[109,7.39],[119,8.12],[129,8.65],[139,9.17],[149,9.70],[159,10.01],[169,10.26],[189,11.31],[199,11.84],[209,12.36],[269,15.51],[309,16.56],[359,17.61],[399,18.14],[449,18.66],[519,19.99]];
+  const dtfBands=parseAreaBands('1-9:0.37, 10-19:1.09, 20-29:1.90, 30-39:2.28, 40-49:3.33, 50-59:3.96, 60-69:4.28, 70-79:5.43, 80-89:5.81, 90-99:6.34, 100-109:7.39, 110-119:8.12, 120-129:8.65, 130-139:9.17, 140-149:9.70, 150-159:10.01, 160-169:10.26, 170-179:10.79, 180-189:11.31, 190-199:11.84, 200-209:12.36, 210-219:12.89, 220-229:13.41, 230-239:13.94, 240-249:14.46, 250-259:14.99, 260-269:15.51, 270-279:16.04, 280-309:16.56, 310-349:17.09, 350-389:17.61, 390-429:18.14, 430-469:18.66, 470-509:19.19');
   const UV_TIERS=[[1,0],[15,.2],[50,.3],[100,.4],[250,.5]];
   function parseAreaBands(str){
     return (str||'').split(/[,\n]+/).reduce(function(out,part){
@@ -159,20 +158,9 @@
     for(var i=0;i<bands.length;i++){
       if(area>=bands[i].min&&area<=bands[i].max)return bands[i].price;
     }
-    return area<bands[0].min?bands[0].price:bands[bands.length-1].price;
+    return NaN;
   }
-  function dtfBase(w,h){
-    const a=w*h;
-    if(a<=9) return 0.37;
-    const b=Math.ceil((a-9)/10-1e-9)*10+9;   // 10 sq-in slabs: 9,19,29,39...
-    if(b>=519) return 19.99;
-    for(let i=0;i<DTF_ANCH.length;i++){
-      const [k,p]=DTF_ANCH[i];
-      if(k===b) return p;
-      if(k>b){const [k0,p0]=DTF_ANCH[i-1];return Math.round((p0+(p-p0)*(b-k0)/(k-k0))*100)/100;}
-    }
-    return 19.99;
-  }
+  function dtfBase(w,h){return uvBase(w,h,dtfBands)}
   /* DTF by size quantity tiers [min qty, discount]: 1-14 0%, 15-49 20%, 50-99 30%, 100-249 40%, 250+ 50%. */
   const DTF_TIERS=[[1,0],[15,.2],[50,.3],[100,.4],[250,.5]];
   function init(scope){
@@ -244,8 +232,8 @@
     }
     var uvBands=parseAreaBands(d.uvBands);
     var C={
-      dtf:{label:'DTF by size',price:dtfBase,tiers:DTF_TIERS,url:d.dtfUrl,pre:presets(d.dtfPresets)},
-      uv:{label:'UV DTF by size',price:function(w,h){return uvBase(w,h,uvBands)},tiers:UV_TIERS,usePresets:true,clampDimensions:true,url:d.uvUrl,pre:presets(d.uvPresets),sizes:sizeList(d.uvSizes)},
+      dtf:{label:'DTF by size',price:dtfBase,clampDimensions:true,tiers:DTF_TIERS,url:d.dtfUrl,pre:presets(d.dtfPresets)},
+      uv:{label:'UV DTF by size',price:function(w,h){return uvBase(w,h,uvBands)},tiers:UV_TIERS,clampDimensions:true,url:d.uvUrl.replace(/\/products\/uv-dtf-transfers(?=$|[?#])/,'/products/uv-dtf-perma-stickers'),pre:presets(d.uvPresets),sizes:sizeList(d.uvSizes)},
       gang:{label:'DTF gang sheet',rate:num(d.gangRate,.02),min:num(d.gangMin,6),url:d.gangUrl,pre:presets(''),sheet:true,sizesStr:d.gangSizes,product:d.gangProduct},
       uvgang:{label:'UV DTF gang sheet',rate:num(d.uvgangRate,.06),min:num(d.uvgangMin,8),url:d.uvgangUrl,pre:presets(''),sheet:true,sizesStr:d.uvgangSizes,product:d.uvgangProduct}
     };
@@ -259,15 +247,16 @@
 
     Object.keys(C).forEach(function(k){
       var b=document.createElement('button');b.type='button';b.className='fx-tab';b.textContent=C[k].label;b.dataset.k=k;
-      b.onclick=function(){type=k;render()};tabs.appendChild(b);
+      b.onclick=function(){selected=false;type=k;render()};tabs.appendChild(b);
     });
-    function unit(c,w,h){
+    var selected=false;
+    function unit(c,w,h,popular){
       var a=w+'x'+h,b=h+'x'+w;
       /* DTF and UV DTF by size use area-based pricing; shorter side over the max is too big. */
       if(c.price){
         if(Math.min(w,h)>maxSide)return {p:0,tooBig:true};
-        var presetPrice=c.usePresets&&c.pre.map[a]!=null?c.pre.map[a]:c.usePresets&&c.pre.map[b]!=null?c.pre.map[b]:null;
-        return {p:presetPrice!=null?presetPrice:c.price(w,h),preset:presetPrice!=null||c.pre.map[a]!=null||c.pre.map[b]!=null};
+        var cents=popular&&window.fineystPresetCents&&window.fineystPresetCents(type,w,h);
+        return cents?{p:cents/100,preset:true}:{p:c.price(w,h),preset:false};
       }
       if(c.pre.map[a]!=null)return {p:c.pre.map[a],preset:true,sheet:c.sheet?a:null};
       if(c.pre.map[b]!=null)return {p:c.pre.map[b],preset:true,sheet:c.sheet?b:null};
@@ -293,6 +282,7 @@
       var c=C[type],W=parseFloat(inW.value),H=parseFloat(inH.value),q=Math.max(1,parseInt(inQ.value)||1),maxH=c.maxH;
       if(c.sheet)loadSheets(c);
       var clampDimensions=!c.price||c.clampDimensions;
+      inW.min=inH.min=c.price?'0.25':'1';inW.step=inH.step=c.price?'0.01':'0.1';
       inH.max=clampDimensions?maxH:'';inW.max=clampDimensions?maxSide:'';
       if(clampDimensions){
         if(W>maxSide){W=maxSide;inW.value=maxSide}
@@ -302,25 +292,35 @@
       sizes.innerHTML='';
       /* Chips: preset sizes (DTF, gang sheets) or a size list priced by the same unit() the inputs use (UV DTF). */
       var chips=c.sizes?c.sizes.map(function(s){
-        return {w:s.w,h:s.h,label:s.w+' × '+s.h+'"'+(s.note?' ('+s.note.replace(/[<>&"]/g,'')+')':''),price:unit(c,+s.w,+s.h).p};
+        return {w:s.w,h:s.h,label:s.w+' × '+s.h+'"'+(s.note?' ('+s.note.replace(/[<>&"]/g,'')+')':''),price:unit(c,+s.w,+s.h,true).p};
       }):c.pre.list.map(function(s){
         var p=s.split('x');
-        return {w:p[0],h:p[1],label:(c.pre.labels&&c.pre.labels[s])||p[0]+' × '+p[1]+'"',price:c.price?unit(c,+p[0],+p[1]).p:c.pre.map[s]};
+        return {w:p[0],h:p[1],label:(c.pre.labels&&c.pre.labels[s])||p[0]+' × '+p[1]+'"',price:c.price?unit(c,+p[0],+p[1],true).p:c.pre.map[s]};
       });
       chips.forEach(function(x){
         var b=document.createElement('button');b.type='button';b.className='fx-size';
         b.innerHTML='<b class="fx-sz-l">'+x.label+'</b><span>'+fmt(x.price)+'</span>';
-        b.setAttribute('aria-pressed',(W==+x.w&&H==+x.h)||(W==+x.h&&H==+x.w));
-        b.onclick=function(){inW.value=x.w;inH.value=x.h;render()};
+        b.setAttribute('aria-pressed',(!c.price||selected)&&((W==+x.w&&H==+x.h)||(W==+x.h&&H==+x.w)));
+        b.onclick=function(){selected=true;inW.value=x.w;inH.value=x.h;render()};
         sizes.appendChild(b);
       });
       $('[data-pop]').style.display=chips.length?'':'none';
+      if(c.price && (!(W>=0.25)||!(H>=0.25)||!Number.isSafeInteger(q)||W!==+W.toFixed(2)||H!==+H.toFixed(2))){
+        $('[data-err]').textContent='Use dimensions of at least 0.25 inches with up to two decimal places.';
+        ['[data-rate]','[data-per]','[data-total]'].forEach(function(key){$(key).textContent='—'});
+        $('[data-go]').removeAttribute('href');return;
+      }
       if(!(W>0)||!(H>0)){$('[data-err]').textContent='Enter a width and height.';$('[data-total]').textContent='$0.00';return}
 
       $('[data-err]').textContent='';
-      var u=unit(c,W,H),dc=disc(c,q),per=perPiece(c,u.p,dc),total=per*q;
+      var u=unit(c,W,H,selected),dc=disc(c,q),per=perPiece(c,u.p,dc),total=per*q;
       var unitName=c.sheet?(q>1?' sheets':' sheet'):' pcs';
       $('[data-what]').textContent=c.label+' · '+W+' × '+H+'"'+(q>1||c.sheet?' · '+q+unitName:'');
+      if(c.price&&!Number.isFinite(per)){
+        $('[data-err]').textContent='No price available for this size.';
+        ['[data-rate]','[data-per]','[data-total]'].forEach(function(key){$(key).textContent='—'});
+        $('[data-go]').removeAttribute('href');return;
+      }
       if((c.sheet&&!u.sheet)||u.tooBig){
         $('[data-total]').textContent=u.loading?'…':'—';
         $('[data-rate]').textContent=u.loading?'Loading sheet prices':'Too big for one sheet';
@@ -333,9 +333,9 @@
       }
       var go=$('[data-go]');
       go.textContent=c.sheet?'Build your gang sheet':'Order this size';
-      go.href=(c.url||'#')+(c.sheet?'':((c.url||'').indexOf('?')>-1?'&':'?')+'w='+encodeURIComponent(W)+'&h='+encodeURIComponent(H)+'&qty='+encodeURIComponent(q));
+      go.href=(c.url||'#')+(c.sheet?'':((c.url||'').indexOf('?')>-1?'&':'?')+'w='+encodeURIComponent(W)+'&h='+encodeURIComponent(H)+'&qty='+encodeURIComponent(q)+(u.preset?'&fy_mode=popular':''));
     }
-    [inW,inH,inQ].forEach(function(i){i.addEventListener('input',render)});
+    [inW,inH,inQ].forEach(function(i){i.addEventListener('input',function(){if(i!==inQ)selected=false;render()})});
     $('[data-minus]').onclick=function(){inQ.value=Math.max(1,(parseInt(inQ.value)||1)-1);render()};
     $('[data-plus]').onclick=function(){inQ.value=(parseInt(inQ.value)||1)+1;render()};
     render();
@@ -420,7 +420,7 @@
       "id": "uv_price_bands",
       "label": "UV DTF price bands (area sq in: price)",
       "info": "Area rounds up to the next whole square inch. Keep these bands aligned with the UV DTF product calculator.",
-      "default": "1-3:0.29, 4-6:0.74, 7-9:1.19, 10-19:1.99, 20-29:2.99, 30-39:3.99, 40-49:4.99, 50-59:5.99, 60-69:6.99, 70-79:7.99, 80-89:8.99, 90-99:9.99, 100-109:9.99, 110-119:10.99, 120-129:11.99, 130-139:12.99, 140-149:13.99, 150-159:14.99, 160-169:15.99, 170-179:16.99, 180-189:17.99, 190-199:18.99, 200-249:19.99, 250-259:20.99, 260-269:21.99, 270-279:22.99, 280-309:23.99, 310-349:24.99, 350-389:25.99, 390-429:26.99, 430-469:27.99, 470-509:28.99"
+      "default": "1-3:0.29, 4-6:0.74, 7-9:1.19, 10-19:1.99, 20-29:2.99, 30-39:3.99, 40-49:4.99, 50-59:5.99, 60-69:6.99, 70-79:7.49, 80-89:7.99, 90-99:8.99, 100-109:9.99, 110-119:10.49, 120-129:10.99, 130-139:11.99, 140-149:12.49, 150-159:12.99, 160-169:13.49, 170-179:13.99, 180-189:14.49, 190-199:14.99, 200-209:15.99, 210-219:16.99, 220-229:17.99, 230-239:18.99, 240-249:19.99, 250-259:20.99, 260-269:21.99, 270-279:22.99, 280-309:23.99, 310-349:24.99, 350-389:25.99, 390-429:26.99, 430-469:27.99, 470-509:28.99"
     },
     {
       "type": "url",

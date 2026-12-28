@@ -5,11 +5,42 @@
   each line's custom attributes (artwork URL, sheet size, film).
 {%- endcomment -%}
 
+{%- assign by_size_quantity = 0 -%}
+{%- for item in cart.items -%}
+  {%- if item.product.handle == 'dtf-transfers' or item.product.handle == 'uv-dtf-perma-stickers' -%}
+    {%- assign by_size_base_price = item.properties['_Fineyst base unit price'] | plus: 0 -%}
+    {%- assign by_size_dimensions = item.properties['Size'] | default: '' -%}
+    {%- if by_size_base_price > 0 and by_size_dimensions != blank -%}
+      {%- assign by_size_quantity = by_size_quantity | plus: item.quantity -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign by_size_discount_percent = 0 -%}
+{%- if by_size_quantity >= 250 -%}
+  {%- assign by_size_discount_percent = 50 -%}
+{%- elsif by_size_quantity >= 100 -%}
+  {%- assign by_size_discount_percent = 40 -%}
+{%- elsif by_size_quantity >= 50 -%}
+  {%- assign by_size_discount_percent = 30 -%}
+{%- elsif by_size_quantity >= 15 -%}
+  {%- assign by_size_discount_percent = 20 -%}
+{%- endif -%}
+
 {%- assign cart_display_total = cart.total_price -%}
 {%- for item in cart.items -%}
   {%- assign custom_unit_price = item.properties['_Fineyst unit price'] | plus: 0 -%}
   {%- if custom_unit_price > 0 -%}
     {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
+    {%- if item.product.handle == 'dtf-transfers' or item.product.handle == 'uv-dtf-perma-stickers' -%}
+      {%- assign by_size_base_price = item.properties['_Fineyst base unit price'] | plus: 0 -%}
+      {%- assign by_size_dimensions = item.properties['Size'] | default: '' -%}
+      {%- if by_size_base_price > 0 and by_size_dimensions != blank -%}
+        {%- assign by_size_base_cents = by_size_base_price | times: 100 | round -%}
+        {%- assign by_size_multiplier = 100 | minus: by_size_discount_percent -%}
+        {%- assign by_size_price_numerator = by_size_base_cents | times: by_size_multiplier | plus: 99 -%}
+        {%- assign custom_unit_cents = by_size_price_numerator | divided_by: 100 -%}
+      {%- endif -%}
+    {%- endif -%}
     {%- assign custom_line_cents = custom_unit_cents | times: item.quantity -%}
     {%- assign cart_display_total = cart_display_total | minus: item.final_line_price | plus: custom_line_cents -%}
   {%- endif -%}
@@ -64,6 +95,14 @@
             {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
             {%- assign custom_base_price = item.properties['_Fineyst base unit price'] | plus: 0 -%}
             {%- assign custom_base_cents = custom_base_price | times: 100 | round -%}
+            {%- if item.product.handle == 'dtf-transfers' or item.product.handle == 'uv-dtf-perma-stickers' -%}
+              {%- assign by_size_dimensions = item.properties['Size'] | default: '' -%}
+              {%- if custom_base_price > 0 and by_size_dimensions != blank -%}
+                {%- assign by_size_multiplier = 100 | minus: by_size_discount_percent -%}
+                {%- assign by_size_price_numerator = custom_base_cents | times: by_size_multiplier | plus: 99 -%}
+                {%- assign custom_unit_cents = by_size_price_numerator | divided_by: 100 -%}
+              {%- endif -%}
+            {%- endif -%}
             {%- assign artwork_preview = item.properties['_Preview'] | default: item.properties['_Artwork'] | default: item.properties['_Artwork 1'] | default: item.properties['_Fineyst artwork URL'] | default: item.properties['Artwork'] | default: item.properties['Artwork 1'] | default: item.properties['Preview'] -%}
             {%- assign artwork_protocol = artwork_preview | slice: 0, 8 | downcase -%}
             {%- assign artwork_http_protocol = artwork_preview | slice: 0, 7 | downcase -%}
