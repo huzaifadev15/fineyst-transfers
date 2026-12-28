@@ -553,7 +553,7 @@
           </div>
 
           <aside class="editor-panel discount-card">
-            <h3 class="discount-title">Buy More &amp; Save w/ <span>Cumulative Discounts</span></h3>
+            <h3 class="discount-title">Quantity Discounts Per Line</h3>
             <p class="discount-sub">{{ section.settings.discount_note }}</p>
 
             <div class="tier-table" data-tiers data-qty="{{ section.settings.default_qty }}" data-bands="{{ section.settings.price_bands | escape }}">
@@ -1059,13 +1059,13 @@
     { "type": "text", "id": "feature_2_tooltip", "label": "Feature 2 - tooltip", "default": "Independently lab-tested through 100 home wash and dry cycles with no cracking or peeling." },
     { "type": "text", "id": "feature_3_text", "label": "Feature 3 - colors", "default": "Vibrant Colors & Ultra-fine Details" },
     { "type": "text", "id": "feature_4_text", "label": "Feature 4 - guarantee", "default": "Free Reprint Guarantee" },
-    { "type": "text", "id": "volume_text", "label": "Volume discount text", "default": "Buy More & Save Up To 50%" },
+    { "type": "text", "id": "volume_text", "label": "Volume discount text", "default": "Save Up To 50% Per Line" },
     { "type": "url", "id": "volume_link", "label": "Volume discount link" },
     { "type": "range", "id": "cutoff_hour", "label": "Same-day cutoff hour (24h)", "min": 0, "max": 23, "step": 1, "default": 17 },
     { "type": "range", "id": "max_files", "label": "Max files per upload", "min": 1, "max": 50, "step": 1, "default": 25 },
     { "type": "url", "id": "phone_upload_link", "label": "Phone upload link" },
     { "type": "text", "id": "quick_title", "label": "Popular sizes title", "default": "Popular Sizes & Prices" },
-    { "type": "text", "id": "quick_sub", "label": "Popular sizes subtitle", "default": "No setup fees · Bulk discounts up to 50% off" },
+    { "type": "text", "id": "quick_sub", "label": "Popular sizes subtitle", "default": "No setup fees · Up to 50% off per line" },
     { "type": "checkbox", "id": "show_ai_tools", "label": "Show AI tools panel", "default": false },
     { "type": "checkbox", "id": "enable_ai_bg_removal", "label": "Enable AI background removal (requires licence review)", "default": false },
     { "type": "checkbox", "id": "show_buy_form", "label": "Show quantity & add to cart", "default": false },
@@ -1081,7 +1081,7 @@
     { "type": "range", "id": "print_dpi", "label": "Artwork DPI", "min": 150, "max": 400, "step": 25, "default": 300 },
     { "type": "range", "id": "max_print_width", "label": "Max print width (in)", "min": 4, "max": 30, "step": 1, "default": 22 },
     { "type": "text", "id": "min_print_size", "label": "Min print size (in)", "info": "Decimals allowed, e.g. 0.25", "default": "0.25" },
-    { "type": "text", "id": "discount_note", "label": "Discount note", "default": "We count every DTF Transfer & UV DTF Sticker in your order to ensure you receive the maximum discount per piece." },
+    { "type": "text", "id": "discount_note", "label": "Discount note", "default": "Discount tiers use this line's quantity only. Separate sizes, designs, and products are not combined." },
     { "type": "textarea", "id": "price_bands", "label": "Price bands (sq in range : base price)", "info": "Area is rounded up to the next whole square inch, then matched to a band. Tier discounts apply on top.", "default": "1-9:0.37, 10-19:1.09, 20-29:1.90, 30-39:2.28, 40-49:3.33, 50-59:3.96, 60-69:4.28, 70-79:5.43, 80-89:5.81, 90-99:6.34, 100-109:7.39, 110-119:8.12, 120-129:8.65, 130-139:9.17, 140-149:9.70, 150-159:10.01, 160-169:10.26, 170-179:10.79, 180-189:11.31, 190-199:11.84, 200-209:12.36, 210-219:12.89, 220-229:13.41, 230-239:13.94, 240-249:14.46, 250-259:14.99, 260-269:15.51, 270-279:16.04, 280-309:16.56, 310-349:17.09, 350-389:17.61, 390-429:18.14, 430-469:18.66, 470-509:19.19" },
     { "type": "range", "id": "default_qty", "label": "Assumed starting quantity", "min": 1, "max": 100, "step": 1, "default": 22 },
     { "type": "text", "id": "guarantee_title", "label": "Guarantee title", "default": "Our Guarantee:" },

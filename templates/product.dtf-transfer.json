@@ -192,13 +192,13 @@
         "feature_2_tooltip": "Independently lab-tested through 100 home wash and dry cycles with no cracking or peeling.",
         "feature_3_text": "{{ product.metafields.custom.custom_feature_3.value }}",
         "feature_4_text": "{{ product.metafields.custom.custom_feature_4.value }}",
-        "volume_text": "Buy More & Save Up To 50%",
+        "volume_text": "Save Up To 50% Per Line",
         "volume_link": "",
         "cutoff_hour": 17,
         "max_files": 25,
         "phone_upload_link": "",
         "quick_title": "Popular Sizes & Prices",
-        "quick_sub": "No setup fees · Bulk discounts up to 50% off",
+        "quick_sub": "No setup fees · Up to 50% off per line",
         "show_ai_tools": false,
         "enable_ai_bg_removal": false,
         "show_buy_form": true,
@@ -209,7 +209,7 @@
         "print_dpi": 300,
         "max_print_width": 22,
         "min_print_size": "0.25",
-        "discount_note": "We count every DTF Transfer & UV DTF Sticker in your order to ensure you receive the maximum discount per piece.",
+        "discount_note": "Discount tiers use this line's quantity only. Separate sizes, designs, and products are not combined.",
         "price_bands": "1-9:0.37, 10-19:1.09, 20-29:1.90, 30-39:2.28, 40-49:3.33, 50-59:3.96, 60-69:4.28, 70-79:5.43, 80-89:5.81, 90-99:6.34, 100-109:7.39, 110-119:8.12, 120-129:8.65, 130-139:9.17, 140-149:9.70, 150-159:10.01, 160-169:10.26, 170-179:10.79, 180-189:11.31, 190-199:11.84, 200-209:12.36, 210-219:12.89, 220-229:13.41, 230-239:13.94, 240-249:14.46, 250-259:14.99, 260-269:15.51, 270-279:16.04, 280-309:16.56, 310-349:17.09, 350-389:17.61, 390-429:18.14, 430-469:18.66, 470-509:19.19",
         "default_qty": 22,
         "guarantee_title": "Our Guarantee:",
@@ -223,7 +223,7 @@
           "type": "row",
           "settings": {
             "label": "Price Calculator",
-            "body": "<p>Order custom DTF transfers with straightforward, square-inch pricing. Enter your design size and quantity to calculate your printing cost.</p><ul><li>Automatic volume discounts at 15, 50, 100, and 250 pieces.</li><li>Save up to 50% with qualifying bulk orders.</li><li>No setup fees, artwork fees, or additional color-count charges.</li></ul>"
+            "body": "<p>Order custom DTF transfers with straightforward, square-inch pricing. Enter your design size and quantity to calculate your printing cost.</p><ul><li>Each cart line qualifies for its own quantity tier at 15, 50, 100, and 250 pieces.</li><li>Save up to 50% on a qualifying line.</li><li>No setup fees, artwork fees, or additional color-count charges.</li></ul>"
           }
         },
         "d2": {

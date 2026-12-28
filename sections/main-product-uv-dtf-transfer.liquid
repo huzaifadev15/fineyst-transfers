@@ -509,7 +509,7 @@
           </div>
 
           <aside class="editor-panel discount-card">
-            <h3 class="discount-title">Buy More &amp; Save w/ <span>Cumulative Discounts</span></h3>
+            <h3 class="discount-title">Quantity Discounts Per Line</h3>
             <p class="discount-sub">{{ section.settings.discount_note }}</p>
 
             <div class="tier-table" data-tiers data-qty="{{ section.settings.default_qty }}" data-bands="{% render 'fineyst-uv-bands', rates: section.settings.price_bands %}">
@@ -997,13 +997,13 @@
     { "type": "text", "id": "rating_value", "label": "Fallback rating", "default": "4.9" },
     { "type": "text", "id": "rating_count", "label": "Fallback review count", "default": "1,582" },
     { "type": "text", "id": "wash_count", "label": "Certified wash count", "default": "100" },
-    { "type": "text", "id": "volume_text", "label": "Volume discount text", "default": "Buy More & Save Up To 50%" },
+    { "type": "text", "id": "volume_text", "label": "Volume discount text", "default": "Save Up To 50% Per Line" },
     { "type": "url", "id": "volume_link", "label": "Volume discount link" },
     { "type": "range", "id": "cutoff_hour", "label": "Same-day cutoff hour (24h)", "min": 0, "max": 23, "step": 1, "default": 17 },
     { "type": "range", "id": "max_files", "label": "Max files per upload", "min": 1, "max": 50, "step": 1, "default": 25 },
     { "type": "url", "id": "phone_upload_link", "label": "Phone upload link" },
     { "type": "text", "id": "quick_title", "label": "Popular sizes title", "default": "Popular Sizes & Prices" },
-    { "type": "text", "id": "quick_sub", "label": "Popular sizes subtitle", "default": "No setup fees · Bulk discounts up to 50% off" },
+    { "type": "text", "id": "quick_sub", "label": "Popular sizes subtitle", "default": "No setup fees · Up to 50% off per line" },
     { "type": "checkbox", "id": "show_ai_tools", "label": "Show AI tools panel", "default": false },
     { "type": "checkbox", "id": "enable_ai_bg_removal", "label": "Enable AI background removal (requires licence review)", "default": false },
     { "type": "checkbox", "id": "show_buy_form", "label": "Show quantity & add to cart", "default": false },
@@ -1019,7 +1019,7 @@
     { "type": "range", "id": "print_dpi", "label": "Artwork DPI", "min": 150, "max": 400, "step": 25, "default": 300 },
     { "type": "range", "id": "max_print_width", "label": "Max print width (in)", "min": 4, "max": 30, "step": 1, "default": 22 },
     { "type": "text", "id": "min_print_size", "label": "Min print size (in)", "info": "Decimals allowed, e.g. 0.25", "default": "0.25" },
-    { "type": "text", "id": "discount_note", "label": "Discount note", "default": "We count every DTF Transfer & UV DTF Sticker in your order to ensure you receive the maximum discount per piece." },
+    { "type": "text", "id": "discount_note", "label": "Discount note", "default": "Discount tiers use this line's quantity only. Separate sizes, designs, and products are not combined." },
     { "type": "textarea", "id": "price_bands", "label": "Price bands (sq in range : base price)", "info": "Area is rounded up to the next whole square inch, then matched to a band. Tier discounts apply on top.", "default": "1-3:0.29, 4-6:0.74, 7-9:1.19, 10-19:1.99, 20-29:2.99, 30-39:3.99, 40-49:4.99, 50-59:5.99, 60-69:6.99, 70-79:7.49, 80-89:7.99, 90-99:8.99, 100-109:9.99, 110-119:10.49, 120-129:10.99, 130-139:11.99, 140-149:12.49, 150-159:12.99, 160-169:13.49, 170-179:13.99, 180-189:14.49, 190-199:14.99, 200-209:15.99, 210-219:16.99, 220-229:17.99, 230-239:18.99, 240-249:19.99, 250-259:20.99, 260-269:21.99, 270-279:22.99, 280-309:23.99, 310-349:24.99, 350-389:25.99, 390-429:26.99, 430-469:27.99, 470-509:28.99" },
     { "type": "range", "id": "default_qty", "label": "Assumed starting quantity", "min": 1, "max": 100, "step": 1, "default": 22 },
     { "type": "text", "id": "guarantee_title", "label": "Guarantee title", "default": "Our Guarantee:" },

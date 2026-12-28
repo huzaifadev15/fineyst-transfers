@@ -51,12 +51,6 @@
       Number.isSafeInteger(quantity) && quantity > 0;
   }
 
-  function eligibleBySizeQuantity(items) {
-    return items.reduce(function (total, item) {
-      return total + (isEligibleBySizeLine(item) ? Number(item.quantity) : 0);
-    }, 0);
-  }
-
   function bySizeDiscountPercent(quantity) {
     var discount = 0;
     bySizeTierSchedule.forEach(function (tier) {
@@ -133,16 +127,12 @@
     return schedule;
   }
 
-  function pricingKey(item) {
-    return properties(item)['_Fineyst pricing key'] || String(item.key || item.variant_id || item.variantId || '');
-  }
-
-  function customUnitCents(item, items) {
+  function customUnitCents(item) {
     var p = properties(item);
     var baseCents = baseUnitCents(item);
     if (isBySizeProduct(item)) {
       if (isEligibleBySizeLine(item)) {
-        return discountedUnitCents(baseCents, bySizeDiscountPercent(eligibleBySizeQuantity(items)));
+        return discountedUnitCents(baseCents, bySizeDiscountPercent(Number(item.quantity)));
       }
       var bySizeFixed = parseFloat(p['_Fineyst unit price']);
       return isFinite(bySizeFixed) && bySizeFixed > 0 ? Math.round(bySizeFixed * 100) : null;
@@ -150,10 +140,7 @@
 
     var base = parseFloat(p['_Fineyst base unit price']);
     if (isFinite(base) && base > 0) {
-      var key = pricingKey(item);
-      var quantity = items.reduce(function (total, candidate) {
-        return total + (!isBySizeProduct(candidate) && pricingKey(candidate) === key ? Number(candidate.quantity) || 0 : 0);
-      }, 0);
+      var quantity = Number(item.quantity) || 0;
       var discount = 0;
       scheduleFor(item).forEach(function (tier) {
         if (quantity >= Number(tier[0])) discount = Number(tier[1]);
@@ -165,15 +152,15 @@
     return isFinite(fixed) && fixed > 0 ? Math.round(fixed * 100) : null;
   }
 
-  function lineTotalCents(item, items) {
-    var custom = customUnitCents(item, items);
+  function lineTotalCents(item) {
+    var custom = customUnitCents(item);
     return (custom === null ? Number(item.final_line_price || 0) : custom * Number(item.quantity || 0));
   }
 
   function totalCents(currentCart) {
     var total = Number(currentCart.total_price || 0);
     currentCart.items.forEach(function (item) {
-      var custom = customUnitCents(item, currentCart.items);
+      var custom = customUnitCents(item);
       if (custom !== null) total += custom * Number(item.quantity || 0) - Number(item.final_line_price || 0);
     });
     return total;
@@ -210,12 +197,12 @@
     container.appendChild(p);
   }
 
-  function createItem(item, allItems) {
+  function createItem(item) {
     var p = properties(item);
     var artworkUrls = artworkUrlsFor(p);
-    var custom = customUnitCents(item, allItems);
+    var custom = customUnitCents(item);
     var unit = custom === null ? Number(item.final_price || item.price || 0) : custom;
-    var lineTotal = lineTotalCents(item, allItems);
+    var lineTotal = lineTotalCents(item);
     var base = parseFloat(p['_Fineyst base unit price']);
     var original = isFinite(base) && base > 0 ? Math.round(base * 100) : Number(item.original_price || 0);
 
@@ -313,7 +300,7 @@
     cart = currentCart;
     list.replaceChildren();
     currentCart.items.forEach(function (item) {
-      list.appendChild(createItem(item, currentCart.items));
+      list.appendChild(createItem(item));
     });
     empty.hidden = currentCart.items.length > 0;
     footer.hidden = currentCart.items.length === 0;
@@ -597,9 +584,9 @@
     if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
   }
 
-  function itemProperties(item, allItems) {
+  function itemProperties(item) {
     var p = properties(item);
-    var custom = customUnitCents(item, allItems);
+    var custom = customUnitCents(item);
     var qty = Number(item.quantity || 0);
     var artworkUrls = artworkUrlsFor(p);
     var variantTitle = item.variant_title && item.variant_title !== 'Default Title' ? ' - ' + item.variant_title : '';
@@ -642,7 +629,7 @@
   function prepareCheckout(payload) {
     var items = Array.isArray(payload) ? payload : payload && payload.lineItems;
     if (!Array.isArray(items)) throw new Error('Could not read the cart items.');
-    return items.map(function (item) { return itemProperties(item, items); });
+    return items.map(itemProperties);
   }
 
   function addItems(items) {
@@ -707,7 +694,7 @@
     return fetchCart().then(function (currentCart) {
       var adjustedTotal = Number(currentCart.total_price || 0);
       currentCart.items.forEach(function (item) {
-        var custom = customUnitCents(item, currentCart.items);
+        var custom = customUnitCents(item);
         var row = Array.prototype.find.call(
           document.querySelectorAll('[data-cart-item][data-key]'),
           function (candidate) { return candidate.dataset.key === item.key; }
