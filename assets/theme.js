@@ -875,20 +875,17 @@ document.addEventListener('DOMContentLoaded', function () {
       return Math.min(Math.max(value, min), max);
     }
 
-    // Total pieces across every size row — this is what earns the volume tier.
     function orderQty() {
-      var total = 0;
-      editor.querySelectorAll('[data-size-qty]').forEach(function (input) {
-        total += parseInt(input.value, 10) || 0;
-      });
-      if (total > 0) return total;
+      var firstLineQty = sizeRows && sizeRows.querySelector('[data-size-qty]');
+      var lineQuantity = parseInt(firstLineQty && firstLineQty.value, 10);
+      if (lineQuantity > 0) return lineQuantity;
       var fallback = parseInt(qtyInput && qtyInput.value, 10);
       if (fallback) return fallback;
       return parseInt(tierTable && tierTable.getAttribute('data-qty'), 10) || 1;
     }
 
-    function activePct() {
-      var qty = orderQty();
+    function activePct(quantity) {
+      var qty = Number(quantity) || 0;
       var pct = 0;
       editor.querySelectorAll('[data-tier]').forEach(function (tier) {
         var min = parseInt(tier.getAttribute('data-min'), 10) || 0;
@@ -900,12 +897,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function recalcSizes() {
       if (!sizeRows) return;
-      var pct = activePct();
 
       sizeRows.querySelectorAll('[data-size-row]').forEach(function (row) {
         var w = parseFloat(row.querySelector('[data-size-w]').value) || 0;
         var h = parseFloat(row.querySelector('[data-size-h]').value) || 0;
         var qty = parseInt(row.querySelector('[data-size-qty]').value, 10) || 0;
+        var pct = activePct(qty);
         var popular = row.dataset.fyPreset === w+'x'+h;
         var base = w && h ? basePrice(w, h, popular) : 0;
         if(row===sizeRows.firstElementChild) priceArtwork(w,h,popular);
@@ -1064,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', function () {
         tiers.forEach(function (tier, index) {
           var active = index === activeIndex;
           tier.classList.toggle('is-active', active);
-          // Tiers the order has already passed collapse behind "View All".
+          // Tiers below this line's quantity collapse behind "View All".
           tier.classList.toggle('is-below', index < activeIndex);
 
           var hint = tier.querySelector('[data-tier-hint]');
@@ -1073,7 +1070,7 @@ document.addEventListener('DOMContentLoaded', function () {
           if (active && next) {
             var nextMin = parseInt(next.getAttribute('data-min'), 10) || 0;
             var nextLabel = next.querySelector('.tier-discount').textContent.trim();
-            hint.textContent = 'Add ' + Math.max(nextMin - qty, 1) + ' of this design or your next upload to reach ' + nextLabel + ' savings.';
+            hint.textContent = 'Add ' + Math.max(nextMin - qty, 1) + ' more to this line to reach ' + nextLabel + ' savings.';
             hint.hidden = false;
           } else {
             hint.hidden = true;
@@ -1199,7 +1196,6 @@ document.addEventListener('click', function (e) {
     var variantId = parseVariantId(btn.getAttribute('data-variant-id'));
     var film = /uv\s*dtf/i.test(productTitle) ? 'UV DTF' : 'DTF';
     var tiers = readTierSchedule();
-    var pricingKey = 'Fineyst by-size';
     var preCut = document.querySelector('[name="properties[Pre-cut Transfers]"]');
     var items = [];
 
@@ -1224,7 +1220,6 @@ document.addEventListener('click', function (e) {
         baseUnitPrice: basePrice,
         tierSchedule: tiers,
         fyPreset: row.dataset.fyPreset || '',
-        pricingKey: pricingKey,
         productTitle: productTitle + ' (' + width.toFixed(2) + '" x ' + height.toFixed(2) + '")',
         size: width.toFixed(2) + '" x ' + height.toFixed(2) + '"',
         sheetFt: Math.ceil(Math.max(width, height) / 12),
@@ -1307,7 +1302,7 @@ document.addEventListener('click', function (e) {
         properties['_Fineyst unit price'] = line.unitPrice.toFixed(2);
         properties['_Fineyst base unit price'] = line.baseUnitPrice.toFixed(6);
         properties['_Fineyst tier schedule'] = JSON.stringify(line.tierSchedule);
-        properties['_Fineyst pricing key'] = line.pricingKey;
+        if (line.pricingKey) properties['_Fineyst pricing key'] = line.pricingKey;
         properties['_Fineyst product title'] = line.productTitle;
         if (line.sheetFt) properties['_Fineyst sheet ft'] = String(line.sheetFt);
         if (line.film) properties.Film = line.film;
