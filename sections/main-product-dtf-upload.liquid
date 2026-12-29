@@ -521,6 +521,17 @@
   const sumOff = form.querySelector('[data-gang-summary-off]');
 
   /* Label like "10 Feet" → 10. data-ft may already hold a bare number. */
+    function lenOf(s,sheetW){
+      s=String(s).toLowerCase().replace(/×/g,'x');var m;
+      if((m=s.match(/([\d.]+)\s*(?:inches|inch|in|"|″)?\s*x\s*([\d.]+)/)))return (+m[1]==sheetW)?+m[2]:(+m[2]==sheetW)?+m[1]:Math.max(+m[1],+m[2]);
+      if((m=s.match(/([\d.]+)\s*(?:ft|foot|feet|'|′)/)))return +m[1]*12;
+      if((m=s.match(/([\d.]+)\s*(?:in|inch|inches|"|″)/)))return +m[1];
+      if((m=s.match(/^\s*([\d.]+)\s*$/)))return +m[1]*12;
+      return 0;
+    }
+  const sheetParams = new URLSearchParams(location.search);
+  const sheetLength = Number(sheetParams.get('lengthIn'));
+  const sheetQty = Number(sheetParams.get('qty'));
   function feetOf(btn) {
     const match = String(btn.dataset.ft || '').match(/[\d.]+/);
     return match ? match[0] : '';
@@ -555,6 +566,7 @@
     const base = cta.dataset.builderBase || '/apps/gang-sheet-builder';
     const url = new URL(base, window.location.origin);
     const ft = feetOf(size);
+    if (Number.isSafeInteger(sheetQty) && sheetQty > 0) url.searchParams.set('qty',sheetQty);
     if (ft) url.searchParams.set('ft', ft);
     if (film && film.dataset.filmId) url.searchParams.set('film', film.dataset.filmId);
     if (price) url.searchParams.set('price', price);
@@ -577,6 +589,11 @@
     });
   });
 
+  if (sheetLength > 0) {
+    const choice = Array.from(form.querySelectorAll('[data-gang-size]')).find(btn =>
+      (lenOf(btn.dataset.ft || '',22) || lenOf(btn.textContent,22)) === sheetLength);
+    if (choice) choice.click();
+  }
   /* ── Film style selection ── */
   form.querySelectorAll('[data-gang-film]').forEach(btn => {
     btn.addEventListener('click', () => {

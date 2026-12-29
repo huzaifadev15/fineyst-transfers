@@ -759,6 +759,24 @@
     if (variantInput && opt.dataset.variantId) variantInput.value = opt.dataset.variantId;
   }
 
+    function lenOf(s,sheetW){
+      s=String(s).toLowerCase().replace(/×/g,'x');var m;
+      if((m=s.match(/([\d.]+)\s*(?:inches|inch|in|"|″)?\s*x\s*([\d.]+)/)))return (+m[1]==sheetW)?+m[2]:(+m[2]==sheetW)?+m[1]:Math.max(+m[1],+m[2]);
+      if((m=s.match(/([\d.]+)\s*(?:ft|foot|feet|'|′)/)))return +m[1]*12;
+      if((m=s.match(/([\d.]+)\s*(?:in|inch|inches|"|″)/)))return +m[1];
+      if((m=s.match(/^\s*([\d.]+)\s*$/)))return +m[1]*12;
+      return 0;
+    }
+  const sheetParams = new URLSearchParams(location.search);
+  const sheetLength = Number(sheetParams.get('lengthIn'));
+  const sheetQty = Number(sheetParams.get('qty'));
+  if (sizeSelect && sheetLength > 0) {
+    const choice = Array.from(sizeSelect.options).find(o => lenOf(o.text,22) === sheetLength);
+    if (choice) {
+      sizeSelect.value = choice.value;
+      if (qtyInput && Number.isSafeInteger(sheetQty) && sheetQty > 0) qtyInput.value = sheetQty;
+    }
+  }
   if (sizeSelect) sizeSelect.addEventListener('change', updateSize);
   if (qtyInput) qtyInput.addEventListener('input', updateSize);
   updateSize();

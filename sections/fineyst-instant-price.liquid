@@ -10,8 +10,8 @@
 <section class="fx-wrap" data-fx data-section-id="{{ section.id }}"
   data-dtf-rate="{{ section.settings.dtf_rate | escape }}" data-dtf-min="{{ section.settings.dtf_min | escape }}" data-dtf-url="{{ section.settings.dtf_url | default: '/products/dtf-transfers' | escape }}" data-dtf-presets="{{ section.settings.dtf_presets | escape }}"
   data-uv-bands="{% render 'fineyst-uv-bands', rates: section.settings.uv_price_bands %}" data-uv-url="{{ section.settings.uv_url | default: '/products/uv-dtf-perma-stickers' | escape }}" data-uv-presets="{{ section.settings.uv_presets | escape }}" data-uv-sizes="{{ section.settings.uv_sizes | escape }}"
-  data-gang-rate="{{ section.settings.gang_rate | escape }}" data-gang-min="{{ section.settings.gang_min | escape }}" data-gang-url="{{ section.settings.gang_url | default: '/pages/gang-sheet-builder' | escape }}" data-gang-sizes="{{ section.settings.gang_sizes | escape }}" data-gang-product="{{ gang_p.url | escape }}"
-  data-uvgang-rate="{{ section.settings.uvgang_rate | escape }}" data-uvgang-min="{{ section.settings.uvgang_min | escape }}" data-uvgang-url="{{ section.settings.uvgang_url | default: '/pages/uv-gang-sheet-builder' | escape }}" data-uvgang-sizes="{{ section.settings.uvgang_sizes | escape }}" data-uvgang-product="{{ uvgang_p.url | escape }}"
+  data-gang-rate="{{ section.settings.gang_rate | escape }}" data-gang-min="{{ section.settings.gang_min | escape }}" data-gang-url="{{ gang_p.url | escape }}" data-gang-sizes="{{ section.settings.gang_sizes | escape }}" data-gang-product="{{ gang_p.url | escape }}"
+  data-uvgang-rate="{{ section.settings.uvgang_rate | escape }}" data-uvgang-min="{{ section.settings.uvgang_min | escape }}" data-uvgang-url="{{ uvgang_p.url | escape }}" data-uvgang-sizes="{{ section.settings.uvgang_sizes | escape }}" data-uvgang-product="{{ uvgang_p.url | escape }}"
   data-tiers="{{ section.settings.tiers | escape }}" data-sheet-disc="{{ section.settings.sheet_discounts }}"
   data-maxside="{{ section.settings.maxside | escape }}">
 
@@ -281,7 +281,7 @@
     function render(){
       var c=C[type],W=parseFloat(inW.value),H=parseFloat(inH.value),q=Math.max(1,parseInt(inQ.value)||1),maxH=c.maxH;
       if(c.sheet)loadSheets(c);
-      var clampDimensions=!c.price||c.clampDimensions;
+      var clampDimensions=c.clampDimensions;
       inW.min=inH.min=c.price?'0.25':'1';inW.step=inH.step=c.price?'0.01':'0.1';
       inH.max=clampDimensions?maxH:'';inW.max=clampDimensions?maxSide:'';
       if(clampDimensions){
@@ -310,7 +310,7 @@
         ['[data-rate]','[data-per]','[data-total]'].forEach(function(key){$(key).textContent='—'});
         $('[data-go]').removeAttribute('href');return;
       }
-      if(!(W>0)||!(H>0)){$('[data-err]').textContent='Enter a width and height.';$('[data-total]').textContent='$0.00';return}
+      if(!(W>0)||!(H>0)){$('[data-err]').textContent='Enter a width and height.';$('[data-total]').textContent='$0.00';$('[data-go]').removeAttribute('href');return}
 
       $('[data-err]').textContent='';
       var u=unit(c,W,H,selected),dc=disc(c,q),per=perPiece(c,u.p,dc),total=per*q;
@@ -333,6 +333,14 @@
       }
       var go=$('[data-go]');
       go.textContent=c.sheet?'Build your gang sheet':'Order this size';
+      if(c.sheet){
+        if(!u.sheet||!c.product||!Number.isSafeInteger(q)){go.removeAttribute('href');return}
+        var target=new URL(c.product,location.origin);
+        target.searchParams.set('lengthIn',u.sheet.split('x')[1]);
+        target.searchParams.set('qty',q);
+        go.href=target.href;
+        return;
+      }
       go.href=(c.url||'#')+(c.sheet?'':((c.url||'').indexOf('?')>-1?'&':'?')+'w='+encodeURIComponent(W)+'&h='+encodeURIComponent(H)+'&qty='+encodeURIComponent(q)+(u.preset?'&fy_mode=popular':''));
     }
     [inW,inH,inQ].forEach(function(i){i.addEventListener('input',function(){if(i!==inQ)selected=false;render()})});
