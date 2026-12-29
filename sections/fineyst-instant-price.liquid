@@ -1,8 +1,3 @@
-{%- comment -%}
-  Gang sheet chip prices are read from the gang sheet product page itself (its "Sheet Size"
-  blocks), which is the price that page sends to checkout. Variants on these products are $0,
-  so they can't be used. Nothing is copied into this section.
-{%- endcomment -%}
 {%- assign gang_p = section.settings.gang_product -%}
 {%- if gang_p == blank -%}{%- assign gang_p = all_products['premium-dtf-gang-sheets'] -%}{%- endif -%}
 {%- assign uvgang_p = section.settings.uvgang_product -%}
@@ -10,9 +5,9 @@
 <section class="fx-wrap" data-fx data-section-id="{{ section.id }}"
   data-dtf-rate="{{ section.settings.dtf_rate | escape }}" data-dtf-min="{{ section.settings.dtf_min | escape }}" data-dtf-url="{{ section.settings.dtf_url | default: '/products/dtf-transfers' | escape }}" data-dtf-presets="{{ section.settings.dtf_presets | escape }}"
   data-uv-bands="{% render 'fineyst-uv-bands', rates: section.settings.uv_price_bands %}" data-uv-url="{{ section.settings.uv_url | default: '/products/uv-dtf-perma-stickers' | escape }}" data-uv-presets="{{ section.settings.uv_presets | escape }}" data-uv-sizes="{{ section.settings.uv_sizes | escape }}"
-  data-gang-rate="{{ section.settings.gang_rate | escape }}" data-gang-min="{{ section.settings.gang_min | escape }}" data-gang-url="{{ section.settings.gang_url | default: '/pages/gang-sheet-builder' | escape }}" data-gang-sizes="{{ section.settings.gang_sizes | escape }}" data-gang-product="{{ gang_p.url | escape }}"
-  data-uvgang-rate="{{ section.settings.uvgang_rate | escape }}" data-uvgang-min="{{ section.settings.uvgang_min | escape }}" data-uvgang-url="{{ section.settings.uvgang_url | default: '/pages/uv-gang-sheet-builder' | escape }}" data-uvgang-sizes="{{ section.settings.uvgang_sizes | escape }}" data-uvgang-product="{{ uvgang_p.url | escape }}"
-  data-tiers="{{ section.settings.tiers | escape }}" data-sheet-disc="{{ section.settings.sheet_discounts }}"
+  data-gang-product="{{ gang_p.handle | default: 'premium-dtf-gang-sheets' }}" data-gang-url="{{ gang_p.url | default: '/products/premium-dtf-gang-sheets' | escape }}"
+  data-uvgang-product="{{ uvgang_p.handle | default: 'uv-dtf-gang-sheet-builder' }}" data-uvgang-url="{{ uvgang_p.url | default: '/products/uv-dtf-gang-sheet-builder' | escape }}"
+  data-tiers="{{ section.settings.tiers | escape }}"
   data-maxside="{{ section.settings.maxside | escape }}">
 
 <style>
@@ -185,57 +180,32 @@
       });
       return out;
     }
-    /* Sheet length in inches from a size label: "2 Feet", "1 Foot", "22x24", '24"' */
-    function lenOf(s,sheetW){
-      s=String(s).toLowerCase().replace(/×/g,'x');var m;
-      if((m=s.match(/([\d.]+)\s*(?:inches|inch|in|"|″)?\s*x\s*([\d.]+)/)))return (+m[1]==sheetW)?+m[2]:(+m[2]==sheetW)?+m[1]:Math.max(+m[1],+m[2]);
-      if((m=s.match(/([\d.]+)\s*(?:ft|foot|feet|'|′)/)))return +m[1]*12;
-      if((m=s.match(/([\d.]+)\s*(?:in|inch|inches|"|″)/)))return +m[1];
-      if((m=s.match(/^\s*([\d.]+)\s*$/)))return +m[1]*12;
-      return 0;
-    }
-    /* Read sheet width + every Sheet Size (label, data-price) from the gang sheet product page:
-       premium-dtf uses <select data-gang-size-select><option data-price>, dtf-upload uses
-       <button data-gang-size data-ft data-price>. */
-    function readSheets(html){
-      var doc=new DOMParser().parseFromString(html,'text/html'),out=[],width=0,w;
-      if((w=doc.querySelector('[data-sheet-width]')))width=parseFloat(w.getAttribute('data-sheet-width'))||0;
-      if(!width&&(w=doc.querySelector('.gang-section-note'))){var m=w.textContent.match(/([\d.]+)\s*inch/i);if(m)width=+m[1]}
-      doc.querySelectorAll('[data-gang-size-select] option, [data-gang-size]').forEach(function(el){
-        var lab=el.querySelector('.gang-size-label'),label=(lab?lab.textContent:el.textContent).trim();
-        var len=lenOf(el.getAttribute('data-ft')||'',width||22)||lenOf(label,width||22);
-        var price=parseFloat((el.getAttribute('data-price')||'').replace(/[^0-9.]/g,''));
-        if(len>0&&price>0)out.push({len:len,price:price});
-      });
-      return {width:width||22,sizes:out};
-    }
-    /* Chips = the configured sizes the page offers, or every page size if none are configured. */
-    function sheetPre(c,data){
-      var o={},list=[],labels={},want=sizeList(c.sizesStr),byLen={};
-      data.sizes.forEach(function(s){if(byLen[s.len]==null)byLen[s.len]=s.price});
-      var pick=want.length?want.filter(function(s){return byLen[+s.h]!=null&&+s.w==data.width}):
-        data.sizes.map(function(s){return {w:String(data.width),h:String(s.len)}});
-      pick.forEach(function(s){
-        var k=s.w+'x'+s.h;if(o[k]!=null)return;
-        o[k]=byLen[+s.h];list.push(k);
-        labels[k]=(+s.h<12?s.h+' in':(Math.round(+s.h/12*100)/100)+' ft')+'<small>'+s.w+' × '+s.h+'″</small>';
-      });
-      c.pre={map:o,list:list,labels:labels};
-      c.maxH=Math.max.apply(null,[22].concat(list.map(function(k){return +k.split('x')[1]})));
-    }
     function loadSheets(c){
-      if(c.loading||!c.product)return;c.loading=1;
-      fetch(c.product,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
-        if(html)sheetPre(c,readSheets(html));else c.loading=0;
+      if(c.loading)return;
+      c.loading=true;
+      var api=window.FineystGangPricing;
+      api.load(api.ratesUrl).then(function(book){
+        var pre={map:{},list:[],labels:{}};
+        api.lengths(book,c.product,'standard').forEach(function(len){
+          var key='22x'+len;
+          pre.list.push(key);
+          pre.map[key]=api.quote(book,c.product,len).unitCents/100;
+          pre.labels[key]=(len<12?len+' in':len/12+' ft')+'<small>22 × '+len+'″</small>';
+          c.maxH=Math.max(c.maxH,len);
+        });
+        c.pre=pre;
         if(C[type]===c)render();
-      }).catch(function(){c.loading=0});
+      }).catch(function(){
+        c.failed=true;
+        if(C[type]===c)render();
+      });
     }
     var uvBands=parseAreaBands(d.uvBands);
     var C={
       dtf:{label:'DTF by size',price:dtfBase,clampDimensions:true,tiers:DTF_TIERS,url:d.dtfUrl,pre:presets(d.dtfPresets)},
       uv:{label:'UV DTF by size',price:function(w,h){return uvBase(w,h,uvBands)},tiers:UV_TIERS,clampDimensions:true,url:d.uvUrl.replace(/\/products\/uv-dtf-transfers(?=$|[?#])/,'/products/uv-dtf-perma-stickers'),pre:presets(d.uvPresets),sizes:sizeList(d.uvSizes)},
-      gang:{label:'DTF gang sheet',rate:num(d.gangRate,.02),min:num(d.gangMin,6),url:d.gangUrl,pre:presets(''),sheet:true,sizesStr:d.gangSizes,product:d.gangProduct},
-      uvgang:{label:'UV DTF gang sheet',rate:num(d.uvgangRate,.06),min:num(d.uvgangMin,8),url:d.uvgangUrl,pre:presets(''),sheet:true,sizesStr:d.uvgangSizes,product:d.uvgangProduct}
+      gang:{label:'DTF gang sheet',url:d.gangUrl,pre:presets(''),sheet:true,product:d.gangProduct},
+      uvgang:{label:'UV DTF gang sheet',url:d.uvgangUrl,pre:presets(''),sheet:true,product:d.uvgangProduct}
     };
     /* Gang sheets can be longer than 22": heights go up to the longest sheet chip once loaded. */
     Object.keys(C).forEach(function(k){C[k].maxH=22});
@@ -273,15 +243,17 @@
       }
       return {p:Math.max(c.min,w*h*c.rate),preset:false};
     }
-    var sheetDisc=d.sheetDisc==='true';
-    function disc(c,q){if(c.sheet&&!sheetDisc)return 0;var x=0;(c.tiers||tiers).forEach(function(t){if(q>=t[0])x=t[1]});return x}
+    function disc(c,q){if(c.sheet)return 0;var x=0;(c.tiers||tiers).forEach(function(t){if(q>=t[0])x=t[1]});return x}
     /* DTF and UV DTF by size round discounted per-piece prices UP to the cent. */
     function perPiece(c,p,dc){return c.tiers?Math.ceil(Math.round(p*(1-dc)*10000)/100)/100:p*(1-dc)}
 
     function render(){
       var c=C[type],W=parseFloat(inW.value),H=parseFloat(inH.value),q=Math.max(1,parseInt(inQ.value)||1),maxH=c.maxH;
-      if(c.sheet)loadSheets(c);
-      var clampDimensions=!c.price||c.clampDimensions;
+      if(c.sheet){
+        if(window.FineystGangPricing)loadSheets(c);
+        else c.failed=true;
+      }
+      var clampDimensions=c.clampDimensions;
       inW.min=inH.min=c.price?'0.25':'1';inW.step=inH.step=c.price?'0.01':'0.1';
       inH.max=clampDimensions?maxH:'';inW.max=clampDimensions?maxSide:'';
       if(clampDimensions){
@@ -299,12 +271,18 @@
       });
       chips.forEach(function(x){
         var b=document.createElement('button');b.type='button';b.className='fx-size';
+        if(c.sheet)b.dataset.lengthIn=x.h;
         b.innerHTML='<b class="fx-sz-l">'+x.label+'</b><span>'+fmt(x.price)+'</span>';
         b.setAttribute('aria-pressed',(!c.price||selected)&&((W==+x.w&&H==+x.h)||(W==+x.h&&H==+x.w)));
         b.onclick=function(){selected=true;inW.value=x.w;inH.value=x.h;render()};
         sizes.appendChild(b);
       });
       $('[data-pop]').style.display=chips.length?'':'none';
+      if(c.sheet && (!(W>0)||!(H>0)||!Number.isSafeInteger(q))){
+        $('[data-err]').textContent='Enter positive sheet dimensions and a valid quantity.';
+        ['[data-rate]','[data-per]','[data-total]'].forEach(function(key){$(key).textContent='?'});
+        $('[data-go]').removeAttribute('href');return;
+      }
       if(c.price && (!(W>=0.25)||!(H>=0.25)||!Number.isSafeInteger(q)||W!==+W.toFixed(2)||H!==+H.toFixed(2))){
         $('[data-err]').textContent='Use dimensions of at least 0.25 inches with up to two decimal places.';
         ['[data-rate]','[data-per]','[data-total]'].forEach(function(key){$(key).textContent='—'});
@@ -316,7 +294,7 @@
       var u=unit(c,W,H,selected),dc=disc(c,q),per=perPiece(c,u.p,dc),total=per*q;
       var unitName=c.sheet?(q>1?' sheets':' sheet'):' pcs';
       $('[data-what]').textContent=c.label+' · '+W+' × '+H+'"'+(q>1||c.sheet?' · '+q+unitName:'');
-      if(c.price&&!Number.isFinite(per)){
+      if((c.price&&!Number.isFinite(per))||(c.sheet&&!Number.isSafeInteger(Math.round(per*100)*q))){
         $('[data-err]').textContent='No price available for this size.';
         ['[data-rate]','[data-per]','[data-total]'].forEach(function(key){$(key).textContent='—'});
         $('[data-go]').removeAttribute('href');return;
@@ -333,7 +311,16 @@
       }
       var go=$('[data-go]');
       go.textContent=c.sheet?'Build your gang sheet':'Order this size';
-      go.href=(c.url||'#')+(c.sheet?'':((c.url||'').indexOf('?')>-1?'&':'?')+'w='+encodeURIComponent(W)+'&h='+encodeURIComponent(H)+'&qty='+encodeURIComponent(q)+(u.preset?'&fy_mode=popular':''));
+      if(c.sheet){
+        if(c.failed)$('[data-err]').textContent='Sheet prices unavailable. Please refresh.';
+        if(!u.sheet||!(W>0&&H>0)||!Number.isSafeInteger(q)){go.removeAttribute('href');return}
+        var target=new URL(c.url,location.origin);
+        target.searchParams.set('lengthIn',u.sheet.split('x')[1]);
+        target.searchParams.set('qty',q);
+        go.href=target.href;
+        return;
+      }
+      go.href=(c.url||'#')+((c.url||'').indexOf('?')>-1?'&':'?')+'w='+encodeURIComponent(W)+'&h='+encodeURIComponent(H)+'&qty='+encodeURIComponent(q)+(u.preset?'&fy_mode=popular':'');
     }
     [inW,inH,inQ].forEach(function(i){i.addEventListener('input',function(){if(i!==inQ)selected=false;render()})});
     $('[data-minus]').onclick=function(){inQ.value=Math.max(1,(parseInt(inQ.value)||1)-1);render()};
@@ -441,76 +428,22 @@
       "default": "2x2, 3x3, 4x4, 5x5, 3x9 (tumbler wrap), 6x6, 8x8, 10x10"
     },
     {
-      "type": "text",
-      "id": "gang_rate",
-      "label": "DTF gang sheet rate per sq. inch",
-      "default": "0.02"
-    },
-    {
-      "type": "text",
-      "id": "gang_min",
-      "label": "DTF gang sheet minimum",
-      "default": "6.00"
-    },
-    {
-      "type": "url",
-      "id": "gang_url",
-      "label": "DTF gang sheet builder URL"
-    },
-    {
       "type": "product",
       "id": "gang_product",
       "label": "DTF gang sheet product",
-      "info": "Chip sizes and prices are read from this product's page (its Sheet Size blocks). Leave blank to use premium-dtf-gang-sheets."
-    },
-    {
-      "type": "textarea",
-      "id": "gang_sizes",
-      "label": "DTF gang sheet popular sizes",
-      "info": "Width x length in inches, e.g. 22x24 = 2 ft. Each size takes its price from the product page's matching Sheet Size. Sizes the product page doesn't offer are hidden.",
-      "default": "22x12, 22x24, 22x60, 22x84, 22x120, 22x180, 22x240"
-    },
-    {
-      "type": "text",
-      "id": "uvgang_rate",
-      "label": "UV gang sheet rate per sq. inch",
-      "default": "0.06"
-    },
-    {
-      "type": "text",
-      "id": "uvgang_min",
-      "label": "UV gang sheet minimum",
-      "default": "8.00"
-    },
-    {
-      "type": "url",
-      "id": "uvgang_url",
-      "label": "UV gang sheet builder URL"
+      "info": "Uses this product's standard full-sheet rates. Leave blank to use premium-dtf-gang-sheets."
     },
     {
       "type": "product",
       "id": "uvgang_product",
       "label": "UV DTF gang sheet product",
-      "info": "Chip sizes and prices are read from this product's page (its sheet width and Sheet Size blocks). Leave blank to use uv-dtf-gang-sheet-builder."
-    },
-    {
-      "type": "textarea",
-      "id": "uvgang_sizes",
-      "label": "UV DTF gang sheet popular sizes",
-      "info": "Leave blank to show every Sheet Size from the UV gang sheet product page. Or list width x length in inches to show only those."
+      "info": "Uses this product's standard full-sheet rates. Leave blank to use uv-dtf-gang-sheet-builder."
     },
     {
       "type": "text",
       "id": "tiers",
       "label": "Quantity discounts (qty:percent)",
       "default": "10:5, 25:10, 50:15, 100:20"
-    },
-    {
-      "type": "checkbox",
-      "id": "sheet_discounts",
-      "label": "Apply quantity discounts to gang sheets",
-      "info": "Leave off unless checkout really discounts multiple gang sheets.",
-      "default": false
     },
     {
       "type": "range",

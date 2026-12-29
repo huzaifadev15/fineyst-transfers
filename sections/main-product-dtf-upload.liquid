@@ -195,7 +195,7 @@
   endif
 -%}
 
-<section class="main-product main-product-dtf-upload pdp">
+<section class="main-product main-product-dtf-upload pdp" data-product-handle="{{ product.handle }}" data-product-template="{{ template.suffix | escape }}" data-market="{{ localization.country.iso_code }}" data-currency="{{ cart.currency.iso_code }}" data-gang-rates-url="{{ 'gang-rates.json' | asset_url }}" data-default-variant-id="{{ product.first_available_variant.id }}" data-available-variants="{% for v in product.variants %}{% if v.available %}{{ v.id }} {% endif %}{% endfor %}" data-product-available="{{ product.available }}">
   {% render 'product-schema' %}
   <div class="container pdp-inner">
 
@@ -315,12 +315,8 @@
 
       <div class="pdp-meta">
         <span class="pdp-meta-item pdp-meta-price">
-          <strong>As Low As</strong>
-          {% if section.settings.unit_price != blank %}
-            {{ section.settings.unit_price }}
-          {% else %}
-            {{ product.price | money }}
-          {% endif %}
+          <strong>Per sheet</strong>
+          <span data-gang-unit>—</span>
         </span>
         {% if section.settings.fulfillment_note != blank %}
           <span class="pdp-meta-sep">|</span>
@@ -369,60 +365,43 @@
 
         <div class="gang-size-section">
           <h2 class="gang-section-title">Select size <span class="gang-section-note">(all sizes are {{ section.settings.sheet_width }} inches wide)</span></h2>
-          <div class="gang-sizes" data-gang-sizes>
+          <div class="gang-sizes" data-gang-sizes aria-busy="true">
+            <p class="gang-section-note">Loading sheet rates…</p>
+          </div>
+          <div data-gang-variant-map hidden>
             {% for block in section.blocks %}
               {% if block.type == 'sheet_size' %}
-                <button
-                  type="button"
-                  class="gang-size-btn {% if forloop.first %}is-active{% endif %}"
-                  {{ block.shopify_attributes }}
-                  data-gang-size
-                  data-ft="{{ block.settings.size_ft | default: block.settings.label }}"
-                  data-variant-id="{{ block.settings.variant_id }}"
-                  data-price="{{ block.settings.price }}"
-                  data-compare="{{ block.settings.compare_price }}"
-                  data-discount="{{ block.settings.discount_pct }}"
-                  aria-pressed="{{ forloop.first }}"
-                >
-                  <span class="gang-size-label">{{ block.settings.label }}</span>
-                  <span class="gang-size-price">{{ block.settings.price }}</span>
-                  {% if block.settings.discount_pct != blank and block.settings.discount_pct != '0' %}
-                    <span class="gang-size-off">{{ block.settings.discount_pct }}% off</span>
-                  {% endif %}
-                </button>
+                <span data-length-in="{{ block.settings.length_in }}" data-variant-id="{{ block.settings.variant_id }}"></span>
               {% endif %}
             {% endfor %}
           </div>
+          <p class="gang-section-note" data-gang-rate-status role="status" aria-live="polite"></p>
         </div>
 
         {%- assign film_blocks = section.blocks | where: 'type', 'film_style' -%}
         {%- assign film_block_count = film_blocks.size -%}
-        {%- comment -%} The loop runs over every block (sizes first), so forloop.first never hits a film: compare ids with the first film block instead. {%- endcomment -%}
-        {%- assign first_film_id = film_blocks.first.id -%}
-        {%- if film_block_count > 0 %}
+        {%- if film_block_count > 0 and product.handle == 'build-your-own-gang-sheet' %}
         <div class="gang-film-section">
           <h2 class="gang-section-title">Select film style</h2>
           <div class="gang-films" data-gang-films>
-            {% for block in section.blocks %}
-              {% if block.type == 'film_style' %}
+            {% for block in film_blocks %}
                 <button
                   type="button"
-                  class="gang-film-btn {% if block.id == first_film_id %}is-active{% endif %}"
+                  class="gang-film-btn {% if forloop.first %}is-active{% endif %}"
                   {{ block.shopify_attributes }}
                   data-gang-film
                   data-film-id="{{ block.settings.option_value }}"
-                  aria-pressed="{% if block.id == first_film_id %}true{% else %}false{% endif %}"
+                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
                 >
                   {% if block.settings.badge != blank %}
                     <span class="gang-film-badge">{{ block.settings.badge }}</span>
                   {% endif %}
                   <span class="gang-film-swatch" style="background: {{ block.settings.swatch_css }};"></span>
                   <span class="gang-film-name">{{ block.settings.label }}</span>
-                  {% if block.id == first_film_id %}<span class="gang-film-check" aria-hidden="true">
+                  {% if forloop.first %}<span class="gang-film-check" aria-hidden="true">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
                   </span>{% endif %}
                 </button>
-              {% endif %}
             {% endfor %}
           </div>
         </div>
@@ -432,7 +411,7 @@
           <span class="gang-selection-label">Your selection</span>
           <span class="gang-selection-value">
             <strong data-gang-summary-size>—</strong>
-            {%- if film_block_count > 0 %}
+            {%- if film_block_count > 0 and product.handle == 'build-your-own-gang-sheet' %}
             <span class="gang-selection-sep">·</span>
             <strong data-gang-summary-film>—</strong>
             {%- endif %}
@@ -445,7 +424,7 @@
         </div>
 
         <a
-          href="{{ section.settings.builder_url | default: '/apps/gang-sheet-builder' }}"
+          aria-disabled="true"
           class="btn-blue btn-blue--lg gang-builder-btn"
           data-gang-builder-cta
           data-builder-base="{{ section.settings.builder_url | default: '/apps/gang-sheet-builder' }}"
@@ -510,7 +489,7 @@
 
 <script>
 (function () {
-  const form = document.querySelector('[data-gang-form]');
+  const form = document.querySelector('.main-product-dtf-upload [data-gang-form]');
   if (!form) return;
 
   const cta = form.querySelector('[data-gang-builder-cta]');
@@ -519,65 +498,94 @@
   const sumPrice = form.querySelector('[data-gang-summary-price]');
   const sumCompare = form.querySelector('[data-gang-summary-compare]');
   const sumOff = form.querySelector('[data-gang-summary-off]');
+  const root = form.closest('.main-product-dtf-upload');
+  const sizesContainer = form.querySelector('[data-gang-sizes]');
+  const statusEl = form.querySelector('[data-gang-rate-status]');
+  let rateApi = null;
+  const variantMap = Object.create(null);
+  let rateBook = null;
+  let rateReady = false;
 
-  /* Label like "10 Feet" → 10. data-ft may already hold a bare number. */
-  function feetOf(btn) {
-    const match = String(btn.dataset.ft || '').match(/[\d.]+/);
-    return match ? match[0] : '';
+  form.querySelectorAll('[data-gang-variant-map] [data-length-in]').forEach(item => {
+    const lengthIn = Number(item.dataset.lengthIn);
+    if (Number.isSafeInteger(lengthIn) && lengthIn > 0 && item.dataset.variantId) {
+      const id = item.dataset.variantId.split('/').pop();
+      if (root.dataset.availableVariants.split(' ').includes(id)) variantMap[lengthIn] = id;
+    }
+  });
+
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toFixed(2);
+  }
+  function activeFilmId() {
+    const active = form.querySelector('[data-gang-film].is-active');
+    return active ? active.dataset.filmId : 'standard';
+  }
+  function activeSize() {
+    return form.querySelector('[data-gang-size].is-active');
   }
 
-  /* Mirror the current size + film choice into the summary row and onto the
-     builder link, so the app proxy opens the editor pre-set to that sheet. */
   function syncSelection() {
-    const size = form.querySelector('[data-gang-size].is-active');
+    if (!rateReady) return;
+    const size = activeSize();
     const film = form.querySelector('[data-gang-film].is-active');
+    const handle = root.dataset.productHandle;
+    const rateFilm = rateApi.normalizeFilm(rateBook, handle, activeFilmId());
+    form.querySelectorAll('[data-gang-size]').forEach(button => {
+      const currentQuote = rateApi.quote(rateBook, handle, Number(button.dataset.lengthIn), 1, rateFilm);
+      button.dataset.priceCents = String(currentQuote.unitCents);
+      button.dataset.price = formatMoney(currentQuote.unitCents);
+      const priceNode = button.querySelector('.gang-size-price');
+      if (priceNode) priceNode.textContent = formatMoney(currentQuote.unitCents);
+    });
     if (!size) return;
-
     const label = size.querySelector('.gang-size-label');
-    const price = size.dataset.price || '';
-    const compare = size.dataset.compare || '';
-    const off = size.dataset.discount || '';
+    const lengthIn = Number(size.dataset.lengthIn);
+    const quote = rateApi.quote(rateBook, handle, lengthIn, 1, rateFilm);
+    const price = formatMoney(quote.unitCents);
+    const variantId = String(size.dataset.variantId || root.dataset.defaultVariantId || '').split('/').pop();
     const filmName = film ? (film.querySelector('.gang-film-name') || {}).textContent || '' : '';
 
     if (sumSize) sumSize.textContent = label ? label.textContent.trim() : '';
-    if (sumFilm) sumFilm.textContent = filmName.trim() || '—';
+    if (sumFilm) sumFilm.textContent = filmName.trim() || (handle.indexOf('uv-dtf-') === 0 ? 'UV DTF' : 'Standard');
+    const headerPrice = root.querySelector('[data-gang-unit]');
+    if (headerPrice) headerPrice.textContent = price;
     if (sumPrice) sumPrice.textContent = price;
     if (sumCompare) {
-      sumCompare.textContent = compare;
-      sumCompare.hidden = !compare;
+      sumCompare.textContent = '';
+      sumCompare.hidden = true;
     }
     if (sumOff) {
-      sumOff.textContent = off ? off + '% off' : '';
-      sumOff.hidden = !off || off === '0';
+      sumOff.textContent = '';
+      sumOff.hidden = true;
     }
-
-    if (!cta) return;
+    if (!cta || !variantId || root.dataset.productAvailable !== 'true') return;
+    cta.removeAttribute('aria-disabled');
+    const requestedQty = Number(new URLSearchParams(location.search).get('qty'));
+    const quantity = Number.isSafeInteger(requestedQty) && Number.isSafeInteger(requestedQty * quote.unitCents) && requestedQty > 0 ? requestedQty : 1;
+    if (sumPrice && quantity > 1) sumPrice.textContent = quantity + ' × ' + price + ' = ' +
+      formatMoney(rateApi.quote(rateBook, handle, lengthIn, quantity, rateFilm).totalCents);
     const base = cta.dataset.builderBase || '/apps/gang-sheet-builder';
-    const url = new URL(base, window.location.origin);
-    const ft = feetOf(size);
-    if (ft) url.searchParams.set('ft', ft);
-    if (film && film.dataset.filmId) url.searchParams.set('film', film.dataset.filmId);
-    if (price) url.searchParams.set('price', price);
-    if (size.dataset.variantId) url.searchParams.set('variant', size.dataset.variantId);
-    /* toString keeps an absolute builder_url intact; a relative one was
-       already resolved against the storefront origin above. */
-    cta.href = url.toString();
+    const appFilm = handle.indexOf('uv-dtf-') === 0 ? 'uv-dtf' : (film ? film.dataset.filmId : rateFilm);
+    cta.href = rateApi.selectionUrl(base, window.location.origin, {
+      handle: handle,
+      quote: quote,
+      appFilm: appFilm,
+      variantId: variantId,
+      quantity: quantity
+    });
   }
 
-  /* ── Size selection ── */
-  form.querySelectorAll('[data-gang-size]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      form.querySelectorAll('[data-gang-size]').forEach(b => {
+  function selectSize(button) {
+    form.querySelectorAll('[data-gang-size]').forEach(b => {
         b.classList.remove('is-active');
         b.setAttribute('aria-pressed', 'false');
       });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-pressed', 'true');
-      syncSelection();
-    });
-  });
+    button.classList.add('is-active');
+    button.setAttribute('aria-pressed', 'true');
+    syncSelection();
+  }
 
-  /* ── Film style selection ── */
   form.querySelectorAll('[data-gang-film]').forEach(btn => {
     btn.addEventListener('click', () => {
       form.querySelectorAll('[data-gang-film]').forEach(b => {
@@ -599,8 +607,78 @@
     });
   });
 
-  /* Prime the summary and builder link from the defaults rendered by Liquid. */
-  syncSelection();
+  function initializeRates() {
+    rateApi = window.FineystGangPricing;
+    if (!rateApi || !root) {
+      if (statusEl) statusEl.textContent = 'Gang sheet rates could not be initialized. Please refresh or contact support.';
+      return;
+    }
+    rateApi.load(root.dataset.gangRatesUrl).then(book => {
+      rateBook = book;
+      const handle = root.dataset.productHandle;
+      const params = new URLSearchParams(window.location.search);
+      const requestedFilm = params.get('rateFilm') || params.get('film');
+      if (requestedFilm && handle.indexOf('uv-dtf-') !== 0) {
+        const wantedFilm = rateApi.normalizeFilm(book, handle, requestedFilm);
+        const matchingButton = Array.from(form.querySelectorAll('[data-gang-film]')).find(button =>
+          rateApi.normalizeFilm(book, handle, button.dataset.filmId) === wantedFilm
+        );
+        if (matchingButton) matchingButton.click();
+      }
+
+      const film = rateApi.normalizeFilm(book, handle, activeFilmId());
+      const enabledLengths = rateApi.lengths(book, handle, film);
+      const gatedLengths = rateApi.gated(book, handle, film);
+      const requestedLength = Number(params.get('lengthIn'));
+      const lengths = Array.from(new Set(enabledLengths.concat(gatedLengths, Object.keys(variantMap).map(Number))))
+        .filter(lengthIn => rateApi.isEnabled(book, handle, lengthIn, film) || gatedLengths.indexOf(lengthIn) !== -1)
+        .sort((a, b) => a - b);
+      sizesContainer.replaceChildren();
+      let firstEnabled = null;
+      lengths.forEach(lengthIn => {
+        const gated = gatedLengths.indexOf(lengthIn) !== -1;
+        const quote = rateApi.quote(book, handle, lengthIn, 1, film);
+        const button = document.createElement('button');
+        const label = lengthIn < 12 ? lengthIn + ' Inches' : (lengthIn / 12) + ' Feet';
+        button.type = 'button';
+        button.className = 'gang-size-btn';
+        button.dataset.gangSize = '';
+        button.dataset.lengthIn = String(lengthIn);
+        button.dataset.ft = String(lengthIn / 12);
+        button.dataset.variantId = variantMap[lengthIn] || root.dataset.defaultVariantId || '';
+        button.dataset.priceCents = String(quote.unitCents);
+        button.dataset.price = formatMoney(quote.unitCents);
+        button.setAttribute('aria-pressed', 'false');
+        button.disabled = gated;
+        button.innerHTML = '<span class="gang-size-label"></span><span class="gang-size-price"></span>' +
+          (gated ? '<span class="gang-size-off">Pending fulfillment</span>' : '');
+        button.querySelector('.gang-size-label').textContent = label;
+        button.querySelector('.gang-size-price').textContent = formatMoney(quote.unitCents);
+        button.addEventListener('click', () => selectSize(button));
+        sizesContainer.appendChild(button);
+        if (!gated && !firstEnabled) firstEnabled = button;
+        if (Number.isSafeInteger(requestedLength) && requestedLength === lengthIn && !gated) firstEnabled = button;
+      });
+      if (firstEnabled) selectSize(firstEnabled);
+      sizesContainer.setAttribute('aria-busy', 'false');
+      rateReady = true;
+      if (statusEl) {
+        statusEl.textContent = gatedLengths.length
+          ? 'Reference pricing is shown for a size pending fulfillment confirmation; it cannot be selected or ordered.'
+          : '';
+      }
+      syncSelection();
+    }).catch(error => {
+      if (statusEl) statusEl.textContent = 'Gang sheet rates could not be loaded: ' + error.message;
+      sizesContainer.setAttribute('aria-busy', 'false');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeRates, { once: true });
+  } else {
+    initializeRates();
+  }
 
   /* ── Delivery countdown ── */
   const deliveryEl = form.closest('section').querySelector('[data-delivery]');
@@ -645,7 +723,7 @@
     {"type": "text", "id": "feature_3", "label": "Feature 3 text", "default": "Quality Printing You Can Trust"},
     {"type": "text", "id": "feature_4", "label": "Feature 4 text", "default": "Durable, Flexible DTF Prints"},
     {"type": "paragraph", "content": "Per-product text: Products > Metafields > custom.feature_1 through custom.feature_4. Product-specific values override these defaults."},
-    { "type": "text", "id": "volume_text", "label": "Volume discount text", "default": "Buy More & Save Up To 67%" },
+    { "type": "text", "id": "volume_text", "label": "Full-sheet price label", "default": "Full-Sheet Prices" },
     { "type": "url", "id": "volume_link", "label": "Volume discount link" },
     { "type": "range", "id": "cutoff_hour", "label": "Same-day cutoff hour (24h)", "min": 0, "max": 23, "step": 1, "default": 17 },
     { "type": "text", "id": "sheet_width", "label": "Sheet width (inches)", "default": "22" },
@@ -670,6 +748,7 @@
       "name": "Sheet Size",
       "settings": [
         { "type": "text", "id": "label", "label": "Size label", "default": "1 Foot" },
+        { "type": "number", "id": "length_in", "label": "Length in inches", "default": 12 },
         { "type": "text", "id": "size_ft", "label": "Length in feet", "info": "Numeric value passed to the gang sheet builder (e.g. 2). Falls back to reading the label." },
         { "type": "text", "id": "price", "label": "Price (display)", "default": "$16.99" },
         { "type": "text", "id": "compare_price", "label": "Compare-at price" },

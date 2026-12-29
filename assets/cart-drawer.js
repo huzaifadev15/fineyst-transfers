@@ -127,7 +127,39 @@
     return schedule;
   }
 
+  var gangApi = window.FineystGangPricing;
+  function gangHandle(item) {
+    return item.handle || item.product_handle || properties(item)['_Fineyst gang handle'];
+  }
+
+  function isSheet(item) {
+    return ['premium-dtf-gang-sheets', 'build-your-own-gang-sheet',
+      'uv-dtf-gang-sheet-builder', 'uv-dtf-gang-sheet-upload'].includes(gangHandle(item));
+  }
+
+  function loadCartRates(cartData) {
+    if (!cartData.items.some(isSheet)) return cartData;
+    return gangApi.load(gangApi.ratesUrl).then(function () { return cartData; });
+  }
+
+  function sheetQuote(item) {
+    var p = properties(item);
+    var handle = gangHandle(item);
+    var book = gangApi.getLoaded(gangApi.ratesUrl);
+    var length = Number(p['_Fineyst length in'] || Number(p['_Fineyst sheet ft']) * 12);
+    var film = p['_Fineyst film'] || p.Film;
+    if (!film || !gangApi.isEnabled(book, handle, length, film)) {
+      throw new Error('Please remove and re-add this gang sheet to confirm its size and film.');
+    }
+    return gangApi.quote(book, handle, length, item.quantity, film);
+  }
+
   function customUnitCents(item) {
+    if (isSheet(item)) {
+      // Keep invalid legacy lines removable. Checkout revalidates them strictly.
+      try { return sheetQuote(item).unitCents; }
+      catch (error) { return null; }
+    }
     var p = properties(item);
     var baseCents = baseUnitCents(item);
     if (isBySizeProduct(item)) {
@@ -204,7 +236,7 @@
     var unit = custom === null ? Number(item.final_price || item.price || 0) : custom;
     var lineTotal = lineTotalCents(item);
     var base = parseFloat(p['_Fineyst base unit price']);
-    var original = isFinite(base) && base > 0 ? Math.round(base * 100) : Number(item.original_price || 0);
+    var original = isSheet(item) ? unit : isFinite(base) && base > 0 ? Math.round(base * 100) : Number(item.original_price || 0);
 
     var article = document.createElement('article');
     article.className = 'fineyst-cart-drawer__item';
@@ -319,7 +351,8 @@
 
   function fetchCart() {
     return fetch(cartUrl('cart.js'), { headers: { Accept: 'application/json' }, cache: 'no-store' })
-      .then(function (response) { return readJsonResponse(response, 'Could not load your cart.'); });
+      .then(function (response) { return readJsonResponse(response, 'Could not load your cart.'); })
+      .then(loadCartRates);
   }
 
   function cartUrl(path) {
@@ -613,6 +646,15 @@
       line.sheetFt = p['_Fineyst sheet ft'] || p['Sheet Length'];
     }
     if (p.Film || p['_Fineyst film']) line.film = p['_Fineyst film'] || p.Film;
+    if (isSheet(item)) {
+      var quote = sheetQuote(item);
+      line.gangHandle = gangHandle(item);
+      line.gangVariantId = String(item.variant_id || item.variantId || '');
+      line.widthIn = quote.widthIn;
+      line.lengthIn = quote.lengthIn;
+      line.sheetFt = quote.sheetFt;
+      line.film = quote.film;
+    }
     if (p['_Fineyst image count']) line.imageCount = Number(p['_Fineyst image count']) || 1;
     if (artworkUrls.length) {
       line.artworkUrl = artworkUrls[0];
@@ -710,7 +752,7 @@
         if (price) price.textContent = money(lineTotal);
         if (was) {
           var base = parseFloat(properties(item)['_Fineyst base unit price']);
-          was.textContent = base > custom / 100 ? money(Math.round(base * 100) * Number(item.quantity || 0)) : '';
+          was.textContent = !isSheet(item) && base > custom / 100 ? money(Math.round(base * 100) * Number(item.quantity || 0)) : '';
           was.hidden = !was.textContent;
         }
       });

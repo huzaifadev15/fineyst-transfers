@@ -1240,15 +1240,22 @@ document.addEventListener('click', function (e) {
     var option = select && select.options[select.selectedIndex];
     var variantInput = form.querySelector('[data-gang-variant-input]');
     var variantId = parseVariantId((option && option.dataset.variantId) || (variantInput && variantInput.value));
-    var price = parseMoney(row.querySelector('[data-gang-size-price]').textContent);
-    var quantity = parseInt(row.querySelector('[data-gang-size-qty]').value, 10) || 0;
-    if (!variantId || !price || quantity < 1) {
-      throw new Error('Select a sheet size and quantity before adding it to your cart.');
-    }
+    var quantity = Number(row.querySelector('[data-gang-size-qty]').value);
+    var root = form.closest('[data-product-handle]');
+    var handle = root.dataset.productHandle;
+    var api = window.FineystGangPricing;
+    var book = api.getLoaded(root.dataset.gangRatesUrl);
+    var lengthIn = Number(option && option.dataset.lengthIn);
     var filmButton = form.querySelector('[data-gang-film].is-active');
     var filmName = filmButton && filmButton.querySelector('.gang-film-name');
-    var film = filmName ? filmName.textContent.trim() : 'DTF';
-    var size = option ? option.textContent.trim() : '';
+    var filmId = api.normalizeFilm(book, handle, filmButton && filmButton.dataset.filmId);
+    if (!variantId || select.disabled || option.disabled || !api.isEnabled(book, handle, lengthIn, filmId)) {
+      throw new Error('Choose an available gang sheet.');
+    }
+    var quote = api.quote(book, handle, lengthIn, quantity, filmId);
+    var price = quote.unitCents / 100;
+    var film = filmName ? filmName.textContent.trim() : (handle === 'uv-dtf-gang-sheet-upload' ? 'UV DTF' : 'DTF');
+    var size = lengthIn < 12 ? lengthIn + ' Inches' : quote.sheetFt + ' ft';
 
     return [{
       variantId: variantId,
@@ -1261,7 +1268,10 @@ document.addEventListener('click', function (e) {
       productTitle: btn.getAttribute('data-product-title') || 'Premium DTF Gang Sheet',
       size: size,
       sheetLength: size,
-      sheetFt: size.match(/[\d.]+/) ? parseFloat(size.match(/[\d.]+/)[0]) : 0,
+      sheetFt: quote.sheetFt,
+      gangHandle: handle,
+      lengthIn: lengthIn,
+      rateFilm: filmId,
       film: film,
       imageCount: artworkUrls.length || 1,
       artworkUrls: artworkUrls
@@ -1304,6 +1314,11 @@ document.addEventListener('click', function (e) {
         properties['_Fineyst tier schedule'] = JSON.stringify(line.tierSchedule);
         if (line.pricingKey) properties['_Fineyst pricing key'] = line.pricingKey;
         properties['_Fineyst product title'] = line.productTitle;
+        if (line.gangHandle) {
+          properties['_Fineyst gang handle'] = line.gangHandle;
+          properties['_Fineyst length in'] = String(line.lengthIn);
+          properties['_Fineyst film'] = line.rateFilm;
+        }
         if (line.sheetFt) properties['_Fineyst sheet ft'] = String(line.sheetFt);
         if (line.film) properties.Film = line.film;
         if (line.size) properties.Size = line.size;

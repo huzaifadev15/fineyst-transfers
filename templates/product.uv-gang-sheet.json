@@ -17,6 +17,7 @@
           "settings": {
             "label": "6 Inches",
             "size_ft": "0.5",
+            "length_in": 6,
             "price": "$10.99",
             "compare_price": "",
             "discount_pct": "",
@@ -28,9 +29,10 @@
           "settings": {
             "label": "1 Foot",
             "size_ft": "1",
+            "length_in": 12,
             "price": "$18.99",
-            "compare_price": "$22.08",
-            "discount_pct": "14",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -39,9 +41,10 @@
           "settings": {
             "label": "2 Feet",
             "size_ft": "2",
+            "length_in": 24,
             "price": "$29.99",
-            "compare_price": "$44.10",
-            "discount_pct": "32",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -50,9 +53,10 @@
           "settings": {
             "label": "5 Feet",
             "size_ft": "5",
+            "length_in": 60,
             "price": "$69.99",
-            "compare_price": "$109.36",
-            "discount_pct": "36",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -61,9 +65,10 @@
           "settings": {
             "label": "10 Feet",
             "size_ft": "10",
+            "length_in": 120,
             "price": "$135.99",
-            "compare_price": "$219.34",
-            "discount_pct": "38",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -72,9 +77,10 @@
           "settings": {
             "label": "15 Feet",
             "size_ft": "15",
+            "length_in": 180,
             "price": "$149.99",
-            "compare_price": "$288.44",
-            "discount_pct": "48",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -83,9 +89,10 @@
           "settings": {
             "label": "20 Feet",
             "size_ft": "20",
+            "length_in": 240,
             "price": "$183.99",
-            "compare_price": "$438.07",
-            "discount_pct": "58",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -94,9 +101,10 @@
           "settings": {
             "label": "30 Feet",
             "size_ft": "30",
+            "length_in": 360,
             "price": "$244.99",
-            "compare_price": "$662.14",
-            "discount_pct": "63",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -105,9 +113,10 @@
           "settings": {
             "label": "40 Feet",
             "size_ft": "40",
+            "length_in": 480,
             "price": "$275.99",
-            "compare_price": "$766.64",
-            "discount_pct": "64",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         }
@@ -134,7 +143,7 @@
         "feature_2": "Vibrant Colors & Ultra-Fine Details",
         "feature_3": "No Heat Press Needed – Peel & Apply",
         "feature_4": "Durable, Scratch-Resistant UV Prints",
-        "volume_text": "Save More with Bulk Orders",
+        "volume_text": "Full-Sheet Prices",
         "volume_link": "",
         "cutoff_hour": 17,
         "sheet_width": "22",

@@ -17,6 +17,7 @@
           "settings": {
             "label": "1 Foot",
             "size_ft": "",
+            "length_in": 12,
             "price": "$16.99",
             "compare_price": "",
             "discount_pct": "",
@@ -28,9 +29,10 @@
           "settings": {
             "label": "2 Feet",
             "size_ft": "",
+            "length_in": 24,
             "price": "$19.99",
-            "compare_price": "$33.88",
-            "discount_pct": "41",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -39,9 +41,10 @@
           "settings": {
             "label": "5 Feet",
             "size_ft": "",
+            "length_in": 60,
             "price": "$49.99",
-            "compare_price": "$84.70",
-            "discount_pct": "41",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -50,9 +53,10 @@
           "settings": {
             "label": "7 Feet",
             "size_ft": "",
+            "length_in": 84,
             "price": "$69.99",
-            "compare_price": "$118.58",
-            "discount_pct": "41",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -61,9 +65,10 @@
           "settings": {
             "label": "10 Feet",
             "size_ft": "",
+            "length_in": 120,
             "price": "$89.99",
-            "compare_price": "$169.40",
-            "discount_pct": "47",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -72,9 +77,10 @@
           "settings": {
             "label": "15 Feet",
             "size_ft": "",
+            "length_in": 180,
             "price": "$109.99",
-            "compare_price": "$254.10",
-            "discount_pct": "57",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -83,9 +89,10 @@
           "settings": {
             "label": "20 Feet",
             "size_ft": "",
+            "length_in": 240,
             "price": "$129.99",
-            "compare_price": "$338.80",
-            "discount_pct": "62",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -94,9 +101,10 @@
           "settings": {
             "label": "30 Feet",
             "size_ft": "",
+            "length_in": 360,
             "price": "$179.99",
-            "compare_price": "$508.20",
-            "discount_pct": "65",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -105,9 +113,10 @@
           "settings": {
             "label": "40 Feet",
             "size_ft": "",
+            "length_in": 480,
             "price": "$210.99",
-            "compare_price": "$677.60",
-            "discount_pct": "68",
+            "compare_price": "",
+            "discount_pct": "",
             "variant_id": ""
           }
         },
@@ -180,7 +189,7 @@
         "rating_value": "4.9",
         "rating_count": "1,582",
         "wash_count": "100",
-        "volume_text": "Save More with Bulk Orders",
+        "volume_text": "Full-Sheet Prices",
         "volume_link": "",
         "cutoff_hour": 17,
         "sheet_width": "22",

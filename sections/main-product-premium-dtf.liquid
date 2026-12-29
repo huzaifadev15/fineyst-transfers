@@ -243,7 +243,7 @@
   endif
 -%}
 
-<section class="main-product main-product-premium-dtf pdp" data-sheet-width="{{ section.settings.sheet_width }}">
+<section class="main-product main-product-premium-dtf pdp" data-sheet-width="{{ section.settings.sheet_width }}" data-product-handle="{{ product.handle }}" data-product-template="{{ template.suffix | escape }}" data-market="{{ localization.country.iso_code }}" data-currency="{{ cart.currency.iso_code }}" data-gang-rates-url="{{ 'gang-rates.json' | asset_url }}" data-default-variant-id="{{ product.first_available_variant.id }}" data-available-variants="{% for v in product.variants %}{% if v.available %}{{ v.id }} {% endif %}{% endfor %}" data-product-available="{{ product.available }}">
   <div class="container pdp-inner">
 
     <div class="pdp-media">
@@ -439,12 +439,8 @@
 
       <div class="pdp-meta">
         <span class="pdp-meta-item pdp-meta-price">
-          <strong>As Low As</strong>
-          {% if section.settings.unit_price != blank %}
-            {{ section.settings.unit_price }}
-          {% else %}
-            {{ product.price | money }}
-          {% endif %}
+          <strong>Per sheet</strong>
+          <span data-gang-unit>—</span>
         </span>
         {% if section.settings.fulfillment_note != blank %}
           <span class="pdp-meta-item">{{ section.settings.fulfillment_note }}</span>
@@ -623,11 +619,12 @@
       <div class="pdp-form" id="size-select">
         <div class="gang-sheet-form" data-gang-form>
 
+          {% if product.handle == 'premium-dtf-gang-sheets' %}
           <div class="gang-film-section">
             <h2 class="gang-section-title">Select film style</h2>
             <div class="gang-films" data-gang-films>
-              {% for block in section.blocks %}
-                {% if block.type == 'film_style' %}
+              {% assign films = section.blocks | where: 'type', 'film_style' %}
+              {% for block in films %}
                   <button
                     type="button"
                     class="gang-film-btn {% if forloop.first %}is-active{% endif %}"
@@ -645,19 +642,19 @@
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
                     </span>{% endif %}
                   </button>
-                {% endif %}
               {% endfor %}
             </div>
           </div>
+          {% endif %}
 
           <div class="gang-size-section">
             <h2 class="gang-section-title">Select your size</h2>
-            <p class="gang-size-help">Don't have a gang sheet ready to go? Use our <a href="{{ section.settings.builder_url | default: '/apps/gang-sheet-builder' }}">Online Builder</a>{% if section.settings.template_url != blank %} or <a href="{{ section.settings.template_url }}">Download a Template</a>{% endif %}</p>
+            <p class="gang-size-help">Don't have a gang sheet ready to go? Use our <a data-gang-builder-link data-builder-base="{{ section.settings.builder_url | default: '/apps/gang-sheet-builder' }}">Online Builder</a>{% if section.settings.template_url != blank %} or <a href="{{ section.settings.template_url }}">Download a Template</a>{% endif %}</p>
 
             <div class="gang-size-table" data-gang-size-table>
               <div class="gang-size-row gang-size-row--head">
                 <span>Width (inches)</span>
-                <span>Height (Feet)</span>
+                <span>Sheet length</span>
                 <span>Price</span>
                 <span>Qty</span>
                 <span>Total</span>
@@ -669,18 +666,8 @@
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
                 </div>
                 <div class="gang-size-cell">
-                  <select data-gang-size-select>
-                    {% for block in section.blocks %}
-                      {% if block.type == 'sheet_size' %}
-                        <option
-                          value="{{ block.id }}"
-                          data-price="{{ block.settings.price }}"
-                          data-discount="{{ block.settings.discount_pct }}"
-                          data-variant-id="{{ block.settings.variant_id }}"
-                          {% if forloop.first %}selected{% endif %}
-                        >{{ block.settings.label }}</option>
-                      {% endif %}
-                    {% endfor %}
+                  <select data-gang-size-select disabled>
+                    <option value="">Loading sheet rates…</option>
                   </select>
                 </div>
                 <div class="gang-size-cell gang-size-price-cell">
@@ -697,6 +684,14 @@
                 </div>
               </div>
             </div>
+            <div data-gang-variant-map hidden>
+              {% for block in section.blocks %}
+                {% if block.type == 'sheet_size' %}
+                  <span data-length-in="{{ block.settings.length_in }}" data-variant-id="{{ block.settings.variant_id }}"></span>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <p class="gang-size-help" data-gang-rate-status role="status" aria-live="polite"></p>
           </div>
 
           <input type="hidden" value="{{ product.selected_or_first_available_variant.id }}" data-gang-variant-input>
@@ -705,7 +700,7 @@
 
         <span data-artwork-carriers hidden></span>
         <div class="pdp-buy">
-          <button type="button" class="btn-checkout" data-checkout-btn
+          <button type="button" class="btn-checkout" data-checkout-btn disabled
             data-variant-id="gid://shopify/ProductVariant/{{ product.selected_or_first_available_variant.id }}"
             data-product-title="{{ product.title | escape }}">
             ADD TO CART
@@ -715,9 +710,10 @@
 
       {%- comment -%} Cross-sell the blanks these transfers press onto. {%- endcomment -%}
       {% render 'pdp-upsell' %}
-       {%- assign gang_offer_block = section.blocks | where: 'type', 'sheet_size' | first -%}
-       {%- if gang_offer_block != blank -%}
-         {% render 'product-schema', offer_price_override: gang_offer_block.settings.price, offer_width_inches: section.settings.sheet_width, offer_height_inches: 12 %}
+       {%- if product.handle == 'premium-dtf-gang-sheets' -%}
+         {% render 'product-schema', offer_price_override: '$16.99', offer_width_inches: section.settings.sheet_width, offer_height_inches: 12, offer_availability: product.available %}
+       {%- elsif product.handle == 'uv-dtf-gang-sheet-upload' -%}
+         {% render 'product-schema', offer_price_override: '$10.99', offer_width_inches: section.settings.sheet_width, offer_height_inches: 6, offer_availability: product.available %}
        {%- endif -%}
        {%- comment -%}
       {% if product.description != blank %}
@@ -740,28 +736,144 @@
   const totalEl = form.querySelector('[data-gang-size-total]');
   const offEl = form.querySelector('[data-gang-size-off]');
   const variantInput = form.querySelector('[data-gang-variant-input]');
+  const root = form.closest('.main-product-premium-dtf');
+  const statusEl = form.querySelector('[data-gang-rate-status]');
+  const checkoutButton = root && root.querySelector('[data-checkout-btn]');
+  const builderLink = form.querySelector('[data-gang-builder-link]');
+  let rateApi = null;
+  const variantMap = Object.create(null);
+  let rateBook = null;
+  let rateReady = false;
 
-  function parsePrice(str) {
-    return parseFloat((str || '').replace(/[^0-9.]/g, '')) || 0;
+  form.querySelectorAll('[data-gang-variant-map] [data-length-in]').forEach(item => {
+    const lengthIn = Number(item.dataset.lengthIn);
+    if (Number.isSafeInteger(lengthIn) && lengthIn > 0 && item.dataset.variantId) {
+      const id = item.dataset.variantId.split('/').pop();
+      if (root.dataset.availableVariants.split(' ').includes(id)) variantMap[lengthIn] = id;
+    }
+  });
+
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toFixed(2);
   }
-  function money(value) {
-    return '$' + value.toFixed(2);
+  function activeFilmId() {
+    const active = form.querySelector('[data-gang-film].is-active');
+    return active ? active.dataset.filmId : 'standard';
+  }
+  function variantIdFor(option) {
+    return String(option.dataset.variantId || root.dataset.defaultVariantId || '').split('/').pop();
   }
   function updateSize() {
-    if (!sizeSelect) return;
+    if (!rateReady || !sizeSelect) return;
     const opt = sizeSelect.options[sizeSelect.selectedIndex];
-    if (!opt) return;
-    const price = parsePrice(opt.dataset.price);
-    const qty = parseInt(qtyInput && qtyInput.value, 10) || 1;
-    if (priceEl) priceEl.textContent = money(price);
-    if (totalEl) totalEl.textContent = money(price * qty);
-    if (offEl) offEl.textContent = opt.dataset.discount ? opt.dataset.discount + '% off' : '';
-    if (variantInput && opt.dataset.variantId) variantInput.value = opt.dataset.variantId;
+    if (!opt || opt.disabled) return;
+    const lengthIn = Number(opt.dataset.lengthIn);
+    const enteredQty = Number(qtyInput && qtyInput.value);
+    const qty = Number.isSafeInteger(enteredQty) && enteredQty > 0 &&
+      Number.isSafeInteger(enteredQty * Number(opt.dataset.priceCents)) ? enteredQty : 1;
+    if (qtyInput) qtyInput.value = String(qty);
+    const film = rateApi.normalizeFilm(rateBook, root.dataset.productHandle, activeFilmId());
+    for (const option of sizeSelect.options) {
+      const inches = Number(option.dataset.lengthIn);
+      const unit = rateApi.quote(rateBook, root.dataset.productHandle, inches, 1, film).unitCents;
+      option.dataset.priceCents = String(unit);
+      option.dataset.price = formatMoney(unit);
+      option.textContent = (inches < 12 ? inches + ' Inches' : inches / 12 + ' Feet') +
+        ' — ' + formatMoney(unit) + (option.disabled ? ' (pending fulfillment)' : '');
+    }
+    const quote = rateApi.quote(rateBook, root.dataset.productHandle, lengthIn, qty, film);
+    const variantId = variantIdFor(opt);
+    const headerPrice = root.querySelector('[data-gang-unit]');
+    if (headerPrice) headerPrice.textContent = formatMoney(quote.unitCents);
+    if (priceEl) priceEl.textContent = formatMoney(quote.unitCents);
+    if (totalEl) totalEl.textContent = formatMoney(quote.totalCents);
+    if (offEl) offEl.textContent = '';
+    if (variantInput && variantId) variantInput.value = variantId;
+    if (checkoutButton && variantId) checkoutButton.dataset.variantId = 'gid://shopify/ProductVariant/' + variantId;
+    if (builderLink && variantId && root.dataset.productAvailable === 'true') {
+      const appFilm = root.dataset.productHandle.indexOf('uv-dtf-') === 0 ? 'uv-dtf' : (film === 'standard' ? 'vivid-af' : film);
+      builderLink.href = rateApi.selectionUrl(builderLink.dataset.builderBase, window.location.origin, {
+        handle: root.dataset.productHandle,
+        quote: quote,
+        appFilm: appFilm,
+        variantId: variantId,
+        quantity: qty
+      });
+    }
   }
 
   if (sizeSelect) sizeSelect.addEventListener('change', updateSize);
   if (qtyInput) qtyInput.addEventListener('input', updateSize);
-  updateSize();
+
+  function initializeRates() {
+    rateApi = window.FineystGangPricing;
+    if (!rateApi || !root) {
+      if (statusEl) statusEl.textContent = 'Gang sheet rates could not be initialized. Please refresh or contact support.';
+      return;
+    }
+    rateApi.load(root.dataset.gangRatesUrl).then(book => {
+      rateBook = book;
+      const handle = root.dataset.productHandle;
+      const requestedFilm = new URLSearchParams(window.location.search).get('rateFilm') ||
+        new URLSearchParams(window.location.search).get('film');
+      if (requestedFilm && handle.indexOf('uv-dtf-') !== 0) {
+        const wantedFilm = rateApi.normalizeFilm(book, handle, requestedFilm);
+        const matchingButton = Array.from(form.querySelectorAll('[data-gang-film]')).find(button =>
+          rateApi.normalizeFilm(book, handle, button.dataset.filmId) === wantedFilm
+        );
+        if (matchingButton) matchingButton.click();
+      }
+
+      const film = rateApi.normalizeFilm(book, handle, activeFilmId());
+      const enabledLengths = rateApi.lengths(book, handle, film);
+      const gatedLengths = rateApi.gated(book, handle, film);
+      const lengths = Array.from(new Set(enabledLengths.concat(gatedLengths))).sort((a, b) => a - b);
+      const requestedLength = Number(new URLSearchParams(window.location.search).get('lengthIn'));
+      const requestedQty = Number(new URLSearchParams(location.search).get('qty'));
+      if (qtyInput && Number.isSafeInteger(requestedQty) && requestedQty > 0) qtyInput.value = requestedQty;
+      sizeSelect.replaceChildren();
+      lengths.forEach(lengthIn => {
+        if (!rateApi.isEnabled(book, handle, lengthIn, film) && gatedLengths.indexOf(lengthIn) === -1) return;
+        const gated = gatedLengths.indexOf(lengthIn) !== -1;
+        const quote = rateApi.quote(book, handle, lengthIn, 1, film);
+        const option = document.createElement('option');
+        option.value = String(lengthIn);
+        option.dataset.lengthIn = String(lengthIn);
+        option.dataset.priceCents = String(quote.unitCents);
+        option.dataset.price = formatMoney(quote.unitCents);
+        option.dataset.variantId = variantMap[lengthIn] || root.dataset.defaultVariantId || '';
+        option.disabled = gated;
+        option.textContent = (lengthIn < 12 ? lengthIn + ' Inches' : (lengthIn / 12) + ' Feet') +
+          ' — ' + formatMoney(quote.unitCents) + (gated ? ' (pending fulfillment)' : '');
+        sizeSelect.appendChild(option);
+      });
+      const requestedOption = Array.from(sizeSelect.options).find(option =>
+        Number(option.dataset.lengthIn) === requestedLength && !option.disabled
+      );
+      if (requestedOption) requestedOption.selected = true;
+      else {
+        const firstEnabled = Array.from(sizeSelect.options).find(option => !option.disabled);
+        if (firstEnabled) firstEnabled.selected = true;
+      }
+      sizeSelect.disabled = !sizeSelect.options.length;
+      rateReady = true;
+      if (statusEl) {
+        statusEl.textContent = gatedLengths.length
+          ? 'A reference rate is shown for a size pending fulfillment confirmation; that size is not available to order.'
+          : '';
+      }
+      updateSize();
+      if (checkoutButton) checkoutButton.disabled = !sizeSelect.options.length || root.dataset.productAvailable !== 'true';
+    }).catch(error => {
+      if (statusEl) statusEl.textContent = 'Gang sheet rates could not be loaded: ' + error.message;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeRates, { once: true });
+  } else {
+    initializeRates();
+  }
 
   form.querySelectorAll('[data-gang-film]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -780,6 +892,7 @@
         chk.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
         btn.appendChild(chk);
       }
+      updateSize();
     });
   });
 
@@ -883,7 +996,7 @@ dropzone.addEventListener('click', function (e) {
     {"type": "text", "id": "feature_3", "label": "Feature 3 text", "default": "No Heat Press Required"},
     {"type": "text", "id": "feature_4", "label": "Feature 4 text", "default": "Quality Printing You Can Trust"},
     {"type": "paragraph", "content": "These are fallback texts. For each product, edit custom.feature_1 through custom.feature_4 in product metafields. Product-specific values override these defaults."},
-    { "type": "text", "id": "volume_text", "label": "Volume discount text", "default": "Buy More & Save Up To 62%" },
+    { "type": "text", "id": "volume_text", "label": "Full-sheet price label", "default": "Full-Sheet Prices" },
     { "type": "url", "id": "volume_link", "label": "Volume discount link" },
     { "type": "range", "id": "cutoff_hour", "label": "Same-day cutoff hour (24h)", "min": 0, "max": 23, "step": 1, "default": 17 },
     { "type": "text", "id": "sheet_width", "label": "Sheet width (inches)", "default": "22" },
@@ -901,6 +1014,7 @@ dropzone.addEventListener('click', function (e) {
       "name": "Sheet Size",
       "settings": [
         { "type": "text", "id": "label", "label": "Size label", "default": "1 Foot" },
+        { "type": "number", "id": "length_in", "label": "Length in inches", "default": 12 },
         { "type": "text", "id": "price", "label": "Price (display)", "default": "$16.99" },
         { "type": "text", "id": "compare_price", "label": "Compare-at price" },
         { "type": "text", "id": "discount_pct", "label": "Discount % (leave blank for none)" },
@@ -922,15 +1036,15 @@ dropzone.addEventListener('click', function (e) {
     {
       "name": "Premium DTF Product",
       "blocks": [
-        { "type": "sheet_size", "settings": { "label": "1 Foot",  "price": "$16.99", "discount_pct": "" } },
-        { "type": "sheet_size", "settings": { "label": "2 Feet",  "price": "$19.99", "discount_pct": "41" } },
-        { "type": "sheet_size", "settings": { "label": "5 Feet",  "price": "$49.99", "discount_pct": "41" } },
-        { "type": "sheet_size", "settings": { "label": "7 Feet",  "price": "$69.99", "discount_pct": "41" } },
-        { "type": "sheet_size", "settings": { "label": "10 Feet", "price": "$89.99", "discount_pct": "47" } },
-        { "type": "sheet_size", "settings": { "label": "15 Feet", "price": "$109.99", "discount_pct": "57" } },
-        { "type": "sheet_size", "settings": { "label": "20 Feet", "price": "$129.99", "discount_pct": "62" } },
-        { "type": "sheet_size", "settings": { "label": "30 Feet", "price": "$179.99", "discount_pct": "65" } },
-        { "type": "sheet_size", "settings": { "label": "40 Feet", "price": "$210.99", "discount_pct": "68" } },
+        { "type": "sheet_size", "settings": { "label": "1 Foot",  "length_in": 12,  "price": "$16.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "2 Feet",  "length_in": 24,  "price": "$19.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "5 Feet",  "length_in": 60,  "price": "$49.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "7 Feet",  "length_in": 84,  "price": "$69.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "10 Feet", "length_in": 120, "price": "$89.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "15 Feet", "length_in": 180, "price": "$109.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "20 Feet", "length_in": 240, "price": "$129.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "30 Feet", "length_in": 360, "price": "$179.99", "discount_pct": "" } },
+        { "type": "sheet_size", "settings": { "label": "40 Feet", "length_in": 480, "price": "$210.99", "discount_pct": "" } },
         { "type": "film_style", "settings": { "label": "Fineyst ULTRA",   "option_value": "Fineyst ULTRA",        "swatch_css": "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)", "badge": "FREE UPGRADE" } },
         { "type": "film_style", "settings": { "label": "Glitter",         "option_value": "glitter",         "swatch_css": "radial-gradient(circle, #fffde7 30%, #f5c518 100%)", "badge": "" } },
         { "type": "film_style", "settings": { "label": "Glow in the Dark","option_value": "glow-in-dark",   "swatch_css": "#8bc34a", "badge": "" } },
