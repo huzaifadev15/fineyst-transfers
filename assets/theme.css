@@ -1531,7 +1531,7 @@ body.template-index main { padding-top: 0; }
 .mockup-tile img:not(.mockup-art) { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
 .main-product-dtf-transfer .mockup-art,
 .main-product-uv-dtf-transfer .mockup-art { height: auto; object-fit: contain; }
-.main-product-dtf-transfer .mockup-art { position: absolute; z-index: 2; transform: translate(-50%, -50%); mix-blend-mode: multiply; pointer-events: none; }
+.main-product-dtf-transfer .mockup-art { position: absolute; z-index: 2; transform: translate(-50%, -50%); mix-blend-mode: normal; pointer-events: none; }
 .mockup-placeholder { font-size: 0.7rem; color: #B4BAC4; text-align: center; padding: 0 6px; }
 .main-product-uv-dtf-transfer .mockup-art { transform: translate(-50%, -50%); }
 .pdp.is-editing .mockup-art[src] { display: block; }
@@ -1568,7 +1568,7 @@ body.template-index main { padding-top: 0; }
 .editor-stage > .rail-tool--open .rail-option-thumb { aspect-ratio: 16/9; }
 .rail-option { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; font-family: inherit; }
 .rail-option-thumb { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4/3; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background-color: #fff; background-image: linear-gradient(45deg, #e9edf2 25%, transparent 25%), linear-gradient(-45deg, #e9edf2 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e9edf2 75%), linear-gradient(-45deg, transparent 75%, #e9edf2 75%); background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0; }
-.rail-option-thumb img { max-width: 88%; max-height: 88%; object-fit: contain; mix-blend-mode: multiply; }
+.rail-option-thumb img { max-width: 88%; max-height: 88%; object-fit: contain; }
 .rail-option.is-active .rail-option-thumb { border-color: var(--pdp-blue); }
 .rail-option-label { display: block; margin-top: 4px; font-size: 0.75rem; color: #667085; text-align: center; }
 .rail-option.is-active .rail-option-label { color: var(--brand-text); font-weight: 600; }
@@ -1590,7 +1590,7 @@ body.template-index main { padding-top: 0; }
 
 .editor-canvas-wrap { position: relative; padding: 16px 0 0 28px; }
 .editor-canvas { position: relative; isolation: isolate; aspect-ratio: 4/3; border-radius: 4px; background-color: #fff; background-image: linear-gradient(45deg, #e9edf2 25%, transparent 25%), linear-gradient(-45deg, #e9edf2 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e9edf2 75%), linear-gradient(-45deg, transparent 75%, #e9edf2 75%); background-size: 18px 18px; background-position: 0 0, 0 9px, 9px -9px, -9px 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.canvas-art { max-width: 78%; max-height: 74%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.2s ease; }
+.canvas-art { max-width: 78%; max-height: 74%; object-fit: contain; transition: transform 0.2s ease; }
 .editor-canvas.is-zoomed .canvas-art { transform: scale(1.28); }
 .canvas-btn { position: absolute; top: 10px; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: none; border-radius: 6px; background: rgba(52,64,84,0.55); color: #fff; cursor: pointer; z-index: 2; transition: background 0.15s; }
 .canvas-btn--delete { left: 10px; }
