@@ -95,13 +95,13 @@
 
     <div class="pdp-details-copy">
       <h2 class="pdp-details-title">{{ d_heading }}</h2>
-      <div class="pdp-details-body rte">{{ d_body }}</div>
+      <div class="pdp-details-body rte">{% if product.handle == 'dtf-transfers' %}{% render 'dtf-product-copy', body: d_body %}{% else %}{{ d_body }}{% endif %}</div>
 
       {%- if d_subheading != blank -%}
         <h3 class="pdp-details-sub">{{ d_subheading }}</h3>
       {%- endif -%}
       {%- if d_subbody != blank -%}
-        <div class="pdp-details-body rte">{{ d_subbody }}</div>
+        <div class="pdp-details-body rte">{% if product.handle == 'dtf-transfers' %}{% render 'dtf-product-copy', body: d_subbody %}{% else %}{{ d_subbody }}{% endif %}</div>
       {%- endif -%}
     </div>
 
@@ -117,7 +117,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
               </span>
             </label>
-            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{{ row.body }}</div></div>
+            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{% if product.handle == 'dtf-transfers' %}{% render 'dtf-product-copy', label: row.label, body: row.body %}{% else %}{{ row.body }}{% endif %}</div></div>
           </div>
         {%- endfor -%}
       {%- else -%}
@@ -131,7 +131,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
               </span>
             </label>
-            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{{ block.settings.body }}</div></div>
+            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{% if product.handle == 'dtf-transfers' %}{% render 'dtf-product-copy', label: block.settings.label, body: block.settings.body %}{% else %}{{ block.settings.body }}{% endif %}</div></div>
           </div>
         {%- endfor -%}
       {%- endif -%}

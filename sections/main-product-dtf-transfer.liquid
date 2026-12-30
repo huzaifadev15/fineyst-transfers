@@ -115,7 +115,7 @@
   endif
 -%}
 
-<section class="main-product main-product-dtf-transfer pdp">
+<section class="main-product main-product-dtf-transfer pdp" data-dtf-order data-max-files="{{ section.settings.max_files | default: 5 }}">
   <div class="container pdp-inner">
 
     <div class="pdp-media">
@@ -297,10 +297,7 @@
 
       <div class="pdp-strip">
         <a class="pdp-strip-link" href="#" data-fy-calc-open>Price Calculator</a>
-        <span class="pdp-strip-item pdp-delivery" data-delivery data-cutoff-hour="{{ section.settings.cutoff_hour }}">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
-          Fastest Delivery <strong data-delivery-date>—</strong> order in <strong data-delivery-countdown>—</strong>
-        </span>
+        <span class="pdp-strip-item">Delivery options at checkout</span>
         <span class="pdp-strip-item">No Minimum, Setup or Art Fees</span>
       </div>
 
@@ -328,7 +325,7 @@
             </span>
             <p class="upload-title">Upload your files (up to {{ section.settings.max_files }})</p>
             <p class="upload-sub">Drag and drop files here or click to browse</p>
-            <input type="file" accept="image/*,.pdf,.ai,.eps,.svg,.psd" multiple hidden data-upload-input>
+            <input type="file" accept="image/png,image/jpeg,image/webp,.svg,.pdf,.ai,.eps,.psd,.tif,.tiff" multiple hidden data-upload-input>
             <button type="button" class="btn-blue" data-upload-browse>Browse</button>
             <ul class="upload-file-list" data-upload-file-list></ul>
           </div>
@@ -357,7 +354,7 @@
     <div class="upload-dz-copy">
       <p class="upload-title">Upload Your Files (up to {{ section.settings.max_files }})</p>
       <p class="upload-sub">Drag and drop files here or click to browse</p>
-      <input type="file" accept="image/*,.pdf,.ai,.eps,.svg,.psd" multiple hidden data-upload-input>
+      <input type="file" accept="image/png,image/jpeg,image/webp,.svg,.pdf,.ai,.tif,.tiff" multiple hidden data-upload-input>
       <button type="button" class="btn-blue upload-browse-btn" data-upload-browse>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
         Browse Files
@@ -371,11 +368,8 @@
     <span class="upload-type">JPG</span>
     <span class="upload-type">JPEG</span>
     <span class="upload-type">SVG</span>
-    <span class="upload-type">PDF</span>
-    <span class="upload-type">AI</span>
-    <span class="upload-type">EPS</span>
-    <span class="upload-type">PSD</span>
-    <span class="upload-type">TIFF</span>
+    <span class="upload-type">Single-page PDF</span>
+    <span class="upload-type">PDF-compatible AI</span>
     <span class="upload-type">WEBP</span>
   </div>
 
@@ -406,9 +400,10 @@
 
 
       {%- comment -%} Cross-sell the blanks these transfers press onto. {%- endcomment -%}
-      {% render 'pdp-upsell' %}
+      {% render 'pdp-upsell', subheading: 'No Minimums' %}
 
       <div class="editor" data-editor data-dpi="{{ section.settings.print_dpi }}" data-max-width="{{ section.settings.max_print_width }}">
+        <nav class="dtf-designs" aria-label="Your designs" data-designs hidden></nav>
         <div class="editor-grid">
 
           <aside class="editor-panel size-guide">
@@ -488,7 +483,7 @@
                   <div class="rail-tool-head">
                     <span class="et-ic et-ic--up"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
                     <span class="et-label">Upscale</span>
-                    <button type="button" class="ai-toggle" data-ai-toggle aria-pressed="false" aria-label="Upscale image"></button>
+                    <button type="button" class="ai-toggle" data-dtf-upscale aria-pressed="false" aria-label="Upscale image" title="Double pixel resolution locally without changing print size"></button>
                   </div>
                 </div>
 
@@ -611,12 +606,13 @@
               <span>Width (inches)</span><span>Height (inches)</span><span>Qty</span><span>Price</span><span>Total</span><span></span><span></span>
             </div>
             <div class="size-rows" data-size-rows></div>
+            <p data-size-message role="status" class="size-help" hidden></p>
 
             <template data-size-template>
               <div class="size-row" data-size-row>
                 <label class="size-field"><span class="size-field-label">Width (inches)</span>
                   <div class="size-field-inner">
-                    <input type="number" step="0.25" min="{{ section.settings.min_print_size }}" max="{{ section.settings.max_print_width }}" data-size-w>
+                    <input type="number" step="0.01" min="{{ section.settings.min_print_size }}" max="{{ section.settings.max_print_width }}" data-size-w>
                     <span class="size-steppers">
                       <button type="button" class="size-stepper" tabindex="-1" data-stepper="w:up" aria-label="Increase width"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4L4 1 7 4"/></svg></button>
                       <button type="button" class="size-stepper" tabindex="-1" data-stepper="w:dn" aria-label="Decrease width"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L4 4 7 1"/></svg></button>
@@ -625,7 +621,7 @@
                 </label>
                 <label class="size-field"><span class="size-field-label">Height (inches)</span>
                   <div class="size-field-inner">
-                    <input type="number" step="0.25" min="{{ section.settings.min_print_size }}" max="{{ section.settings.max_print_width }}" data-size-h>
+                    <input type="number" step="0.01" min="{{ section.settings.min_print_size }}" max="{{ section.settings.max_print_width }}" data-size-h>
                     <span class="size-steppers">
                       <button type="button" class="size-stepper" tabindex="-1" data-stepper="h:up" aria-label="Increase height"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4L4 1 7 4"/></svg></button>
                       <button type="button" class="size-stepper" tabindex="-1" data-stepper="h:dn" aria-label="Decrease height"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L4 4 7 1"/></svg></button>
@@ -705,24 +701,19 @@
       {%- comment -%} Artwork is uploaded to Shopify Files via the app proxy and
       travels as a URL in private line-item properties, so this form posts plain fields. {%- endcomment -%}
       <div class="pdp-form">
-        <span data-artwork-carriers hidden></span>
+        <p data-order-status role="status" aria-live="polite">Upload your artwork to add transfers to your cart.</p>
+        <strong data-order-total hidden></strong>
         <div class="pdp-buy">
           <button type="button" class="btn-checkout" data-checkout-btn
             data-variant-id="gid://shopify/ProductVariant/{{ product.selected_or_first_available_variant.id }}"
             data-product-title="{{ product.title | escape }}"
-            {% unless product.available %}disabled{% endunless %}>
+            disabled data-available="{{ product.selected_or_first_available_variant.available }}">
             {% if product.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
           </button>
         </div>
       </div>
 
-      <div class="pdp-cashback">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        Earn up to <strong data-cashback-amount>$0.00</strong> on this item
-        <span class="pdp-cashback-sep">|</span>
-        Fineyst Rewards · up to 10% cashback
-      </div>
-
+      {%- comment -%} No DTF loyalty rate is supplied by the rewards provider. {%- endcomment -%}
       <div class="pdp-bnpl">
         <p class="pdp-bnpl-label">Finance with Buy Now Pay Later options</p>
         <div class="pdp-bnpl-logos">
@@ -754,241 +745,11 @@
 </script>
 <script src="{{ 'design-tools.js' | asset_url }}" defer></script>
 <script src="{{ 'design-studio.js' | asset_url }}" defer></script>
+<script src="{{ 'dtf-by-size.js' | asset_url }}" defer></script>
 <script>
-(function () {
-  var zone = document.querySelector('[data-upload-dropzone]');
+document.addEventListener('DOMContentLoaded', function () {
+  var zone = document.querySelector('[data-dtf-order] [data-upload-dropzone]');
   if (!zone) return;
-
-  var input = zone.querySelector('[data-upload-input]');
-  var browse = zone.querySelector('[data-upload-browse]');
-  var list = zone.querySelector('[data-upload-file-list]');
-  var carriers = document.querySelector('[data-artwork-carriers]');
-  var form = carriers ? carriers.closest('form') : null;
-  var submitBtn = form ? form.querySelector('[type="submit"]') : null;
-
-  var UPLOAD_URL = '/apps/gang-sheet-builder/upload';
-  var maxFiles = {{ section.settings.max_files | default: 5 }};
-  var MAX_BYTES = 20 * 1024 * 1024;
-
-  var funMessages = [
-    'Sharpening the pixels…',
-    'Mixing the inks…',
-    'Checking color accuracy…',
-    'Warming up the printer…',
-    'Reviewing your artwork…',
-    'Optimizing for DTF…',
-    'Counting the colors…',
-    'Prepping the film…',
-    'Adding the vibrance…',
-    'Almost there…'
-  ];
-  var msgTimers = {};
-
-  // entries: { file, name, size, status: 'uploading'|'done'|'error', url, error }
-  var entries = [];
-
-  function waitForUploads() {
-    var pending = entries.filter(function (entry) {
-      return entry.status === 'uploading' && entry.promise;
-    }).map(function (entry) {
-      return entry.promise;
-    });
-
-    return Promise.all(pending).then(function () {
-      if (entries.some(function (entry) { return entry.status === 'uploading'; })) {
-        return waitForUploads();
-      }
-      var failed = entries.find(function (entry) { return entry.status === 'error'; });
-      if (failed) throw new Error(failed.error || 'Artwork upload failed.');
-      return entries.filter(function (entry) { return entry.status === 'done' && entry.url; })
-        .map(function (entry) { return entry.url; });
-    });
-  }
-
-  window.FineystArtworkUploader = {
-    isPending: function () {
-      return entries.some(function (entry) { return entry.status === 'uploading'; });
-    },
-    waitForUploads: waitForUploads
-  };
-
-  function humanSize(n) {
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return (n / 1024).toFixed(0) + ' KB';
-    return (n / 1048576).toFixed(1) + ' MB';
-  }
-
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
-  }
-
-  function render() {
-    if (!list) return;
-    // Clear old fun-message timers
-    Object.keys(msgTimers).forEach(function(k) { clearInterval(msgTimers[k]); });
-    msgTimers = {};
-    list.innerHTML = entries.map(function (e, i) {
-      var status = e.status === 'done'
-        ? '<span class="upload-file-ok">Uploaded</span>'
-        : e.status === 'error'
-          ? '<span class="upload-file-err">' + esc(e.error || 'Failed') + '</span>'
-          : '<span class="upload-file-progress-msg" data-fun-msg="' + i + '">Uploading…</span>';
-      return '<li class="upload-file-item' + (e.status === 'error' ? ' is-error' : '') + '">' +
-        '<span class="upload-file-name">' + esc(e.name) + '</span>' +
-        status +
-        '<span class="upload-file-size">' + humanSize(e.size) + '</span>' +
-        '<button type="button" class="upload-file-remove" data-remove="' + i + '" aria-label="Remove file">&times;</button>' +
-      '</li>';
-    }).join('');
-    // Start fun-message cycling for any uploading entries
-    entries.forEach(function(e, i) {
-      if (e.status !== 'uploading') return;
-      var msgIdx = 0;
-      msgTimers[i] = setInterval(function() {
-        var el = list.querySelector('[data-fun-msg="' + i + '"]');
-        if (!el) { clearInterval(msgTimers[i]); return; }
-        msgIdx = (msgIdx + 1) % funMessages.length;
-        el.textContent = funMessages[msgIdx];
-      }, 1800);
-    });
-    syncCarriers();
-    syncSubmit();
-  }
-
-  // Uploaded artwork travels as a line-item property holding the Shopify CDN
-  // URL returned by the app proxy — a stable link for production, rather than
-  // re-posting the bytes through the cart.
-  function syncCarriers() {
-    if (!carriers) return;
-    carriers.innerHTML = '';
-    entries.filter(function (e) { return e.status === 'done' && e.url; })
-      .forEach(function (e, i) {
-        var el = document.createElement('input');
-        el.type = 'hidden';
-        el.name = 'properties[_Artwork' + (i === 0 ? '' : ' ' + (i + 1)) + ']';
-        el.value = e.url;
-        carriers.appendChild(el);
-        if (i === 0) {
-          var preview = document.createElement('input');
-          preview.type = 'hidden';
-          preview.name = 'properties[_Preview]';
-          preview.value = e.url;
-          carriers.appendChild(preview);
-        }
-      });
-  }
-
-  // Block checkout while an upload is still in flight, so artwork can't be
-  // dropped from the order by a fast click.
-  function syncSubmit() {
-    if (!submitBtn) return;
-    var pending = entries.some(function (e) { return e.status === 'uploading'; });
-    submitBtn.disabled = pending;
-    submitBtn.dataset.uploadPending = pending ? '1' : '';
-  }
-
-  function uploadEntry(entry) {
-    var body = new FormData();
-    body.append('file', entry.file, entry.name);
-
-    return fetch(UPLOAD_URL, { method: 'POST', body: body })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok || !data.url) {
-            throw new Error(data.error || 'Upload failed (' + res.status + ')');
-          }
-          return data;
-        });
-      })
-      .then(function (data) {
-        entry.status = 'done';
-        entry.url = data.url;
-      })
-      .catch(function (err) {
-        entry.status = 'error';
-        entry.error = err.message;
-      })
-      .then(render);
-  }
-
-  function addFiles(incoming, silent) {
-    var firstImage = null;
-    Array.prototype.forEach.call(incoming, function (f) {
-      if (entries.length >= maxFiles) return;
-      if (f.size > MAX_BYTES) {
-        entries.push({ file: f, name: f.name, size: f.size, status: 'error', error: 'Over 20MB' });
-        return;
-      }
-      var dupe = entries.some(function (x) { return x.name === f.name && x.size === f.size; });
-      if (dupe) return;
-      var entry = { file: f, name: f.name, size: f.size, status: 'uploading' };
-      entries.push(entry);
-      entry.promise = uploadEntry(entry);
-      if (!firstImage && f.type.indexOf('image/') === 0) firstImage = f;
-    });
-    render();
-    if (firstImage && !silent) {
-      zone.dispatchEvent(new CustomEvent('dtf:artwork-ready', {
-        bubbles: true,
-        detail: { file: firstImage }
-      }));
-    }
-  }
-
-  // Edited artwork (Swap Colors / Text / Crop / Eraser / Filters) replaces the original upload
-  document.addEventListener('dtf:artwork-edited', function (e) {
-    var f = e.detail && e.detail.file;
-    if (!f) return;
-    var idx = entries.findIndex(function (x) { return x.file && x.file.type.indexOf('image/') === 0; });
-    if (idx > -1) entries.splice(idx, 1);
-    addFiles([f]);
-  });
-
-  document.addEventListener('dtf:artwork-replace', function (e) {
-    var f = e.detail && e.detail.file;
-    if (!f) return;
-    var idx = entries.findIndex(function (x) { return x.file && x.file.type.indexOf('image/') === 0; });
-    if (idx > -1) entries.splice(idx, 1);
-    addFiles([f], true);
-  });
-
-  if (browse) browse.addEventListener('click', function () { input.click(); });
-  if (input) input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });
-
-  if (list) {
-    list.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-remove]');
-      if (!btn) return;
-      entries.splice(parseInt(btn.dataset.remove, 10), 1);
-      render();
-    });
-  }
-
-  ['dragenter', 'dragover'].forEach(function (evt) {
-    zone.addEventListener(evt, function (e) { e.preventDefault(); zone.classList.add('is-dragging'); });
-  });
-  ['dragleave', 'drop'].forEach(function (evt) {
-    zone.addEventListener(evt, function (e) {
-      e.preventDefault();
-      if (evt === 'dragleave' && zone.contains(e.relatedTarget)) return;
-      zone.classList.remove('is-dragging');
-    });
-  });
-  zone.addEventListener('drop', function (e) {
-    if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
-  });
-
-  /* ---------- Cashback amount: update from dtf:total-updated event ---------- */
-  document.addEventListener('dtf:total-updated', function(e) {
-    var total = (e.detail && e.detail.total) ? parseFloat(e.detail.total) : 0;
-    var cashback = (total * 0.10).toFixed(2);
-    document.querySelectorAll('[data-cashback-amount]').forEach(function(el) {
-      el.textContent = '$' + cashback;
-    });
-  });
-
   /* ---------- Pick up artwork handed over from a blank product page ---------- */
   (function claimHandoff() {
     if (!window.indexedDB) return;
@@ -1015,12 +776,12 @@
         var file = rec.blob instanceof File
           ? rec.blob
           : new File([rec.blob], rec.name || 'artwork', { type: rec.type || '' });
-        addFiles([file]);
+        zone.dispatchEvent(new CustomEvent('dtf:artwork-ready', { detail: { file: file } }));
         zone.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
     };
   })();
-})();
+});
 </script>
 
 

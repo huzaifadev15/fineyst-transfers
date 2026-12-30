@@ -621,24 +621,28 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    dropzone.addEventListener('dtf:artwork-ready', function (e) {
+    if (!pdp.hasAttribute('data-dtf-order')) dropzone.addEventListener('dtf:artwork-ready', function (e) {
       if (e.detail && e.detail.file) openEditor(e.detail.file);
     });
 
 
     if (!editor) return;
 
-    editor.querySelector('[data-canvas-delete]')?.addEventListener('click', closeEditor);
+    if (!pdp.hasAttribute('data-dtf-order')) editor.querySelector('[data-canvas-delete]')?.addEventListener('click', closeEditor);
 
     editor.querySelector('[data-canvas-zoom]')?.addEventListener('click', function () {
       editor.querySelector('[data-canvas]').classList.toggle('is-zoomed');
     });
 
-    if (backgroundToggle) {
+    if (backgroundToggle && pdp.dtfOrder) {
+      // The optional local model belongs to the existing tools integration.
+      // Keep results and the original with the design that started the request.
+      pdp.dtfOrder.connectBackground(removeBg, setOptionFiles, clearOptionUrls, setOptionLoading, setBackgroundMessage);
+    } else if (backgroundToggle) {
       backgroundToggle.addEventListener('click', handleBackgroundToggle);
     }
 
-    editor.querySelectorAll('[data-rail-option]').forEach(function (option) {
+    if (!pdp.dtfOrder) editor.querySelectorAll('[data-rail-option]').forEach(function (option) {
       option.addEventListener('click', function () {
         if (isBackgroundEnabled()) selectOption(
           Array.prototype.indexOf.call(editor.querySelectorAll('[data-rail-option]'), option),
@@ -863,6 +867,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
+    // DTF owns its per-design rows. Keep the existing controls for other products.
+    if (pdp.hasAttribute('data-dtf-order')) return;
     // --- Step 2: transfer sizes ---
     var sizeStep = editor.querySelector('[data-sizes]');
     var sizeRows = editor.querySelector('[data-size-rows]');
@@ -1086,7 +1092,7 @@ document.addEventListener('click', function (e) {
   var sel = field === 'w' ? '[data-size-w]' : field === 'h' ? '[data-size-h]' : '[data-size-qty]';
   var input = row.querySelector(sel);
   if (!input) return;
-  var step = parseFloat(input.getAttribute('step')) || 1;
+  var step = row.closest('[data-dtf-order]') && field !== 'q' ? 0.25 : parseFloat(input.getAttribute('step')) || 1;
   var min = parseFloat(input.getAttribute('min')) || 0;
   var max = parseFloat(input.getAttribute('max')) || 9999;
   var val = parseFloat(input.value) || 0;
@@ -1290,6 +1296,8 @@ document.addEventListener('click', function (e) {
         properties['_Fineyst tier schedule'] = JSON.stringify(line.tierSchedule);
         if (line.pricingKey) properties['_Fineyst pricing key'] = line.pricingKey;
         properties['_Fineyst product title'] = line.productTitle;
+        if (line.printId) properties['_Fineyst print id'] = line.printId;
+        if (line.notes) properties['_Fineyst design notes'] = line.notes;
         if (line.sheetFt) properties['_Fineyst sheet ft'] = String(line.sheetFt);
         if (line.film) properties.Film = line.film;
         if (line.size) properties.Size = line.size;
@@ -1316,6 +1324,23 @@ document.addEventListener('click', function (e) {
       return;
     }
 
+    var dtf = btn.closest('[data-dtf-order]');
+    if (dtf) {
+      // Never let a missing upload, editor or size list fall through to the zero-price variant.
+      if (!dtf.dtfOrder) return;
+      try {
+        var items = cartItemsFor(dtf.dtfOrder.lines(), []);
+        if (!items.length) throw new Error('Upload a design and choose a size first.');
+        dtf.dtfOrder.setBusy(true);
+        window.FineystCartDrawer.addItems(items)
+          .catch(function (error) { window.FineystCartDrawer.showError(error.message); })
+          .finally(function () { dtf.dtfOrder.setBusy(false); });
+      } catch (error) {
+        dtf.dtfOrder.setBusy(false);
+        dtf.querySelector('[data-order-status]').textContent = error.message;
+      }
+      return;
+    }
     addingToCart = true;
     btn.disabled = true;
     btn.textContent = 'ADDING TO CART\u2026';

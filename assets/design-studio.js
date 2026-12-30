@@ -262,12 +262,37 @@ function build() {
     os.forEach(ob => { const b = ob.getBoundingRect(); x1 = Math.min(x1, b.left); y1 = Math.min(y1, b.top); x2 = Math.max(x2, b.left + b.width); y2 = Math.max(y2, b.top + b.height) });
     const pad = 10; x1 = Math.max(0, x1 - pad); y1 = Math.max(0, y1 - pad); x2 = Math.min(CW(), x2 + pad); y2 = Math.min(CH(), y2 + pad);
     const mult = Math.min(3, Math.sqrt(6e7 / ((x2 - x1) * (y2 - y1))));
+    let finish;
     try {
-      fc.toCanvasElement(mult, { left: x1, top: y1, width: x2 - x1, height: y2 - y1 }).toBlob(b => {
+      let output = fc.toCanvasElement(mult, { left: x1, top: y1, width: x2 - x1, height: y2 - y1 });
+      const order = document.querySelector('[data-dtf-order]')?.dtfOrder;
+      // Contain all layers inside the existing print aspect, without stretching or cropping.
+      if (order && pa?.naturalWidth) {
+        const ratio = pa.naturalWidth / pa.naturalHeight;
+        const width = Math.max(output.width, output.height * ratio);
+        const height = width / ratio;
+        const scale = Math.min(1, Math.sqrt(6e7 / (width * height)), 8192 / Math.max(width,height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(width * scale);
+        canvas.height = Math.ceil(height * scale);
+        canvas.getContext('2d').drawImage(output, (canvas.width-output.width*scale)/2,
+          (canvas.height-output.height*scale)/2, output.width*scale, output.height*scale);
+        output = canvas;
+      }
+      finish = order?.beginExport();
+      q('#use').disabled = true;
+      output.toBlob(b => {
+        finish?.();
+        q('#use').disabled = false;
+        if (!b) return say('Could not export this design. Reduce the canvas size and try again.');
         const file = new File([b], 'studio-design-' + Date.now() + '.png', { type: 'image/png' });
         document.dispatchEvent(new CustomEvent('dtf:artwork-edited', { detail: { file } })); close();
       }, 'image/png');
-    } catch (e) { say('Could not export. An image on the canvas blocks it (cross-origin).') }
+    } catch (e) {
+      finish?.();
+      q('#use').disabled = false;
+      say('Could not export. Check the canvas size and image sources.');
+    }
   };
 
   /* ---- start: bring in the current artwork if the page already has one ---- */

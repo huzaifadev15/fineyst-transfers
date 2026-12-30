@@ -26,22 +26,35 @@ for (const key of ['home',...Object.keys(products)]) {
   const source = body.replace(/{%-?\s*render\s+'(?!pdp-price-calc|fineyst-uv-bands)[^%]*%}/g,'');
   html[key] = engine.parseAndRenderSync(source,{section,product:catalog[handle],all_products:catalog});
 }
+// Feed sample references to the serializer in isolation. No upload success is simulated.
+const dtf = read('assets/dtf-by-size.js').replace('  root.dtfOrder=',`  window.serializeFixture=()=>{
+    readCurrent();
+    return buildLines(designs.map((d,i)=>({...d,url:'https://example.invalid/design-'+i+'.png',
+      previewUrl:'https://example.invalid/preview-'+i+'.png'})),123);
+  };
+  root.dtfOrder=`);
 const theme = read('assets/theme.js').replaceAll('\r','').replace("  btn.addEventListener('click', function () {\n    if (addingToCart", "  window.lines = {sizeLineItems,gangSheetLineItems,cartItemsFor};\n  btn.addEventListener('click', function () {\n    if (addingToCart");
-const drawer = read('assets/cart-drawer.js').split("  drawer.addEventListener('click'")[0] +
- 'window.cartTest = {lineTotalCents,prepareCheckout};})();';
-const quantities = [1,5,10,15,25,50,100,250];
+const drawer = read('assets/cart-drawer.js').replace('  window.FineystCartDrawer = {',
+ '  window.cartTest = {lineTotalCents,totalCents,prepareCheckout,render}; window.FineystCartDrawer = {');
+const drawerHtml=engine.parseAndRenderSync(read('snippets/cart-drawer.liquid'),{routes:{}});
+const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
 (async()=>{
   const browser = await chromium.launch({channel:'chrome'});
   try {
-    const pages = {}, pageErrors=[];
+    const pages = {}, pageErrors=[], requests=[];
     for(const key of Object.keys(html)){
       const p = pages[key] = await browser.newPage();
       p.on('pageerror',e=>pageErrors.push([key,e.message]));
       await p.route('**/*',route=>{
         const path = new URL(route.request().url()).pathname;
+        if(route.request().method()==='POST'){
+          if(key==='dtf'&&path!=='/apps/gang-sheet-builder/upload')
+            requests.push({path,body:route.request().postDataJSON()});
+          return route.abort('blockedbyclient');
+        }
         const product = Object.keys(products).find(k=>path===catalog[products[k][1]].url);
         if(route.request().isNavigationRequest()) return route.fulfill({contentType:'text/html',body:
-          '<meta charset=utf-8><div data-fineyst-cart-drawer></div>'+html[key]+'<script>'+theme+'</script><script>'+drawer+'</script>'});
+          '<meta charset=utf-8>'+drawerHtml+html[key]+'<script>'+(key==='dtf'?dtf:'')+'</script><script>'+theme+'</script><script>'+drawer+'</script>'});
         if(product) return route.fulfill({contentType:'text/html',body:html[product]});
         return route.abort();
       });
@@ -127,7 +140,7 @@ const quantities = [1,5,10,15,25,50,100,250];
           let original;
           function cart(sheet){
             const btn=el('[data-checkout-btn]');
-            const items=lines.cartItemsFor((sheet?lines.gangSheetLineItems:lines.sizeLineItems)(btn,[]),[]);
+            const items=lines.cartItemsFor((sheet?lines.gangSheetLineItems:key==='dtf'?window.serializeFixture:lines.sizeLineItems)(btn,[]),[]);
             const item={...items.at(-1),handle};
             original??=item;
             const changed={...original,quantity:item.quantity};
@@ -152,8 +165,9 @@ const quantities = [1,5,10,15,25,50,100,250];
             return quantities.map(q=>({preset:unit*q}));
           }
           const dpi=Number(el('[data-editor]').dataset.dpi)||300;
-          const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w*dpi+'" height="'+h*dpi+'"/>';
+          const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w*dpi+'" height="'+h*dpi+'"><rect width="50" height="50"/></svg>';
           const file=new File([svg],'test.svg',{type:'image/svg+xml'});
+          if(key==='dtf'&&el('[data-size-row]'))el('[data-canvas-delete]').click();
           const old=el('[data-size-row]');
           el('[data-upload-dropzone]').dispatchEvent(new CustomEvent('dtf:artwork-ready',{detail:{file}}));
           for(let i=0;i<100&&el('[data-size-row]')===old;i++)await new Promise(r=>setTimeout(r,10));
@@ -181,7 +195,7 @@ const quantities = [1,5,10,15,25,50,100,250];
             const select=el('[data-popular-select]');
             select.selectedIndex=index;select.dispatchEvent(new Event('change'));
             const row=el('[data-size-rows]').lastElementChild;
-            if(row===first||+row.querySelector('[data-size-w]').value!==w||+row.querySelector('[data-size-h]').value!==h)throw Error('Wrong selected dimensions');
+            if((key==='dtf'?row!==first:row===first)||+row.querySelector('[data-size-w]').value!==w||+row.querySelector('[data-size-h]').value!==h)throw Error('Wrong selected dimensions');
             quantities.forEach((q,i)=>{
               input(row.querySelector('[data-size-qty]'),q);
               manual[i].preset=cents(row.querySelector('[data-size-total]'));
@@ -253,6 +267,95 @@ const quantities = [1,5,10,15,25,50,100,250];
         if(Math.round(+el('per').textContent.slice(1)*100)!==expected)throw Error('Switching '+key);
       }
     },{initial,switchingRates});
+    const combinations=await pages.dtf.evaluate(async()=>{
+      const el=s=>document.querySelector(s), inputs=(field,value)=>{
+        const node=el('[data-size-'+field+']');
+        node.value=value;
+        node.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+      const expect=(ok,message)=>{if(!ok)throw Error(message)};
+      const report=[];
+      const root=el('[data-dtf-order]');
+      const order=root.dtfOrder;
+      const add=async(name,w,h)=>{
+        const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="40" height="40"/></svg>';
+        const file=new File([svg],name+'.svg',{type:'image/svg+xml'});
+        el('[data-upload-dropzone]').dispatchEvent(new CustomEvent('dtf:artwork-ready',{detail:{file}}));
+        for(let i=0;i<100&&!el('[data-size-row]');i++)await new Promise(resolve=>setTimeout(resolve,10));
+        expect(el('[data-size-row]'),'Artwork not decoded');
+        el('[data-notes-toggle]').checked=true;
+        el('[data-notes]').value='Note '+name;
+        el('.precut-label input').checked=name==='A';
+      };
+      el('[data-canvas-delete]').click();
+      await add('A',600,600);
+      inputs('w',10);
+      await add('B',1200,600);
+      const payload=()=>lines.cartItemsFor(serializeFixture(),[]).map((item,i)=>({...item,handle:'dtf-transfers',key:'key-'+i}));
+      const amounts=(title,items,expected,compareProduct=true)=>{
+        const cart={items,total_price:0};
+        cartTest.render(cart);
+        const lineItems=cartTest.prepareCheckout(items);
+        const checkout=lineItems.reduce((n,line)=>n+Math.round(line.unitPrice*100)*line.quantity,0);
+        const display='$'+(expected/100).toFixed(2);
+        expect(!compareProduct||el('[data-order-total]').textContent==='Subtotal '+display,title+' editor');
+        expect(el('[data-cart-drawer-subtotal]').textContent===display,title+' drawer');
+        expect(cartTest.totalCents(cart)===expected&&checkout===expected,title+' totals');
+        expect(lineItems.length===items.length&&new Set(lineItems.map(l=>l.printId)).size===items.length,title+' identity');
+        for(const [i,l] of lineItems.entries()){
+          const props=items[i].properties;
+          expect(!('sheetFt' in l)&&!('_Fineyst sheet ft' in props)&&!('Sheet Length' in props),title+' sheet metadata');
+          expect(l.artworkUrls.length===1&&l.artworkUrl===props._Artwork&&l.previewUrl===props._Preview,title+' references');
+          expect(!Object.entries(props).some(([k,v])=>!k.startsWith('_')&&String(v).includes('https:')),title+' public URL');
+          const index=l.designNotes==='Note A'?0:1;
+          expect(l.designNotes===(index?'Note B':'Note A')&&l.preCut===(index?undefined:'yes'),title+' options');
+          expect(l.artworkUrl.endsWith('design-'+index+'.png')&&l.previewUrl.endsWith('preview-'+index+'.png'),title+' mapping');
+        }
+        report.push({title,lines:lineItems.length,cartCents:cartTest.totalCents(cart),checkoutCents:checkout,status:'PASS'});
+      };
+      const [a,b]=payload();
+      expect(a.properties.Size==='10.00" x 10.00"'&&b.properties.Size==='4.00" x 2.00"','dimensions');
+      amounts('A and B',[a,b],776);
+      // Exercise the actual request writers and drawer controls. All POSTs are aborted.
+      const api=window.FineystCartDrawer;
+      await api.addItems([a,b]).catch(()=>{});
+      await api.requestCheckout({lineItems:api.prepareCheckout([a,b])}).catch(()=>{});
+      for(const action of ['increase','decrease','remove']){
+        el('[data-cart-drawer-action="'+action+'"]').click();
+        for(let wait=0;wait<100 && el('[data-fineyst-cart-drawer]').classList.contains('is-busy');wait++)
+          await new Promise(resolve=>setTimeout(resolve,10));
+      }
+      el('[data-designs] button').click();
+      inputs('qty',15);
+      amounts('A x15 plus B',payload(),8917);
+      el('[data-size-add]').click();
+      const last=el('[data-size-rows]').lastElementChild;
+      const w=last.querySelector('[data-size-w]');
+      w.value=3;w.dispatchEvent(new Event('input',{bubbles:true}));
+      amounts('A x15 plus A 3x3 plus B',payload(),8954);
+      amounts('Cart A increased to 50',[{...a,quantity:50},b],25937,false);
+      amounts('Cart A removed',[b],37,false);
+      amounts('Same design two independent rows',[{...a,quantity:14},{...a,properties:{...a.properties,'_Fineyst print id':'another'}}],11085,false);
+      const rejected=fn=>{try{fn();return false}catch{return true}};
+      expect(rejected(()=>order.lines()),'Failed upload must never submit');
+      for(const invalid of [{quantity:0},{quantity:1.5},{properties:{}},{properties:{...a.properties,_Artwork:''}},
+        {properties:{...a.properties,Size:'23" x 23"'}},{properties:{...a.properties,'_Fineyst base unit price':0}}]){
+        expect(rejected(()=>cartTest.prepareCheckout([b,{...a,...invalid}])),'Invalid checkout accepted');
+      }
+      const old={...a,properties:{...a.properties,'_Fineyst sheet ft':'1'}};
+      expect(!cartTest.prepareCheckout([old])[0].sheetFt,'Legacy sheet length');
+      const gang={handle:'premium-dtf-gang-sheets',quantity:1,properties:{'_Fineyst sheet ft':'5','_Fineyst unit price':'49.99'}};
+      expect(cartTest.prepareCheckout([gang])[0].sheetFt==='5','Missing actual sheet length');
+      return report;
+    });
+    const assert=require('node:assert/strict');
+    assert.deepEqual(requests.map(r=>r.path),['/cart/add.js','/apps/gang-sheet-builder/checkout','/cart/change.js','/cart/change.js','/cart/change.js']);
+    assert.deepEqual(requests[0].body.items.map(i=>i.properties['_Fineyst unit price']),['7.39','0.37']);
+    assert.deepEqual(requests[1].body.lineItems.map(i=>i.unitPrice),[7.39,0.37]);
+    assert.deepEqual(requests.slice(2).map(r=>[r.body.id,r.body.quantity]),[['key-0',2],['key-0',1],['key-0',0]]);
+    console.log('PASS request bodies: add, checkout, increase, minimum, remove (transport aborted)');
+    fs.writeFileSync('tests/dtf-audit/payloads.json',JSON.stringify(combinations,null,2)+'\n');
+    console.log(combinations.length,'local serialization and cart combinations');
     if(pageErrors.length)throw Error(JSON.stringify(pageErrors.slice(0,3)));
     const csv=['Product,Size,Quantity,Manual Price,Preset Price,PASS/FAIL,Home preset,Editor manual,Product preset,Popup,Cart,Checkout payload,Expected,Upload default with quantity'];
     for(const row of report)csv.push(row.map((n,i)=>i<3||i===5?n:n==null?'N/A':(n/100).toFixed(2)).join(','));

@@ -1,0 +1,44 @@
+[
+  {
+    "title": "A and B",
+    "lines": 2,
+    "cartCents": 776,
+    "checkoutCents": 776,
+    "status": "PASS"
+  },
+  {
+    "title": "A x15 plus B",
+    "lines": 2,
+    "cartCents": 8917,
+    "checkoutCents": 8917,
+    "status": "PASS"
+  },
+  {
+    "title": "A x15 plus A 3x3 plus B",
+    "lines": 3,
+    "cartCents": 8954,
+    "checkoutCents": 8954,
+    "status": "PASS"
+  },
+  {
+    "title": "Cart A increased to 50",
+    "lines": 2,
+    "cartCents": 25937,
+    "checkoutCents": 25937,
+    "status": "PASS"
+  },
+  {
+    "title": "Cart A removed",
+    "lines": 1,
+    "cartCents": 37,
+    "checkoutCents": 37,
+    "status": "PASS"
+  },
+  {
+    "title": "Same design two independent rows",
+    "lines": 2,
+    "cartCents": 11085,
+    "checkoutCents": 11085,
+    "status": "PASS"
+  }
+]
