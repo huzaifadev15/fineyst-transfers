@@ -5047,3 +5047,8 @@ body.fineyst-cart-open { overflow: hidden; }
 .dtf-calc-inputs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .dtf-calc-inputs input { display:block; width:100%; min-width:0; font:inherit; color:inherit; padding:8px; border:1px solid #E2E8F0; border-radius:8px; }
 [data-dtf-calculator] output { display:block; margin-top:12px; font-weight:700; }
+
+/* UV DTF by size: visible bullets and step numbers, and an uncropped-height still photo */
+.pdp-details--uv .pdp-acc-panel-inner ul { list-style:disc; }
+.pdp-details--uv .pdp-acc-panel-inner ol { list-style:decimal; }
+.media-split-media > img { height:auto; }

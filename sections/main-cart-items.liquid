@@ -7,7 +7,7 @@
 
 {%- assign cart_display_total = cart.total_price -%}
 {%- for item in cart.items -%}
-  {% if item.product.handle == 'dtf-transfers' %}{% assign has_by_size_dtf = true %}{% endif %}
+  {% if item.product.handle == 'dtf-transfers' or item.product.handle == 'uv-dtf-perma-stickers' %}{% assign has_by_size_dtf = true %}{% endif %}
   {%- assign custom_unit_price = item.properties['_Fineyst unit price'] | plus: 0 -%}
   {%- if custom_unit_price > 0 -%}
     {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
@@ -219,8 +219,10 @@
                       {%- if p.last != blank and show_artwork_preview and is_http_url -%}
                         {%- assign show_property = true -%}
                       {%- endif -%}
-                      {%- if item.product.handle == 'dtf-transfers' and p.first == 'Sheet Length' -%}
-                        {%- assign show_property = false -%}
+                      {%- if p.first == 'Sheet Length' -%}
+                        {%- if item.product.handle == 'dtf-transfers' or item.product.handle == 'uv-dtf-perma-stickers' -%}
+                          {%- assign show_property = false -%}
+                        {%- endif -%}
                       {%- endif -%}
                       {%- if show_property -%}
                         <li>
@@ -498,7 +500,7 @@
     if (!item) return;
 
     var original = parseInt(input.defaultValue, 10);
-    if (item.dataset.handle === 'dtf-transfers' && (!Number.isSafeInteger(Number(input.value)) || Number(input.value) < 1)) {
+    if (['dtf-transfers', 'uv-dtf-perma-stickers'].includes(item.dataset.handle) && (!Number.isSafeInteger(Number(input.value)) || Number(input.value) < 1)) {
       input.value = original;
       showAlert('Quantity must be a whole number of at least 1.');
       return;

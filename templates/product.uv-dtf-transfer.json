@@ -15,7 +15,7 @@
         "mockup-1": {
           "type": "mockup",
           "settings": {
-            "label": "Cooler",
+            "label": "Laptop",
             "width_in": 7.5,
             "art_width": 45,
             "art_left": 50,
@@ -48,7 +48,7 @@
         "mockup-4": {
           "type": "mockup",
           "settings": {
-            "label": "Bottle",
+            "label": "Tumbler",
             "width_in": 3,
             "art_width": 30,
             "art_left": 50,
@@ -59,8 +59,8 @@
         "mockup-5": {
           "type": "mockup",
           "settings": {
-            "label": "Van",
-            "width_in": 11,
+            "label": "Phone Case",
+            "width_in": 2,
             "art_width": 40,
             "art_left": 50,
             "art_top": 50,
@@ -82,28 +82,28 @@
           "type": "quick_size",
           "settings": {
             "label": "3\" x 3\"",
-            "price": "$0.18"
+            "price": "$1.19"
           }
         },
         "quick-2": {
           "type": "quick_size",
           "settings": {
             "label": "5\" x 2\"",
-            "price": "$0.55"
+            "price": "$1.99"
           }
         },
         "quick-3": {
           "type": "quick_size",
           "settings": {
             "label": "8\" x 8\"",
-            "price": "$2.14"
+            "price": "$6.99"
           }
         },
         "quick-4": {
           "type": "quick_size",
           "settings": {
             "label": "12\" x 9\"",
-            "price": "$3.69"
+            "price": "$9.99"
           }
         },
         "tier-0": {
@@ -178,8 +178,8 @@
         "badge_text": "FREE Fineyst ULTRA UPGRADE",
         "unit_price": "$0.29 per sticker",
         "fulfillment_note": "Printed in-house. Ships from us",
-        "rating_value": "4.9",
-        "rating_count": "1,582",
+        "rating_value": "",
+        "rating_count": "",
         "wash_count": "100",
         "volume_text": "Save Up To 50% Per Line",
         "volume_link": "",
@@ -212,56 +212,56 @@
           "type": "row",
           "settings": {
             "label": "Price Calculator",
-            "body": "<p>Pricing is calculated per square inch, so you only pay for the space your design uses. Each cart line qualifies for its own quantity tier at 15, 50, 100 and 250 pieces - up to 50% off a qualifying line.</p>"
+            "body": "<p>Pricing is based on the printed area of each sticker. Each size line earns its own quantity discount at 15, 50, 100 and 250 pieces, up to 50% off that line.</p>"
           }
         },
         "d2": {
           "type": "row",
           "settings": {
-            "label": "Features",
-            "body": "<p>9-color Fineyst ULTRA printing, 16.7 million colors, and bright opaque whites. Works on cotton, polyester, blends, canvas, denim and nylon.</p>"
+            "label": "Product Features",
+            "body": "<ul><li>Full-color printing</li><li>Fine artwork details</li><li>Easy peel-and-apply application</li><li>Suitable for compatible hard surfaces</li><li>No heat press required</li></ul>"
           }
         },
         "d3": {
           "type": "row",
           "settings": {
-            "label": "Specialty DTF Styles",
-            "body": "<p>Beyond standard DTF we print puff, glitter, glow-in-the-dark, reflective, metallic foil and UV DTF. Each specialty style ships press-ready with its own pressing card.</p>"
+            "label": "Compatible Surfaces",
+            "body": "<p>Made for clean, smooth, hard surfaces such as glass, metal, acrylic and other compatible plastics, tumblers, bottles, mugs and packaging.</p><p>Textured, flexible, sharply curved or specially coated items can affect adhesion, so test one sticker before applying a full batch. UV DTF stickers are not made for fabric. For garments, choose <a href=\"/products/dtf-transfers\">DTF Transfers by Size</a>.</p>"
           }
         },
         "d4": {
           "type": "row",
           "settings": {
             "label": "Free Reprint Guarantee",
-            "body": "<p>If a print arrives with a defect, we reprint it free.</p>"
+            "body": "<p>If your stickers arrive with a printing defect, we reprint them free. Contact us with photos of the issue so we can review your order.</p>"
           }
         },
         "d5": {
           "type": "row",
           "settings": {
-            "label": "Pressing Instructions",
-            "body": "<p>Press at 300-320°F for 10-15 seconds with medium pressure, then peel. Peel temperature depends on the transfer type and is printed on the card that ships with every order.</p>"
+            "label": "How to Apply UV DTF Stickers",
+            "body": "<ol><li>Clean and dry the compatible surface.</li><li>Carefully remove the backing.</li><li>Position the sticker.</li><li>Apply firm, even pressure.</li><li>Slowly peel away the carrier film.</li></ol><p>No heat press required. <a href=\"#how-to-apply-uv-dtf\">See the full application steps</a>.</p>"
           }
         },
         "d6": {
           "type": "row",
           "settings": {
             "label": "Shipping & Returns",
-            "body": "<p>Most orders are printed and shipped within 24 hours. Free local delivery on orders $75+ within 10 miles. Because every transfer is made to order we cannot accept returns, but our reprint guarantee covers any defect.</p>"
+            "body": "<p>Shipping options and charges are shown at checkout. Free local delivery is available on orders $75+ within 10 miles, subject to checkout eligibility.</p><p>Because custom stickers are made to order, standard returns are not accepted. Eligible printing defects are covered under our reprint guarantee.</p>"
           }
         },
         "d7": {
           "type": "row",
           "settings": {
-            "label": "Art Upload Recommendations",
-            "body": "<p>Upload PNG with a transparent background at 300 DPI for best results. We also accept PDF, AI, SVG, TIFF and JPG. Our art team reviews every file free and will flag anything that will not print cleanly.</p>"
+            "label": "Artwork Upload Recommendations",
+            "body": "<p>For best results, upload a PNG with a transparent background at 300 DPI at the size you want printed. We also accept JPG, WEBP, SVG, single-page PDF and PDF-compatible AI files, up to 20 MB each.</p><p>Stickers can be 0.25 to 22 inches on each side. We keep your artwork's original proportions and never stretch it to fit a size.</p>"
           }
         },
         "d8": {
           "type": "row",
           "settings": {
-            "label": "Names & Numbers",
-            "body": "<p>Building team apparel? Use the Gang Sheet Builder to lay out names and numbers on a single sheet, then press them one at a time. No per-name setup fee.</p>"
+            "label": "Care Instructions",
+            "body": "<p>Handle finished items gently. Wipe with a soft cloth, and avoid scraping, picking at the edges or using abrasive cleaners.</p><p>Planning dishwasher, outdoor or heavy-duty use? Contact us before ordering so we can advise on your project.</p>"
           }
         }
       },
@@ -277,9 +277,9 @@
       ],
       "settings": {
         "heading": "Product Details",
-        "body": "<p>Experience professional-grade DTF printing made effortless with Fineyst Transfers. Every transfer is produced using our Fineyst ULTRA DTF process, featuring an expanded CMYK + RGBO + White ink system that delivers dramatically brighter colors, smoother gradients, and sharper detail - at no extra cost. From vibrant colors and clean whites to fine lines and complex gradients, our high-quality DTF transfers give shops, brands, and creators the freedom to print virtually any design on any garment with consistently standout results.</p>",
-        "subheading": "Super Vivid Prints. No Upcharge.",
-        "subbody": "<p>Most DTF providers still use 5-color printing as their standard. Accessing 9-color printing typically requires a paid upgrade.</p><p>Fineyst includes 9-color Fineyst ULTRA printing on every DTF order at no additional cost.</p>"
+        "body": "<p>Create custom full-color UV DTF Perma Stickers for smooth, hard surfaces. Personalize glass, metal, compatible plastics, tumblers, bottles, packaging and other suitable hard goods.</p><p>No heat press required.</p>",
+        "subheading": "Peel, Stick and Personalize",
+        "subbody": "<p>Upload your artwork, choose the exact size and quantity for each design, and apply your finished stickers by hand.</p>"
       }
     },
     "pdp-comparison": {
@@ -315,7 +315,8 @@
         "ours_sub": "Fineyst ULTRA, 9-Color Printing",
         "theirs_title": "Competitor's Standard DTF",
         "theirs_sub": "Basic, 5-Color Printing"
-      }
+      },
+      "disabled": true
     },
     "pdp-benefits": {
       "type": "feature-tiles",
@@ -323,36 +324,36 @@
         "b1": {
           "type": "tile",
           "settings": {
-            "static_image": "any fab img.webp",
+            "static_image": "uv img3.webp",
             "static_video": "",
-            "caption": "Works on Any Fabric or Color",
+            "caption": "Glassware",
             "link": ""
           }
         },
         "b2": {
           "type": "tile",
           "settings": {
-            "static_image": "color-spec.webp",
+            "static_image": "uv img 2.webp",
             "static_video": "",
-            "caption": "Unrivaled Color Spectrum & Brighter Whites",
+            "caption": "Water Bottles",
             "link": ""
           }
         },
         "b3": {
           "type": "tile",
           "settings": {
-            "static_image": "dtf-2.jpg",
+            "static_image": "uv img4.webp",
             "static_video": "",
-            "caption": "Stretchability Means Durability",
+            "caption": "Tumblers",
             "link": ""
           }
         },
         "b4": {
           "type": "tile",
           "settings": {
-            "static_image": "spt 1.webp",
+            "static_image": "uv img5.webp",
             "static_video": "",
-            "caption": "Sharper Details & Cleaner Edges",
+            "caption": "Mugs",
             "link": ""
           }
         }
@@ -364,19 +365,19 @@
         "b4"
       ],
       "settings": {
-        "heading": "Fineyst Delivers Vivid Prints & Higher Profits",
-        "subheading": "Every print you press should boost your bottom line - and with Fineyst, it does. Our vivid DTF transfers combine sharper colors, stronger durability, and cleaner detail that sells."
+        "heading": "Made for Smooth, Hard Surfaces",
+        "subheading": "Bring full-color artwork and fine details to glassware, bottles, tumblers, mugs and packaging. No heat press required."
       }
     },
     "pdp-pressing": {
       "type": "media-split",
       "settings": {
-        "heading": "Easily Applies in Seconds",
-        "text": "<p>Thanks to our proprietary Fineyst Peel Technology, our DTF transfers deliver professional results in just 13 seconds - making it easier than ever to press on anything!</p>",
-        "cta_label": "View DTF Pressing Guide",
-        "cta_link": "/pages/pressing-instructions",
-        "static_image": "",
-        "static_video": "dtf-video-6.mp4",
+        "heading": "Peel, Stick and Apply by Hand",
+        "text": "<p>UV DTF Perma Stickers go onto clean, smooth, hard surfaces with firm hand pressure. There is no heat press, no iron and no printing equipment to set up.</p>",
+        "cta_label": "How to Apply UV DTF Stickers",
+        "cta_link": "#how-to-apply-uv-dtf",
+        "static_image": "uv img-720.webp",
+        "static_video": "",
         "media_position": "left"
       }
     },
@@ -385,7 +386,8 @@
       "settings": {
         "heading": "Fineyst Transfers Customer Feedback",
         "files": "cr img1.webp,cr img2.webp,cr img3.webp,cr img4.webp,cr img5.webp,cr img6.webp,cr img7.webp"
-      }
+      },
+      "disabled": true
     },
     "pdp-related": {
       "type": "pdp-related",
@@ -393,97 +395,50 @@
         "p1": {
           "type": "item",
           "settings": {
-            "handle": "glitter-transfers",
-            "static_image": "dtf-1.jpg",
-            "title": "Glitter DTF",
-            "text": "Glitter DTF creates bold, sparkling designs that instantly stand out",
+            "handle": "uv-dtf-gang-sheet-builder",
+            "static_image": "uv-dtf-transfers.webp",
+            "prefer_static_image": true,
+            "title": "UV DTF Gang Sheet Builder",
+            "text": "Arrange several designs on one UV DTF sheet for hard goods",
             "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Glitter DTF"
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Build a UV Gang Sheet"
           }
         },
         "p2": {
           "type": "item",
           "settings": {
-            "handle": "puff-transfers",
-            "static_image": "dtf-2.jpg",
-            "title": "3D Puff Transfers",
-            "text": "Puff transfers deliver raised, textured designs without any weeding",
-            "price": "As low as $0.02 per sq. inch",
-            "ships": "Ships in 3 business days",
-            "cta": "Shop Puff Transfers"
+            "handle": "uv-dtf-gang-sheet-upload",
+            "static_image": "uv img 2.webp",
+            "title": "Upload a UV DTF Gang Sheet",
+            "text": "Already have a finished layout? Upload your print-ready UV DTF sheet",
+            "price": "As low as $0.03 per sq. inch",
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Upload a UV Sheet"
           }
         },
         "p3": {
           "type": "item",
           "settings": {
-            "handle": "spangle-transfers",
-            "static_image": "spt 1.webp",
-            "title": "Spangle Transfers",
-            "text": "Durable, holographic Spangle Transfers make any design instantly pop",
-            "price": "As low as $0.04 per sq. inch",
-            "ships": "Ships in 6 business days",
-            "cta": "Shop Spangles"
+            "handle": "dtf-transfers",
+            "static_image": "dtf-transfer-by-size.webp",
+            "title": "DTF Transfers by Size",
+            "text": "Decorating fabric? Order heat-applied DTF transfers for garments",
+            "price": "Priced by size",
+            "ships": "Delivery options at checkout",
+            "cta": "Shop DTF by Size"
           }
         },
         "p4": {
           "type": "item",
           "settings": {
-            "handle": "gold-foil-dtf",
-            "static_image": "dtf-4.jpg",
-            "title": "Gold Foil DTF",
-            "text": "Durable Gold Foil DTF adds premium metallic accents effortlessly",
+            "handle": "premium-dtf-gang-sheets",
+            "static_image": "dtf-gang-sheet.webp",
+            "title": "DTF Gang Sheets",
+            "text": "Fit multiple garment designs on one heat-applied DTF sheet",
             "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Gold Foil"
-          }
-        },
-        "p5": {
-          "type": "item",
-          "settings": {
-            "handle": "silver-foil-dtf",
-            "static_image": "t3.webp",
-            "title": "Silver Foil DTF",
-            "text": "Silver Foil DTF brings crisp, reflective metallic detail effortlessly",
-            "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Silver Foil"
-          }
-        },
-        "p6": {
-          "type": "item",
-          "settings": {
-            "handle": "glow-in-the-dark-dtf",
-            "static_image": "t2.webp",
-            "title": "Glow in the Dark DTF",
-            "text": "Glow coatings create bold, high-contrast designs that shine brilliantly",
-            "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Glow in the Dark"
-          }
-        },
-        "p7": {
-          "type": "item",
-          "settings": {
-            "handle": "glitter-puff-transfers",
-            "static_image": "t1.webp",
-            "title": "3D Glitter Puff Transfers",
-            "text": "Glitter Puff transfers deliver vibrant, raised sparkle effects beautifully",
-            "price": "As low as $0.02 per sq. inch",
-            "ships": "Ships in 3 business days",
-            "cta": "Shop 3D Glitter Puff"
-          }
-        },
-        "p8": {
-          "type": "item",
-          "settings": {
-            "handle": "names-numbers-gang-sheet",
-            "static_image": "cr img3.webp",
-            "title": "Names & Numbers Gang Sheet",
-            "text": "Easily create a Names & Numbers DTF gang sheet with our Gang Sheet Builder",
-            "price": "As low as $0.02 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Create a Gang Sheet"
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Shop DTF Gang Sheets"
           }
         }
       },
@@ -491,11 +446,7 @@
         "p1",
         "p2",
         "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "p8"
+        "p4"
       ],
       "settings": {
         "heading": "Shop More Popular Products"
@@ -580,7 +531,8 @@
         "breakdown": "21792,752,139,72,106",
         "summary": "",
         "topics": "quality,colors,look,transfers,design,size,results,service"
-      }
+      },
+      "disabled": true
     },
     "pdp-qa": {
       "type": "pdp-qa",
@@ -592,7 +544,8 @@
             "question": "I need DTF patches",
             "answer": "We print DTF patch sheets too - upload your artwork and choose the patch size at checkout.",
             "date": "07/23/26"
-          }
+          },
+          "disabled": true
         },
         "q2": {
           "type": "qa",
@@ -610,14 +563,15 @@
             "question": "What size do you recommend for a left-chest pocket design on a t-shirt?",
             "answer": "For pocket-size designs we recommend around 3\" wide.",
             "date": "07/08/26"
-          }
+          },
+          "disabled": true
         },
         "q4": {
           "type": "qa",
           "settings": {
             "name": "Joycelyn",
             "question": "Do you make UV DTF stickers as small as 1.5 x 2 inches?",
-            "answer": "Absolutely - there is no minimum size, and small designs price out at just a few cents each.",
+            "answer": "Yes. Our minimum print size is 0.25 x 0.25 inches. A 1.5 x 2 inch sticker is $0.29 each, with quantity discounts starting at 15 pieces.",
             "date": "07/08/26"
           }
         },
@@ -628,7 +582,8 @@
             "question": "I'm starting a business making tea towels with sarcastic sayings. Is this something you would print?",
             "answer": "Yes. Upload your designs, choose the size and quantity, and we will ship you press-ready transfers for your towels.",
             "date": "06/30/26"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -652,6 +607,59 @@
         "static_logo": "",
         "static_bg": ""
       }
+    },
+    "uv-application": {
+      "type": "uv-application",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Clean and dry",
+            "text": "Clean the compatible surface and let it dry completely. Dust and oils weaken the bond."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Remove the backing",
+            "text": "Carefully peel away the backing. Keep the sticker on its clear carrier film."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Position the sticker",
+            "text": "Line up the design before it touches the surface, then lay it down from one edge."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Apply firm, even pressure",
+            "text": "Rub over the whole design with your fingers or a squeegee, working from the center out."
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "title": "Peel the carrier film",
+            "text": "Slowly peel away the carrier film. If an edge lifts, lay it back down and press again."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "settings": {
+        "heading": "How to Apply UV DTF Stickers",
+        "intro": "Five steps, no heat press required.",
+        "note": "Test one sticker first on textured, curved or coated items.",
+        "anchor": "how-to-apply-uv-dtf"
+      }
     }
   },
   "order": [
@@ -660,6 +668,7 @@
     "pdp-comparison",
     "pdp-benefits",
     "pdp-pressing",
+    "uv-application",
     "pdp-ugc",
     "pdp-related",
     "pdp-reviews",

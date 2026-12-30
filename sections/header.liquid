@@ -6,7 +6,7 @@
 
 <header class="site-header">
   <div class="topbar">
-    {% if product.handle == 'dtf-transfers' %}
+    {% if product.handle == 'dtf-transfers' or product.handle == 'uv-dtf-perma-stickers' %}
       NO MINIMUMS — GANG SHEETS SHIP IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES
     {% else %}
     {{ section.settings.announcement | default: 'NO MINIMUMS — PRINTED &amp; SHIPPED IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES' }}

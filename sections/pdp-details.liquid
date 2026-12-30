@@ -90,7 +90,7 @@
 -%}
 
 
-<section class="pdp-details">
+<section class="pdp-details{% if product.handle == 'uv-dtf-perma-stickers' %} pdp-details--uv{% endif %}">
   <div class="pdp-details-inner">
 
     <div class="pdp-details-copy">
@@ -117,7 +117,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
               </span>
             </label>
-            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{% if product.handle == 'dtf-transfers' %}{% render 'dtf-product-copy', label: row.label, body: row.body %}{% else %}{{ row.body }}{% endif %}</div></div>
+            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{% if product.handle == 'dtf-transfers' or product.handle == 'uv-dtf-perma-stickers' %}{% render 'dtf-product-copy', label: row.label, body: row.body %}{% else %}{{ row.body }}{% endif %}</div></div>
           </div>
         {%- endfor -%}
       {%- else -%}
@@ -131,7 +131,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
               </span>
             </label>
-            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{% if product.handle == 'dtf-transfers' %}{% render 'dtf-product-copy', label: block.settings.label, body: block.settings.body %}{% else %}{{ block.settings.body }}{% endif %}</div></div>
+            <div class="pdp-acc-panel"><div class="pdp-acc-panel-inner rte">{% if product.handle == 'dtf-transfers' or product.handle == 'uv-dtf-perma-stickers' %}{% render 'dtf-product-copy', label: block.settings.label, body: block.settings.body %}{% else %}{{ block.settings.body }}{% endif %}</div></div>
           </div>
         {%- endfor -%}
       {%- endif -%}

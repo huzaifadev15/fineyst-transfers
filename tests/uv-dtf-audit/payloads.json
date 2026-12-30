@@ -1,0 +1,83 @@
+{
+  "note": "SIMULATED in-memory cart and checkout. example.invalid artwork references.",
+  "cartAdd": {
+    "items": [
+      {
+        "id": 44522159505507,
+        "quantity": 1,
+        "properties": {
+          "_Fineyst unit price": "9.99",
+          "_Fineyst base unit price": "9.990000",
+          "_Fineyst tier schedule": "[[1,0],[15,20],[50,30],[100,40],[250,50]]",
+          "_Fineyst product title": "UV DTF Perma Stickers",
+          "_Fineyst print id": "bd1c615a-e0c2-4831-9fda-3a3b00345ce8",
+          "_Fineyst design notes": "Note A",
+          "Film": "UV DTF",
+          "Size": "10.00\" x 10.00\"",
+          "Pre-cut Transfers": "yes",
+          "_Fineyst image count": "1",
+          "_Artwork": "https://example.invalid/uv-1.png",
+          "_Preview": "https://example.invalid/uv-1.png"
+        }
+      },
+      {
+        "id": 44522159505507,
+        "quantity": 1,
+        "properties": {
+          "_Fineyst unit price": "0.74",
+          "_Fineyst base unit price": "0.740000",
+          "_Fineyst tier schedule": "[[1,0],[15,20],[50,30],[100,40],[250,50]]",
+          "_Fineyst product title": "UV DTF Perma Stickers",
+          "_Fineyst print id": "affb709f-5d52-4978-9b8c-20cf4072fa47",
+          "_Fineyst design notes": "Note B",
+          "Film": "UV DTF",
+          "Size": "2.00\" x 2.00\"",
+          "_Fineyst image count": "1",
+          "_Artwork": "https://example.invalid/uv-2.png",
+          "_Preview": "https://example.invalid/uv-2.png"
+        }
+      }
+    ]
+  },
+  "checkout": {
+    "lineItems": [
+      {
+        "quantity": 1,
+        "productTitle": "UV DTF Perma Stickers",
+        "unitPrice": 9.99,
+        "size": "10.00\" x 10.00\"",
+        "preCut": "yes",
+        "designNotes": "Note A",
+        "printId": "bd1c615a-e0c2-4831-9fda-3a3b00345ce8",
+        "film": "UV DTF",
+        "imageCount": 1,
+        "artworkUrl": "https://example.invalid/uv-1.png",
+        "artworkUrls": [
+          "https://example.invalid/uv-1.png"
+        ],
+        "previewUrl": "https://example.invalid/uv-1.png",
+        "previewUrls": [
+          "https://example.invalid/uv-1.png"
+        ]
+      },
+      {
+        "quantity": 1,
+        "productTitle": "UV DTF Perma Stickers",
+        "unitPrice": 0.74,
+        "size": "2.00\" x 2.00\"",
+        "designNotes": "Note B",
+        "printId": "affb709f-5d52-4978-9b8c-20cf4072fa47",
+        "film": "UV DTF",
+        "imageCount": 1,
+        "artworkUrl": "https://example.invalid/uv-2.png",
+        "artworkUrls": [
+          "https://example.invalid/uv-2.png"
+        ],
+        "previewUrl": "https://example.invalid/uv-2.png",
+        "previewUrls": [
+          "https://example.invalid/uv-2.png"
+        ]
+      }
+    ]
+  }
+}

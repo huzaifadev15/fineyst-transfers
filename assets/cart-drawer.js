@@ -234,7 +234,7 @@
     }
 
     ['Size', 'Film', 'Sheet Length', 'Width', 'Height', 'Custom dimensions', 'Pre-cut Transfers'].forEach(function (key) {
-      if (key === 'Sheet Length' && item.handle === 'dtf-transfers') return;
+      if (key === 'Sheet Length' && isBySizeProduct(item)) return;
       appendProperty(details, key, p[key]);
     });
     appendProperty(details, 'Images', p.Images || p['_Fineyst image count']);
@@ -590,7 +590,7 @@
     var p = properties(item);
     var custom = customUnitCents(item);
     var qty = Number(item.quantity || 0);
-    var dtfTransfer = p['_Fineyst print id'] || item.handle === 'dtf-transfers' || item.product_handle === 'dtf-transfers';
+    var dtfTransfer = p['_Fineyst print id'] || isBySizeProduct(item);
     if (dtfTransfer) {
       var dims = String(p.Size || '').match(/^([\d.]+)"?\s*[x×]\s*([\d.]+)"?$/i);
       if (!dims || !dims.slice(1).every(function (v) {
@@ -602,7 +602,7 @@
             try { return new URL(p[key]).protocol === 'https:'; }
             catch (error) { return false; }
           })) {
-        throw new Error('A DTF transfer is missing artwork or valid pricing. Remove it and upload your design again.');
+        throw new Error((/uv/i.test(p.Film || item.handle || item.product_title || '') ? 'A UV DTF sticker' : 'A DTF transfer') + ' is missing artwork or valid pricing. Remove it and upload your design again.');
       }
     }
     var artworkUrls = artworkUrlsFor(p);

@@ -1,4 +1,7 @@
 // NODE_PATH should contain liquidjs and playwright-core. Run from theme root.
+// Optional product keys (dtf uv gang uvgang) run a subset, so parts can run in parallel.
+// Only a full run rewrites tests/pricing.csv.
+const only = process.argv.slice(2);
 const fs = require('node:fs');
 const { Liquid } = require('liquidjs');
 const { chromium } = require('playwright-core');
@@ -37,6 +40,8 @@ const theme = read('assets/theme.js').replaceAll('\r','').replace("  btn.addEven
 const drawer = read('assets/cart-drawer.js').replace('  window.FineystCartDrawer = {',
  '  window.cartTest = {lineTotalCents,totalCents,prepareCheckout,render}; window.FineystCartDrawer = {');
 const drawerHtml=engine.parseAndRenderSync(read('snippets/cart-drawer.liquid'),{routes:{}});
+// These two products share the per-design controller. UV keeps its own rate table.
+const bySize = ['dtf','uv'];
 const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
 (async()=>{
   const browser = await chromium.launch({channel:'chrome'});
@@ -54,7 +59,7 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
         }
         const product = Object.keys(products).find(k=>path===catalog[products[k][1]].url);
         if(route.request().isNavigationRequest()) return route.fulfill({contentType:'text/html',body:
-          '<meta charset=utf-8>'+drawerHtml+html[key]+'<script>'+(key==='dtf'?dtf:'')+'</script><script>'+theme+'</script><script>'+drawer+'</script>'});
+          '<meta charset=utf-8>'+drawerHtml+html[key]+'<script>'+(bySize.includes(key)?dtf:'')+'</script><script>'+theme+'</script><script>'+drawer+'</script>'});
         if(product) return route.fulfill({contentType:'text/html',body:html[product]});
         return route.abort();
       });
@@ -68,6 +73,7 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
       const e=document.querySelector('[data-'+k+']');return e.value||e.textContent;
     }));
     for(const [key,[,handle]] of Object.entries(products)){
+      if(only.length&&!only.includes(key))continue;
       const page = pages[key], sheet=key.endsWith('gang');
       const choices = await page.evaluate(({sheet,key})=>{
         const selectors = sheet ? '[data-gang-size-select] option,[data-gang-size]' : '[data-popular-select] option';
@@ -140,7 +146,7 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
           let original;
           function cart(sheet){
             const btn=el('[data-checkout-btn]');
-            const items=lines.cartItemsFor((sheet?lines.gangSheetLineItems:key==='dtf'?window.serializeFixture:lines.sizeLineItems)(btn,[]),[]);
+            const items=lines.cartItemsFor((sheet?lines.gangSheetLineItems:['dtf','uv'].includes(key)?window.serializeFixture:lines.sizeLineItems)(btn,[]),[]);
             const item={...items.at(-1),handle};
             original??=item;
             const changed={...original,quantity:item.quantity};
@@ -167,7 +173,7 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
           const dpi=Number(el('[data-editor]').dataset.dpi)||300;
           const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w*dpi+'" height="'+h*dpi+'"><rect width="50" height="50"/></svg>';
           const file=new File([svg],'test.svg',{type:'image/svg+xml'});
-          if(key==='dtf'&&el('[data-size-row]'))el('[data-canvas-delete]').click();
+          if(['dtf','uv'].includes(key)&&el('[data-size-row]'))el('[data-canvas-delete]').click();
           const old=el('[data-size-row]');
           el('[data-upload-dropzone]').dispatchEvent(new CustomEvent('dtf:artwork-ready',{detail:{file}}));
           for(let i=0;i<100&&el('[data-size-row]')===old;i++)await new Promise(r=>setTimeout(r,10));
@@ -195,7 +201,7 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
             const select=el('[data-popular-select]');
             select.selectedIndex=index;select.dispatchEvent(new Event('change'));
             const row=el('[data-size-rows]').lastElementChild;
-            if((key==='dtf'?row!==first:row===first)||+row.querySelector('[data-size-w]').value!==w||+row.querySelector('[data-size-h]').value!==h)throw Error('Wrong selected dimensions');
+            if((['dtf','uv'].includes(key)?row!==first:row===first)||+row.querySelector('[data-size-w]').value!==w||+row.querySelector('[data-size-h]').value!==h)throw Error('Wrong selected dimensions');
             quantities.forEach((q,i)=>{
               input(row.querySelector('[data-size-qty]'),q);
               manual[i].preset=cents(row.querySelector('[data-size-total]'));
@@ -241,6 +247,12 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
       console.log('Popup default',popupDefault);
     }
     console.log('Homepage initial',initial);
+    if(only.length){
+      if(pageErrors.length)throw Error(JSON.stringify(pageErrors.slice(0,3)));
+      console.log(only.join(),report.length,'cases',report.filter(r=>r[5]==='FAIL').length,'failures');
+      if(!report.length||report.some(r=>r[5]==='FAIL'))process.exitCode=1;
+      return;
+    }
     const switchingRates={};
     for(const key of ['dtf','uv']){
       const row=report.find(r=>r[0]===products[key][1]&&r[1]===initial[0]+'x'+initial[1]&&r[2]===1);
