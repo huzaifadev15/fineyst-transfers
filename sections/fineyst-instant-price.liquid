@@ -220,6 +220,13 @@
         o[k]=byLen[+s.h];list.push(k);
         labels[k]=(+s.h<12?s.h+' in':(Math.round(+s.h/12*100)/100)+' ft')+'<small>'+s.w+' × '+s.h+'″</small>';
       });
+      // Keep the configured chips and custom fit list, but recognize every exact product size.
+      data.sizes.forEach(function(s){
+        var key=data.width+'x'+s.len;
+        if(o[key]!=null)return;
+        o[key]=s.price;
+        labels[key]=data.width+' × '+s.len+'″';
+      });
       c.pre={map:o,list:list,labels:labels};
       c.maxH=Math.max.apply(null,[22].concat(list.map(function(k){return +k.split('x')[1]})));
     }
@@ -250,13 +257,12 @@
       b.onclick=function(){selected=false;type=k;render()};tabs.appendChild(b);
     });
     var selected=false;
-    function unit(c,w,h,popular){
+    function unit(c,w,h){
       var a=w+'x'+h,b=h+'x'+w;
       /* DTF and UV DTF by size use area-based pricing; shorter side over the max is too big. */
       if(c.price){
         if(Math.min(w,h)>maxSide)return {p:0,tooBig:true};
-        var cents=popular&&window.fineystPresetCents&&window.fineystPresetCents(type,w,h);
-        return cents?{p:cents/100,preset:true}:{p:c.price(w,h),preset:false};
+        return {p:c.price(w,h),preset:false};
       }
       if(c.pre.map[a]!=null)return {p:c.pre.map[a],preset:true,sheet:c.sheet?a:null};
       if(c.pre.map[b]!=null)return {p:c.pre.map[b],preset:true,sheet:c.sheet?b:null};
@@ -292,10 +298,10 @@
       sizes.innerHTML='';
       /* Chips: preset sizes (DTF, gang sheets) or a size list priced by the same unit() the inputs use (UV DTF). */
       var chips=c.sizes?c.sizes.map(function(s){
-        return {w:s.w,h:s.h,label:s.w+' × '+s.h+'"'+(s.note?' ('+s.note.replace(/[<>&"]/g,'')+')':''),price:unit(c,+s.w,+s.h,true).p};
+        return {w:s.w,h:s.h,label:s.w+' × '+s.h+'"'+(s.note?' ('+s.note.replace(/[<>&"]/g,'')+')':''),price:unit(c,+s.w,+s.h).p};
       }):c.pre.list.map(function(s){
         var p=s.split('x');
-        return {w:p[0],h:p[1],label:(c.pre.labels&&c.pre.labels[s])||p[0]+' × '+p[1]+'"',price:c.price?unit(c,+p[0],+p[1],true).p:c.pre.map[s]};
+        return {w:p[0],h:p[1],label:(c.pre.labels&&c.pre.labels[s])||p[0]+' × '+p[1]+'"',price:c.price?unit(c,+p[0],+p[1]).p:c.pre.map[s]};
       });
       chips.forEach(function(x){
         var b=document.createElement('button');b.type='button';b.className='fx-size';
@@ -313,7 +319,7 @@
       if(!(W>0)||!(H>0)){$('[data-err]').textContent='Enter a width and height.';$('[data-total]').textContent='$0.00';$('[data-go]').removeAttribute('href');return}
 
       $('[data-err]').textContent='';
-      var u=unit(c,W,H,selected),dc=disc(c,q),per=perPiece(c,u.p,dc),total=per*q;
+      var u=unit(c,W,H),dc=disc(c,q),per=perPiece(c,u.p,dc),total=per*q;
       var unitName=c.sheet?(q>1?' sheets':' sheet'):' pcs';
       $('[data-what]').textContent=c.label+' · '+W+' × '+H+'"'+(q>1||c.sheet?' · '+q+unitName:'');
       if(c.price&&!Number.isFinite(per)){
