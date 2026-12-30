@@ -1,0 +1,18 @@
+﻿{%- assign title = label | strip | downcase -%}
+{%- if title == 'price calculator' -%}
+  <div data-dtf-calculator>
+    <div class="dtf-calc-inputs">
+      <label>Width (in)<input type="number" min="0.25" max="22" step="0.01" value="10" data-width></label>
+      <label>Height (in)<input type="number" min="0.25" max="22" step="0.01" value="10" data-height></label>
+      <label>Quantity<input type="number" min="1" step="1" value="1" data-quantity></label>
+    </div>
+    <output aria-live="polite"></output>
+  </div>
+{%- else -%}
+  {{ body
+    | remove: 'Most qualifying DTF transfer orders are printed and shipped within 24 hours. '
+    | remove: 'Most orders are printed and shipped within 24 hours. '
+    | replace: 'Printed &amp; Shipped in 24 Hours', 'Printed in-house'
+    | replace: 'Ships in 24 Hours', 'Delivery options at checkout'
+  }}
+{%- endif -%}

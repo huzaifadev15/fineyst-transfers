@@ -1,0 +1,300 @@
+{
+  "results": [
+    {
+      "test": "Empty cart guard",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Gallery",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Popup pricing and invalid quantity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Recommendations carousel",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Reviews next and previous",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Calculator accordion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Shipping and rewards copy",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Invalid image and removal",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Oversize file guard",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "product overflow 1440",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "product overflow 1366",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "product overflow 1280",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "product overflow 768",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "product overflow 390",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "product overflow 375",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "product overflow 360",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "Transparent blank file rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "editor overflow 1440",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "editor overflow 1366",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "editor overflow 1280",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "editor overflow 768",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "editor overflow 390",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "editor overflow 375",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "editor overflow 360",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "PNG transparency and failed upload guard",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Pending upload disables CTA and rejects revalidation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Swatches and preview color isolation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Zoom and touch",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All popular fits on square art",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Dimension and quantity rejection",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Intentional second size, active row and removal",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Two designs $7.76, JPG, notes and pre-cut",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Quantity discount per design",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multi-design size controls 1440",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multi-design size controls 1366",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multi-design size controls 1280",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multi-design size controls 768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multi-design size controls 390",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multi-design size controls 375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multi-design size controls 360",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "swap export and size retention",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "erase export and size retention",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "filters export and size retention",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "crop export and size retention",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "text export and size retention",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "2x upscale and revert",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Studio undo/redo pixel changes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Design Studio, add text, undo/redo and Use Design",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Remove and replace with SVG",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Crop to a different aspect ratio",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "PDF local rendering and print dimensions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Multiple files in one selection",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Replace file in place and keep size, quantity and notes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "No uncaught theme script errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "errors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+    "Failed to load resource: net::ERR_FAILED",
+    "TypeError: Failed to fetch\n    at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379)\n    at https://hjpvga-ub.myshopify.com/cdn/wpm/bc50d2325wfc30a9cap0b53a4c9m90cc2209m.js:1:93064",
+    "Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.sh",
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "network": [
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://hjpvga-ub.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "net::ERR_FAILED http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/api/collect",
+    "net::ERR_ABORTED http://127.0.0.1:9292/cdn/shop/videos/c/vp/93e6f9d846114a3c8ef3b79801589d74/93e6f9d846114a3c8ef3b79801589d74.HD-1080p-7.2Mbps-103930596.mp4",
+    "net::ERR_ABORTED http://127.0.0.1:9292/web-pixels@c50d2325wfc30a9cap0b53a4c9m90cc2209/custom/web-pixel-200802403@4/sandbox/modern/products/dtf-transfers",
+    "net::ERR_ABORTED http://127.0.0.1:9292/web-pixels@c50d2325wfc30a9cap0b53a4c9m90cc2209/custom/web-pixel-shopify-custom-pixel@0541/sandbox/modern/products/dtf-transfers",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://otlp-http-production.shopifysvc.com/v1/metrics",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/.well-known/shopify/monorail/unstable/produce_batch",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://www.google-analytics.com/g/collect",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://www.google.com/g/collect",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/shopify_pay/accelerated_checkout",
+    "403 https://shop.app/pay/hop",
+    "net::ERR_BLOCKED_BY_RESPONSE https://shop.app/pay/hop",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://f.clarity.ms/collect",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/.well-known/shopify/fec/produce",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/apps/gang-sheet-builder/upload"
+  ]
+}

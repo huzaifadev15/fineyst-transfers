@@ -91,7 +91,10 @@ function source() {
   return c;
 }
 function commit(c) {
+  const finish = document.querySelector('[data-dtf-order]')?.dtfOrder?.beginExport();
   c.toBlob(b => {
+    finish?.();
+    if (!b) return alert('Could not export the artwork. Your original design is unchanged.');
     const file = new File([b], 'artwork-edited-' + Date.now() + '.png', { type: 'image/png' });
     document.dispatchEvent(new CustomEvent('dtf:artwork-edited', { detail: { file } }));
   }, 'image/png');

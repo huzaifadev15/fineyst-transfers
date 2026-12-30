@@ -138,7 +138,14 @@
   function clampSize(v) { return Math.min(maxWidth(), Math.max(MIN_SIZE, v)); }
   function rangeLabel(t) { return t.max > 0 ? (t.max === t.min ? '' + t.min : t.min + '\u2013' + t.max) : t.min + '+'; }
 
+  var dtfRoot = document.querySelector('[data-dtf-order]');
   function state() {
+    if (dtfRoot) {
+      var w = W.valueAsNumber, h = H.valueAsNumber, q = Q.valueAsNumber;
+      var price = dtfRoot.dtfOrder.quote(w,h,q);
+      if (price.error) return price;
+      return {w:w,h:h,q:q,tiers:getTiers(),tier:price.tier,base:price.base/100,per:price.unit/100,total:price.total/100};
+    }
     var w = clampSize(num(W, 1)), h = clampSize(num(H, 1));
     var q = Math.max(1, Math.floor(num(Q, 1)));
     var tiers = getTiers(), bands = getBands();
@@ -151,8 +158,17 @@
 
   function render() {
     var s = state();
+    if (dtfRoot) {
+      $('fyc-cta').disabled = !!s.error;
+      if (s.error) {
+        rowsEl.textContent = '';
+        perEl.textContent = '—';
+        subEl.textContent = s.error;
+        return;
+      }
+    }
     rowsEl.innerHTML = s.tiers.map(function (t) {
-      var on = t === s.tier ? ' class="is-active"' : '';
+      var on = t.min === s.tier.min ? ' class="is-active"' : '';
       var d = t.pct ? '<span class="fyc-off">' + t.pct + '% off</span>' : '\u2014';
       return '<tr' + on + '><td>' + rangeLabel(t) + '</td><td>' + d + '</td><td>' + money(discounted(s.base, t.pct)) + '</td></tr>';
     }).join('');
@@ -191,8 +207,8 @@
     else { var el = f === 'w' ? W : H; el.value = clampSize(num(el, 1) + d * 0.25).toFixed(2); }
     render();
   });
-  [W, H].forEach(function (el) { el.addEventListener('blur', function () { el.value = clampSize(num(el, 1)).toFixed(2); render(); }); });
-  Q.addEventListener('blur', function () { Q.value = Math.max(1, Math.floor(num(Q, 1))); render(); });
+  if (!dtfRoot) [W, H].forEach(function (el) { el.addEventListener('blur', function () { el.value = clampSize(num(el, 1)).toFixed(2); render(); }); });
+  if (!dtfRoot) Q.addEventListener('blur', function () { Q.value = Math.max(1, Math.floor(num(Q, 1))); render(); });
 
   /* ---- "Upload your design": go to the upload box, open file picker,
           then copy this size into the first size row once it appears ---- */
@@ -219,13 +235,14 @@
   }
   $('fyc-cta').addEventListener('click', function () {
     var s = state();
+    if (s.error) return;
     document.dispatchEvent(new CustomEvent('fyc:continue', { detail: { width: s.w, height: s.h, quantity: s.q, perPiece: s.per, total: s.total } }));
     close();
     var zone = document.querySelector('[data-upload-dropzone]') || document.querySelector('.upload-card');
     if (zone) zone.scrollIntoView({ behavior: 'smooth', block: 'center' });
     var browse = document.querySelector('[data-upload-browse]');
     if (browse) browse.click();
-    prefill(s);
+    if (!dtfRoot) prefill(s);
   });
 })();
 </script>

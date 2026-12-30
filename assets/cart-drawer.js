@@ -200,6 +200,7 @@
   function createItem(item) {
     var p = properties(item);
     var artworkUrls = artworkUrlsFor(p);
+    var previews = p['_Fineyst print id'] ? previewUrlsFor(p, artworkUrls) : artworkUrls;
     var custom = customUnitCents(item);
     var unit = custom === null ? Number(item.final_price || item.price || 0) : custom;
     var lineTotal = lineTotalCents(item);
@@ -214,7 +215,7 @@
     image.className = 'fineyst-cart-drawer__image';
     image.alt = artworkUrls.length ? 'Uploaded artwork preview' : '';
     image.loading = 'lazy';
-    var imageUrl = safeArtworkUrl(item.image) || (artworkUrls.length ? artworkUrls[0] : '');
+    var imageUrl = safeArtworkUrl(item.image) || previews[0] || '';
     if (imageUrl) image.src = imageUrl;
     article.appendChild(image);
 
@@ -233,6 +234,7 @@
     }
 
     ['Size', 'Film', 'Sheet Length', 'Width', 'Height', 'Custom dimensions', 'Pre-cut Transfers'].forEach(function (key) {
+      if (key === 'Sheet Length' && item.handle === 'dtf-transfers') return;
       appendProperty(details, key, p[key]);
     });
     appendProperty(details, 'Images', p.Images || p['_Fineyst image count']);
@@ -245,7 +247,7 @@
       preview.setAttribute('aria-label', 'Open uploaded artwork preview ' + (index + 1));
       var previewImage = document.createElement('img');
       previewImage.className = 'fineyst-cart-drawer__artwork-preview';
-      previewImage.src = url;
+      previewImage.src = previews[index] || url;
       previewImage.alt = 'Uploaded artwork preview';
       previewImage.loading = 'lazy';
       preview.appendChild(previewImage);
@@ -588,6 +590,21 @@
     var p = properties(item);
     var custom = customUnitCents(item);
     var qty = Number(item.quantity || 0);
+    var dtfTransfer = p['_Fineyst print id'] || item.handle === 'dtf-transfers' || item.product_handle === 'dtf-transfers';
+    if (dtfTransfer) {
+      var dims = String(p.Size || '').match(/^([\d.]+)"?\s*[x×]\s*([\d.]+)"?$/i);
+      if (!dims || !dims.slice(1).every(function (v) {
+        var n = Number(v);
+        return n >= 0.25 && n <= 22 && +n.toFixed(2) === n;
+      }) || !Number.isSafeInteger(qty) || qty < 1 || !baseUnitCents(item) ||
+          !(custom > 0) || !Number.isSafeInteger(custom * qty) ||
+          !artworkPropertyKeys(p).some(function (key) {
+            try { return new URL(p[key]).protocol === 'https:'; }
+            catch (error) { return false; }
+          })) {
+        throw new Error('A DTF transfer is missing artwork or valid pricing. Remove it and upload your design again.');
+      }
+    }
     var artworkUrls = artworkUrlsFor(p);
     var variantTitle = item.variant_title && item.variant_title !== 'Default Title' ? ' - ' + item.variant_title : '';
     var productTitle = p['_Fineyst product title'] || item.productTitle ||
@@ -609,7 +626,9 @@
 
     if (p.Size) line.size = p.Size;
     if (p['Pre-cut Transfers']) line.preCut = p['Pre-cut Transfers'];
-    if (p['Sheet Length'] || p['_Fineyst sheet ft']) {
+    if (p['_Fineyst design notes']) line.designNotes = p['_Fineyst design notes'];
+    if (p['_Fineyst print id']) line.printId = p['_Fineyst print id'];
+    if (!dtfTransfer && (p['Sheet Length'] || p['_Fineyst sheet ft'])) {
       line.sheetFt = p['_Fineyst sheet ft'] || p['Sheet Length'];
     }
     if (p.Film || p['_Fineyst film']) line.film = p['_Fineyst film'] || p.Film;

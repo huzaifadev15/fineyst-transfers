@@ -7,6 +7,7 @@
 
 {%- assign cart_display_total = cart.total_price -%}
 {%- for item in cart.items -%}
+  {% if item.product.handle == 'dtf-transfers' %}{% assign has_by_size_dtf = true %}{% endif %}
   {%- assign custom_unit_price = item.properties['_Fineyst unit price'] | plus: 0 -%}
   {%- if custom_unit_price > 0 -%}
     {%- assign custom_unit_cents = custom_unit_price | times: 100 | round -%}
@@ -105,7 +106,7 @@
             {%- assign artwork_preview = item.properties['_Preview'] | default: item.properties['_Artwork'] | default: item.properties['_Artwork 1'] | default: item.properties['_Fineyst artwork URL'] | default: item.properties['Artwork'] | default: item.properties['Artwork 1'] | default: item.properties['Preview'] -%}
             {%- assign artwork_protocol = artwork_preview | slice: 0, 8 | downcase -%}
             {%- assign artwork_http_protocol = artwork_preview | slice: 0, 7 | downcase -%}
-            <div class="cart-item" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+            <div class="cart-item" data-cart-item data-handle="{{ item.product.handle | escape }}" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
 
               <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
                 <span class="visually-hidden">{{ item.product.title }}</span>
@@ -218,11 +219,18 @@
                       {%- if p.last != blank and show_artwork_preview and is_http_url -%}
                         {%- assign show_property = true -%}
                       {%- endif -%}
+                      {%- if item.product.handle == 'dtf-transfers' and p.first == 'Sheet Length' -%}
+                        {%- assign show_property = false -%}
+                      {%- endif -%}
                       {%- if show_property -%}
                         <li>
                           {%- if show_artwork_preview -%}
+                            {%- assign line_preview = p.last -%}
+                            {%- if item.properties['_Fineyst print id'] and artwork_protocol == 'https://' -%}
+                              {%- assign line_preview = artwork_preview -%}
+                            {%- endif -%}
                             <a class="cart-item__artwork-link" href="{{ p.last | escape }}" target="_blank" rel="noopener">
-                              <img class="cart-item__artwork-preview" src="{{ p.last | escape }}" alt="Uploaded artwork preview" width="72" height="72" loading="lazy">
+                              <img class="cart-item__artwork-preview" src="{{ line_preview | escape }}" alt="Uploaded artwork preview" width="72" height="72" loading="lazy">
                             </a>
                           {%- elsif prop_protocol == 'https://' or prop_http_protocol == 'http://' -%}
                             {%- if p.first == '_Fineyst image count' -%}<span class="cart-item__prop-key">Images:</span>{%- else -%}<span class="cart-item__prop-key">{{ p.first }}:</span>{%- endif -%}
@@ -326,7 +334,7 @@
 
           <div class="cart-summary__trust">
             <img src="{{ 'payment-methods.webp' | asset_url }}" alt="Accepted payment methods" loading="lazy" width="240" height="24">
-            <p>Printed &amp; shipped in 24 hours &middot; Secure checkout</p>
+            <p>{% unless has_by_size_dtf %}Printed &amp; shipped in 24 hours &middot; {% endunless %}Secure checkout</p>
           </div>
         </aside>
 
@@ -490,6 +498,11 @@
     if (!item) return;
 
     var original = parseInt(input.defaultValue, 10);
+    if (item.dataset.handle === 'dtf-transfers' && (!Number.isSafeInteger(Number(input.value)) || Number(input.value) < 1)) {
+      input.value = original;
+      showAlert('Quantity must be a whole number of at least 1.');
+      return;
+    }
     if (input.value.trim() === '') { input.value = original; return; }
 
     var max = parseInt(input.getAttribute('max'), 10);
