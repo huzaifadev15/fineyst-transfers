@@ -1,7 +1,7 @@
-// Popular-size prices apply only to an explicit selection at the exact dimensions.
+// Legacy preset table retained for reference. All by-size quotes use the manual area bands.
 window.fineystPresetCents = (function(){
   var prices = {"dtf": {"2x2": 37, "3x3": 91, "4x2": 75, "4x4": 109, "5x3": 98, "5x5": 190, "6x6": 228, "7x7": 333, "8x8": 428, "9x9": 543, "9x11": 634, "10x10": 659, "11x5": 375, "11x11": 812, "11x14": 1026, "12x17": 1228}, "uv": {"1x1": 29, "2x2": 74, "3x3": 119, "4x4": 199, "5x5": 299, "6x6": 399, "7x7": 499, "8x8": 649, "9x9": 799, "10x10": 999, "11x11": 1099}};
-  return function(kind,w,h){return prices[kind] && prices[kind][w+'x'+h] || 0};
+  return function(kind,w,h){return prices[kind] && prices[kind][Number(w)+'x'+Number(h)] || 0};
 })();
 /* Rotate the homepage trust-line words, including when Shopify reloads a section. */
 (function () {
@@ -216,10 +216,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return Math.ceil(Number((base * (1 - pct / 100) * 100).toFixed(6))) / 100;
     }
 
-    var fyKind = pdp.classList.contains('main-product-uv-dtf-transfer') ? 'uv' : 'dtf';
-    function basePrice(widthIn, heightIn, popular) {
-      var cents = popular && window.fineystPresetCents(fyKind,widthIn,heightIn);
-      if(cents) return cents/100;
+    function basePrice(widthIn, heightIn) {
       var table = editor && editor.querySelector('[data-tiers]');
       if (!table) return 0;
       var bands = parseBands(table.getAttribute('data-bands'));
@@ -230,8 +227,8 @@ document.addEventListener('DOMContentLoaded', function () {
       return band ? band.price : 0;
     }
 
-    function priceArtwork(widthIn, heightIn, popular) {
-      var base = basePrice(widthIn, heightIn, popular);
+    function priceArtwork(widthIn, heightIn) {
+      var base = basePrice(widthIn, heightIn);
       if (!base) return;
       editor.querySelectorAll('[data-tier]').forEach(function (tier) {
         var target = tier.querySelector('[data-tier-price]');
@@ -903,9 +900,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var h = parseFloat(row.querySelector('[data-size-h]').value) || 0;
         var qty = parseInt(row.querySelector('[data-size-qty]').value, 10) || 0;
         var pct = activePct(qty);
-        var popular = row.dataset.fyPreset === w+'x'+h;
-        var base = w && h ? basePrice(w, h, popular) : 0;
-        if(row===sizeRows.firstElementChild) priceArtwork(w,h,popular);
+        var base = w && h ? basePrice(w, h) : 0;
+        if (row === sizeRows.firstElementChild) priceArtwork(w, h);
         var each = discounted(base, pct);
 
         row.querySelector('[data-size-price]').textContent = base ? money(each) : '—';
@@ -919,7 +915,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (tierTable) renderTiers();
     }
 
-    function addSizeRow(widthIn, heightIn, qty, presetKey) {
+    function addSizeRow(widthIn, heightIn, qty) {
       if (!sizeRows || !sizeTemplate) return;
       var row = sizeTemplate.content.firstElementChild.cloneNode(true);
       var wInput = row.querySelector('[data-size-w]');
@@ -929,18 +925,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
       wInput.value = clamp(widthIn, min, max).toFixed(2);
       hInput.value = clamp(heightIn, min, max).toFixed(2);
-      if(presetKey && presetKey===+wInput.value+'x'+(+hInput.value) && window.fineystPresetCents(fyKind,+wInput.value,+hInput.value)) row.dataset.fyPreset=presetKey;
       row.querySelector('[data-size-qty]').value = qty || 1;
 
       // Width and height stay locked to the artwork's proportions.
       wInput.addEventListener('input', function () {
-        delete row.dataset.fyPreset;
         var w = parseFloat(wInput.value);
         if (w > 0) hInput.value = clamp(w / artRatio, min, max).toFixed(2);
         recalcSizes();
       });
       hInput.addEventListener('input', function () {
-        delete row.dataset.fyPreset;
         var h = parseFloat(hInput.value);
         if (h > 0) wInput.value = clamp(h * artRatio, min, max).toFixed(2);
         recalcSizes();
@@ -976,7 +969,7 @@ document.addEventListener('DOMContentLoaded', function () {
             notice.textContent='Artwork proportions differ from your estimate. Check the updated custom size and price before ordering.';
             sizeRows.before(notice);
           }
-          addSizeRow(fit,fit/artRatio,q,params.get('fy_mode')==='popular'?w+'x'+h:null);
+          addSizeRow(fit, fit / artRatio, q);
           return;
         }
       }
@@ -1005,9 +998,7 @@ document.addEventListener('DOMContentLoaded', function () {
       sizeStep.querySelectorAll('[data-popular-size]').forEach(function (preset) {
         preset.addEventListener('click', function () {
           var w = parseFloat(preset.getAttribute('data-width-in'));
-          var dims=preset.textContent.match(/([\d.]+)\s*["″]?\s*[×x]\s*([\d.]+)/i);
-          var ph=Number(preset.getAttribute('data-height-in')) || (dims && Number(dims[2]));
-          addSizeRow(w, w / artRatio, 1, ph?w+'x'+ph:null);
+          addSizeRow(w, w / artRatio, 1);
           sizeStep.querySelector('[data-size-tab="custom"]').click();
         });
       });
@@ -1017,10 +1008,7 @@ document.addEventListener('DOMContentLoaded', function () {
         popularSelect.addEventListener('change', function () {
           var w = parseFloat(popularSelect.value);
           if (!w) return;
-          var choice=popularSelect.options[popularSelect.selectedIndex];
-          var dims=choice.textContent.match(/([\d.]+)\s*["″]?\s*[×x]\s*([\d.]+)/i);
-          var ph=Number(choice.getAttribute('data-height-in')) || (dims && Number(dims[2]));
-          addSizeRow(w, w / artRatio, 1, ph?w+'x'+ph:null);
+          addSizeRow(w, w / artRatio, 1);
           sizeStep.querySelector('[data-size-tab="custom"]').click();
           popularSelect.value = '';
         });
@@ -1219,7 +1207,6 @@ document.addEventListener('click', function (e) {
         unitPrice: unitPrice,
         baseUnitPrice: basePrice,
         tierSchedule: tiers,
-        fyPreset: row.dataset.fyPreset || '',
         productTitle: productTitle + ' (' + width.toFixed(2) + '" x ' + height.toFixed(2) + '")',
         size: width.toFixed(2) + '" x ' + height.toFixed(2) + '"',
         sheetFt: Math.ceil(Math.max(width, height) / 12),
@@ -1298,7 +1285,6 @@ document.addEventListener('click', function (e) {
       }
       var properties = {};
       if (line.customPrice) {
-        if(line.fyPreset) properties['_Fineyst preset']=line.fyPreset;
         properties['_Fineyst unit price'] = line.unitPrice.toFixed(2);
         properties['_Fineyst base unit price'] = line.baseUnitPrice.toFixed(6);
         properties['_Fineyst tier schedule'] = JSON.stringify(line.tierSchedule);
