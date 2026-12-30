@@ -532,6 +532,18 @@
   const sheetParams = new URLSearchParams(location.search);
   const sheetLength = Number(sheetParams.get('lengthIn'));
   const sheetQty = Number(sheetParams.get('qty'));
+
+  /* Every size's price/variant, so the builder can re-price the sheet itself
+     when the customer changes size inside the editor instead of staying
+     stuck on whatever size was selected here before the CTA was clicked. */
+  const sizeTable = Array.from(form.querySelectorAll('[data-gang-size]')).map(btn => ({
+    ft: feetOf(btn),
+    variantId: btn.dataset.variantId || '',
+    price: btn.dataset.price || '',
+    compare: btn.dataset.compare || '',
+    discount: btn.dataset.discount || '',
+  })).filter(entry => entry.ft);
+
   function feetOf(btn) {
     const match = String(btn.dataset.ft || '').match(/[\d.]+/);
     return match ? match[0] : '';
@@ -568,9 +580,9 @@
     const ft = feetOf(size);
     if (Number.isSafeInteger(sheetQty) && sheetQty > 0) url.searchParams.set('qty',sheetQty);
     if (ft) url.searchParams.set('ft', ft);
-    if (film && film.dataset.filmId) url.searchParams.set('film', film.dataset.filmId);
     if (price) url.searchParams.set('price', price);
     if (size.dataset.variantId) url.searchParams.set('variant', size.dataset.variantId);
+    if (sizeTable.length) url.searchParams.set('sizes', JSON.stringify(sizeTable));
     /* toString keeps an absolute builder_url intact; a relative one was
        already resolved against the storefront origin above. */
     cta.href = url.toString();
