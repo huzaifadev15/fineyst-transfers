@@ -1,0 +1,408 @@
+{
+  "results": [
+    {
+      "group": "console",
+      "test": "No uncaught theme script errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "No garment, heat setting or unsupported claims",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "24 hour promise limited to gang sheets",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Eight UV accordion rows open",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Accordion calculator",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Guide button reaches the visible UV steps",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Popup calculator, steppers, validation, close",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Product gallery and thumbnails",
+      "status": "PASS",
+      "detail": "7 images"
+    },
+    {
+      "group": "content",
+      "test": "Studio opens before any upload and its export becomes a priced UV design",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Hard goods carousel",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "No broken images",
+      "status": "PASS",
+      "detail": "42 loaded"
+    },
+    {
+      "group": "content",
+      "test": "No broken links on product sections",
+      "status": "PASS",
+      "detail": "19 links"
+    },
+    {
+      "group": "editor",
+      "test": "Editor starts at $121.19 with UV lines",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "swap keeps size, options and UV pricing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "erase keeps size, options and UV pricing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "filters keeps size, options and UV pricing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "crop keeps size, options and UV pricing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "text keeps size, options and UV pricing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "Upscale and revert",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "Studio text, shape, duplicate, delete, layers, undo, redo",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "Second design untouched, then edited independently",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "Preview colors and mockups",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "editor",
+      "test": "Delete artwork activates the other design",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "All 16 popular sizes update one row and fit square art",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "Invalid dimensions and quantities are rejected with a message",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "Reference sizes 10×10 quantity totals",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "Two designs total $10.73 with independent options",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "Extra size row is intentional and removable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "SIMULATED Add to Cart sends two correct lines once",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "SIMULATED drawer subtotal and checkout payload match $10.73",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "SIMULATED cart increase, decrease, tier change and remove",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "order",
+      "test": "SIMULATED legacy $0.00 cart line cannot check out",
+      "status": "PASS",
+      "detail": "A UV DTF sticker is missing artwork or valid pricing. Remove it and upload your design again."
+    },
+    {
+      "group": "order",
+      "test": "Calculator size carries into the upload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Page overflow and layout 1440",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Touch upload, sizing and totals 1440",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 1440",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Page overflow and layout 768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Touch upload, sizing and totals 768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Page overflow and layout 375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Touch upload, sizing and totals 375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Page overflow and layout 360",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Touch upload, sizing and totals 360",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 360",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsiveB",
+      "test": "Group completed",
+      "status": "FAIL",
+      "detail": "page.goto: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:9292/products/uv-dtf-perma-stickers\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "group": "uploads",
+      "test": "Add to Cart disabled with no artwork; forced clicks add nothing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "SIMULATED upload PNG transparent",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "SIMULATED upload JPG",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "SIMULATED upload WEBP",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "SIMULATED upload SVG",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "SIMULATED upload PDF single page",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects corrupt PNG",
+      "status": "PASS",
+      "detail": "This image could not be read. Export it as a PNG or JPG."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects TXT",
+      "status": "PASS",
+      "detail": "Cannot preview this format. Export a PNG, JPG, SVG or single-page PDF."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects EPS",
+      "status": "PASS",
+      "detail": "Cannot preview this format. Export a PNG, JPG, SVG or single-page PDF."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects empty file",
+      "status": "PASS",
+      "detail": "Choose a non-empty file up to 20 MB."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects blank transparent",
+      "status": "PASS",
+      "detail": "The artwork is completely transparent."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects scripted SVG",
+      "status": "PASS",
+      "detail": "Use a self-contained SVG without scripts or external links."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects renamed PDF",
+      "status": "PASS",
+      "detail": "Export as a single-page PDF or PNG."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects over 20 MB",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "SIMULATED server failure and unsafe URL block ordering",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "SIMULATED pending upload blocks ordering, then enables",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "One failed design blocks the whole order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "Replace keeps size, quantity and notes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
+      "test": "Drag and drop",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "externalErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "TypeError: Failed to fetch |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js) |     at performEligibilityCheck (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+    "Failed to load resource: net::ERR_FAILED",
+    "TypeError: Failed to fetch |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
+    "TypeError: Failed to fetch |     at fetch (event-observer-collector.js:2:875) |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379)",
+    "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
+    "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  ],
+  "network": [
+    "500 http://127.0.0.1:9292/apps/gang-sheet-builder/upload"
+  ]
+}

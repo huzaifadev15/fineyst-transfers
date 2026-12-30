@@ -1,8 +1,10 @@
-﻿// DTF Transfers by Size only. A design owns its file revision and physical print rows.
+﻿// DTF Transfers and UV DTF Stickers by Size. The section supplies film, rates and limits. A design owns its file revision and physical print rows.
 (() => {
   'use strict';
   const root = document.querySelector('[data-dtf-order]');
   if (!root) return;
+  const film = root.dataset.film || 'DTF';
+  const noun = root.dataset.noun || 'transfers';
   const $ = selector => root.querySelector(selector);
   const all = selector => Array.from(root.querySelectorAll(selector));
   const zone = $('[data-upload-dropzone]');
@@ -183,7 +185,7 @@
     if (!Number.isSafeInteger(total)) problem = qtyError;
     const error = problem || (submitting ? 'Adding designs to your cart…' :
       processing ? 'Processing artwork…' : pending ? 'Please wait for all artwork uploads to finish.' :
-      !total ? 'Upload your artwork to add transfers to your cart.' :
+      !total ? 'Upload your artwork to add '+noun+' to your cart.' :
       button?.dataset.available!=='true' || !selectedVariant() ? 'Product unavailable.' : '');
     return {total, error};
   }
@@ -213,7 +215,7 @@
       if (p.error || !d.url) throw Error(p.error || "Missing artwork");
       return {
         variantId, quantity:row.q, customPrice:true, unitPrice:p.unit/100, baseUnitPrice:p.base/100,
-        tierSchedule:tiers.map(t=>[t.min,t.pct]), film:'DTF', imageCount:1,
+        tierSchedule:tiers.map(t=>[t.min,t.pct]), film, imageCount:1,
         size:row.w.toFixed(2)+'" x '+row.h.toFixed(2)+'"', productTitle:button.dataset.productTitle,
         artworkUrls:[d.url], previewUrl:d.previewUrl || d.url,
         preCut:d.preCut?preCut.value:'', notes:d.useNotes?d.notes.trim():'', printId:row.id

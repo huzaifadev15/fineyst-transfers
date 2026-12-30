@@ -1,0 +1,73 @@
+{%- comment -%}
+  UV DTF application steps. Numbered peel-and-stick instructions with an
+  optional photo or video per step. Steps without media show text only, so no
+  placeholder artwork appears. The anchor is the target of the PDP guide button.
+{%- endcomment -%}
+<style>
+  .uv-apply { padding: 72px 0; background: #fff; scroll-margin-top: var(--header-offset, 140px); }
+  .uv-apply-head { max-width: 780px; margin: 0 auto 40px; text-align: center; }
+  .uv-apply-head h2 { font-size: 1.95rem; letter-spacing: -0.01em; margin-bottom: 12px; }
+  .uv-apply-head p, .uv-apply-note { margin: 0; font-size: 0.95rem; line-height: 1.6; color: #667085; }
+  .uv-apply-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+  .uv-apply-step { border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; background: #fff; }
+  .uv-apply-media { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 16px; }
+  .uv-apply-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #0B3D2E; color: var(--brand); font-weight: 800; margin-bottom: 14px; }
+  .uv-apply-step h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
+  .uv-apply-step p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: #667085; }
+  .uv-apply-note { max-width: 780px; margin: 28px auto 0; text-align: center; }
+  @media (max-width: 767px) {
+    .uv-apply { padding: 44px 0; }
+    .uv-apply-head { margin-bottom: 24px; }
+    .uv-apply-head h2 { font-size: 1.5rem; }
+    .uv-apply-steps { grid-template-columns: 1fr; gap: 12px; }
+  }
+</style>
+
+<section class="uv-apply" id="{{ section.settings.anchor | default: 'how-to-apply-uv-dtf' | handleize }}">
+  <div class="container">
+    <div class="uv-apply-head">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.intro != blank -%}<p>{{ section.settings.intro | escape }}</p>{%- endif -%}
+    </div>
+    <ol class="uv-apply-steps">
+      {%- for block in section.blocks -%}
+        <li class="uv-apply-step" {{ block.shopify_attributes }}>
+          {%- if block.settings.video -%}
+            {{ block.settings.video | video_tag: image_size: '800x', autoplay: true, loop: true, muted: true, controls: false, class: 'uv-apply-media' }}
+          {%- elsif block.settings.image -%}
+            {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 768px) 20vw, 100vw', loading: 'lazy', alt: block.settings.title, class: 'uv-apply-media' }}
+          {%- endif -%}
+          <span class="uv-apply-num" aria-hidden="true">{{ forloop.index }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.note != blank -%}<p class="uv-apply-note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UV application steps",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How to Apply UV DTF Stickers" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "textarea", "id": "note", "label": "Note under the steps" },
+    { "type": "text", "id": "anchor", "label": "Link anchor", "info": "Buttons link here with # plus this value.", "default": "how-to-apply-uv-dtf" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video (optional)", "info": "4:3, plays muted on loop." },
+        { "type": "image_picker", "id": "image", "label": "Photo (optional)", "info": "1200 x 900 px. Use real UV DTF application photos only." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "UV application steps" }]
+}
+{% endschema %}
