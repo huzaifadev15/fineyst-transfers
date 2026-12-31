@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-31T22:23:36.232Z",
+ "results": [
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: empty.png",
+   "status": "PASS",
+   "detail": "empty.png: This file is empty. Export it again and re-upload."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: cut-short.png",
+   "status": "PASS",
+   "detail": "cut-short.png: This file looks damaged or incomplete. Export it again and re-upload."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: cut-short.jpg",
+   "status": "PASS",
+   "detail": "cut-short.jpg: This file looks damaged or incomplete. Export it again and re-upload."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: cut-short.webp",
+   "status": "PASS",
+   "detail": "cut-short.webp: This file looks damaged or incomplete. Export it again and re-upload."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: noise.png",
+   "status": "PASS",
+   "detail": "noise.png: This file looks damaged or incomplete. Export it again and re-upload."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: renamed.png",
+   "status": "PASS",
+   "detail": "renamed.png: This file is not really a PNG. Export it again in a supported format."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: broken.pdf",
+   "status": "PASS",
+   "detail": "broken.pdf: This file looks damaged or incomplete. Export it again and re-upload."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: pages.pdf",
+   "status": "PASS",
+   "detail": "pages.pdf: This PDF has 2 pages. Upload one page: your completed gang sheet."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: old.ai",
+   "status": "PASS",
+   "detail": "old.ai: Save this AI file with \"Create PDF Compatible File\" on, or export a PDF or PNG."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: art.eps",
+   "status": "PASS",
+   "detail": "art.eps: EPS files are not accepted right now. Export your sheet as a PNG or single-page PDF."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: art.psd",
+   "status": "PASS",
+   "detail": "art.psd: PSD files are not accepted right now. Export your sheet as a PNG or single-page PDF."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: art.tif",
+   "status": "PASS",
+   "detail": "art.tif: TIF files are not accepted right now. Export your sheet as a PNG or single-page PDF."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: art.tiff",
+   "status": "PASS",
+   "detail": "art.tiff: TIFF files are not accepted right now. Export your sheet as a PNG or single-page PDF."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: art.gif",
+   "status": "PASS",
+   "detail": "art.gif: This file type is not supported. Use PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: art.zip",
+   "status": "PASS",
+   "detail": "art.zip: This file type is not supported. Use PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: noextension",
+   "status": "PASS",
+   "detail": "noextension: This file type is not supported. Use PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: script.svg",
+   "status": "PASS",
+   "detail": "script.svg: Use a self-contained SVG with no scripts or linked files, or export a PNG."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: linked.svg",
+   "status": "PASS",
+   "detail": "linked.svg: Use a self-contained SVG with no scripts or linked files, or export a PNG."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: bad.svg",
+   "status": "PASS",
+   "detail": "bad.svg: This file looks damaged or incomplete. Export it again and re-upload."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: blank.png",
+   "status": "PASS",
+   "detail": "blank.png: This artwork is completely transparent. Choose a file with visible designs."
+  },
+  {
+   "group": "rejects",
+   "test": "Rejected with a clear message: huge.png",
+   "status": "PASS",
+   "detail": "huge.png: This file is 21.0 MB. Files must be 20 MB or smaller."
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+ ],
+ "failedRequests": []
+}

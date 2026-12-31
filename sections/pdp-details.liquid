@@ -95,7 +95,7 @@
 
 {%- capture in_scope -%}{% render 'product-scope', scope: section.settings.product_scope, handle: product.handle %}{%- endcapture -%}
 {%- if in_scope contains 'yes' -%}
-<section class="pdp-details{% if product.handle == 'uv-dtf-perma-stickers' %} pdp-details--uv{% elsif product.handle == 'build-your-own-gang-sheet' or product.handle == 'uv-dtf-gang-sheet-builder' or section.settings.product_scope == 'premium-dtf-gang-sheets' %} pdp-details--gang{% endif %}">
+<section class="pdp-details{% if product.handle == 'uv-dtf-perma-stickers' %} pdp-details--uv{% elsif product.handle == 'build-your-own-gang-sheet' or product.handle == 'uv-dtf-gang-sheet-builder' or section.settings.product_scope == 'premium-dtf-gang-sheets' or section.settings.product_scope == 'uv-dtf-gang-sheet-upload' %} pdp-details--gang{% endif %}">
   <div class="pdp-details-inner">
 
     <div class="pdp-details-copy">

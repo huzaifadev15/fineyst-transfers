@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-31T22:44:58.173Z",
+ "results": [
+  {
+   "group": "images",
+   "test": "Gallery: gang sheet photo, then four UV photos, alt text, real proportions, lazy loading, thumbnails, arrows, keyboard",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "images",
+   "test": "Every image and link in the page works",
+   "status": "PASS",
+   "detail": "27 checked"
+  },
+  {
+   "group": "images",
+   "test": "Layout shift while loading",
+   "status": "PASS",
+   "detail": "CLS 0.011"
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "TypeError: Failed to fetch |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "TypeError: Failed to fetch |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js) |     at performEligibilityCheck (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)"
+ ],
+ "failedRequests": []
+}

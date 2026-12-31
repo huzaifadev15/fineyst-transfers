@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-31T22:25:24.716Z",
+ "results": [
+  {
+   "group": "studio",
+   "test": "Studio canvas matches all nine sizes, with UV DTF and quantity",
+   "status": "PASS",
+   "detail": "22x6 canvas 2200x600, 22x12 canvas 2200x1200, 22x24 canvas 2200x2400, 22x60 canvas 1694x4620, 22x120 canvas 1210x6600, 22x180 canvas 968x7920, 22x240 canvas 836x9120, 22x360 canvas 682x11160, 22x480 canvas 594x12960"
+  },
+  {
+   "group": "studio",
+   "test": "Empty design cannot be used or added",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "studio",
+   "test": "Use Design on 6 inches: transparent 6600 x 1800 px file, ordered as one UV image",
+   "status": "PASS",
+   "detail": "6600,1800,300,0"
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failedRequests": []
+}

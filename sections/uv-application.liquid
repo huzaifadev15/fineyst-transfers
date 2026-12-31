@@ -3,12 +3,15 @@
   optional photo or video per step. Steps without media show text only, so no
   placeholder artwork appears. The anchor is the target of the PDP guide button.
 {%- endcomment -%}
+{%- capture in_scope -%}{% render 'product-scope', scope: section.settings.product_scope, handle: product.handle %}{%- endcapture -%}
+{%- if in_scope contains 'yes' -%}
 <style>
   .uv-apply { padding: 72px 0; background: #fff; scroll-margin-top: var(--header-offset, 140px); }
   .uv-apply-head { max-width: 780px; margin: 0 auto 40px; text-align: center; }
   .uv-apply-head h2 { font-size: 1.95rem; letter-spacing: -0.01em; margin-bottom: 12px; }
   .uv-apply-head p, .uv-apply-note { margin: 0; font-size: 0.95rem; line-height: 1.6; color: #667085; }
   .uv-apply-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+  @media (min-width: 768px) { .uv-apply-steps--six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .uv-apply-step { border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; background: #fff; }
   .uv-apply-media { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 16px; }
   .uv-apply-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #0B3D2E; color: var(--brand); font-weight: 800; margin-bottom: 14px; }
@@ -29,7 +32,7 @@
       <h2>{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.intro != blank -%}<p>{{ section.settings.intro | escape }}</p>{%- endif -%}
     </div>
-    <ol class="uv-apply-steps">
+    <ol class="uv-apply-steps{% if section.blocks.size == 6 %} uv-apply-steps--six{% endif %}">
       {%- for block in section.blocks -%}
         <li class="uv-apply-step" {{ block.shopify_attributes }}>
           {%- if block.settings.video -%}
@@ -46,11 +49,13 @@
     {%- if section.settings.note != blank -%}<p class="uv-apply-note">{{ section.settings.note | escape }}</p>{%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "UV application steps",
   "settings": [
+    { "type": "text", "id": "product_scope", "label": "Only for product", "info": "Product handle, or several separated by commas. Put ! in front to show for every product except those. Leave blank for all products." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "How to Apply UV DTF Stickers" },
     { "type": "textarea", "id": "intro", "label": "Intro" },
     { "type": "textarea", "id": "note", "label": "Note under the steps" },

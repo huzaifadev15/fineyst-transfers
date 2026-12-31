@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-31T22:45:26.381Z",
+ "results": [
+  {
+   "group": "builder",
+   "test": "One fixed UV DTF film, nothing to pick, no garment films",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "builder",
+   "test": "Online Builder link: film=uv-dtf, length, price, quantity and UV sizes for all nine",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "TypeError: Failed to fetch |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)"
+ ],
+ "failedRequests": []
+}

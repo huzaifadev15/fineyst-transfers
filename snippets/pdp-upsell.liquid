@@ -18,8 +18,14 @@
     when 'uv-dtf-perma-stickers', 'uv-dtf-gang-sheet-builder', 'uv-dtf-gang-sheet-upload'
       assign default_collection = 'drinkware-hard-goods'
       assign default_heading = 'Complete your order with hard goods'
-      if product.handle == 'uv-dtf-gang-sheet-builder'
+      if product.handle == 'uv-dtf-gang-sheet-builder' or product.handle == 'uv-dtf-gang-sheet-upload'
         assign default_sub = 'No Minimums | Explore Our Hard Goods'
+      endif
+      if product.handle == 'uv-dtf-gang-sheet-upload'
+        comment
+          Fabric, neoprene and silicone items, tools and refills in this collection that UV DTF is not made for.
+        endcomment
+        assign upsell_skip = 'sublimation-kitchen-towel,12oz-slim-duozie,12oz-thick-duozie,12oz-slim-sublimation-duozie,12oz-thick-sublimation-duozie,destash-30oz-curve-tumbler-case,portable-heat-press-7-x-5-heating-plate,makerflo-heat-resistant-glove-ambidextrous,silicone-working-mat-for-resin-crafts-16x12-size,50ct-assembled-keychain-rings-with-lobster-clasp,makerflo-288-pieces-lead-refills-12-tubes' | split: ','
       endif
     when 'build-your-own-gang-sheet'
       assign default_collection = 't-shirts'
@@ -39,6 +45,8 @@
   assign upsell_heading = heading | default: default_heading
   assign upsell_sub = subheading | default: default_sub
   assign upsell_limit = limit | default: 12
+  assign upsell_scan = upsell_limit | plus: upsell_skip.size
+  assign upsell_shown = 0
 -%}
 
 {%- if upsell_collection != blank and upsell_collection.products_count > 0 -%}
@@ -56,7 +64,10 @@
       </button>
 
       <div class="pdp-upsell-track" data-upsell-track>
-        {%- for upsell_product in upsell_collection.products limit: upsell_limit -%}
+        {%- for upsell_product in upsell_collection.products limit: upsell_scan -%}
+          {%- if upsell_skip contains upsell_product.handle -%}{%- continue -%}{%- endif -%}
+          {%- assign upsell_shown = upsell_shown | plus: 1 -%}
+          {%- if upsell_shown > upsell_limit -%}{%- break -%}{%- endif -%}
           <a class="pdp-upsell-card" href="{{ upsell_product.url }}">
             <div class="pdp-upsell-media">
               {%- if upsell_product.featured_image -%}
