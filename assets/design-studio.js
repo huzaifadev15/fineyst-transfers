@@ -4,10 +4,13 @@
  * Open it from any element with  data-open-studio  (or FineystStudio.open()).
  * "Use Design" fires  document 'dtf:artwork-edited' { detail:{ file } }  (trimmed PNG, ~300 DPI)
  * which your existing upload script already turns into an upload.
+ * On the gang sheet upload pages it opens on the selected sheet (gangOrder.studio() in gang-upload.js),
+ * exports the whole sheet at its real size, and adds detail.studio so the layers can be edited again.
  */
 (() => {
 if (window.FineystStudio) return;
-const PPI = 100;                      // working pixels per inch (export is x3 = 300 DPI)
+// Working pixels per inch: 100 (export is x3 = 300 DPI). Long gang sheets use fewer so the canvas stays small enough for phones.
+const ppiFor = (w, h) => Math.floor(Math.min(100, Math.sqrt(8e6 / (w * h)), 16000 / Math.max(w, h)));
 const SIZES = [[4, 4], [8, 8], [11, 11], [12, 17], [15, 15], [22, 22]];
 const FONTS = ['Montserrat', 'Anton', 'Bungee', 'Pacifico', 'Bangers', 'Lobster', 'Oswald', 'Archivo Black', 'Permanent Marker', 'Playfair Display', 'Arial', 'Georgia'];
 const SWATCH = ['#0B3D2E', '#B6F000', '#111111', '#ffffff', '#e11d48', '#f97316', '#facc15', '#0ea5e9', '#1b3fa0', '#a855f7', '#ec4899'];
@@ -17,6 +20,16 @@ const el = h => { const t = document.createElement('template'); t.innerHTML = h.
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const getD = () => { try { return JSON.parse(localStorage.getItem(DK) || '[]') } catch (e) { return [] } };
 const putD = a => { try { localStorage.setItem(DK, JSON.stringify(a)); return true } catch (e) { return false } };
+
+// Move a saved design to another working resolution. Its printed size does not change.
+const rescale = (json, k) => {
+  if (Math.abs(k - 1) < 1e-6) return json;
+  const d = JSON.parse(json);
+  d.objects.forEach(o => { o.left *= k; o.top *= k; o.scaleX *= k; o.scaleY *= k });
+  return JSON.stringify(d);
+};
+// SVG pictures added to a sheet, by link. They are redrawn sharp at any size, so they have no DPI.
+const vectors = new Set();
 
 const css = `
 .fs-ov,.fs-ov *{box-sizing:border-box}
@@ -65,6 +78,10 @@ const css = `
 .fs-zoom button{border:0;background:none;font-size:18px;width:26px}.fs-zoom input[type=number]{width:54px;border:1px solid var(--line);border-radius:6px;padding:4px;text-align:center}
 .fs-toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#12201a;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;display:none;z-index:5;max-width:80%}
 .fs-main{position:relative}
+.fs-prog{position:absolute;inset:0;z-index:9;background:rgba(8,20,15,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.fs-prog>div{background:#fff;border-radius:14px;padding:22px;width:340px;max-width:100%;text-align:center}
+.fs-prog progress{width:100%;height:10px;margin:14px 0 6px;accent-color:var(--g)}.fs-prog p{margin:0 0 14px;font-size:13px;color:#556}
+#res{font-size:12px;font-weight:600;color:#0B3D2E;white-space:nowrap}#res.low{color:#b42318}
 @media(max-width:820px){
 .fs-ov{padding:0;z-index:2147483000}.fs{border-radius:0}
 .fs-top{padding:8px 10px;gap:6px}.fs-top .sp{display:none}.fs-title{display:none}.fs-top #use{margin-left:auto}
@@ -93,6 +110,7 @@ function open() {
 }
 
 function build() {
+  const sheet = $('.main-product-premium-dtf')?.gangOrder?.studio() || null;
   const RAIL = [['text', 'T', 'Text'], ['uploads', '⬆', 'Uploads'], ['elements', '◆', 'Elements'], ['layers', '☰', 'Layers'], ['designs', '♥', 'My Designs'], ['premade', '▦', 'Pre-Made']];
   const o = el(`<div class="fs-ov"><div class="fs">
     <div class="fs-top"><button class="fs-btn" id="x">← Exit</button><button class="fs-btn" id="un" title="Undo">↶</button><button class="fs-btn" id="re" title="Redo">↷</button>
@@ -107,8 +125,8 @@ function build() {
             <span id="tx" style="display:contents"><select id="ff">${FONTS.map(f => `<option>${f}</option>`).join('')}</select><input type="number" id="fz" min="6" max="1500">
             <button id="bd"><b>B</b></button><button id="it"><i>I</i></button><button id="ul"><u>U</u></button></span>
             <label>Fill <input type="color" id="fill"></label><label>Outline <input type="color" id="str" value="#000000"><input type="number" id="sw" min="0" max="60" value="0"></label>
-            <button id="dup">Duplicate</button><button id="del">Delete</button></div>
-          <div>Canvas <select id="sz">${SIZES.map(([w, h]) => `<option value="${w}x${h}"${w === 22 ? ' selected' : ''}>${w} × ${h} in</option>`).join('')}</select><button id="bgb" title="Change preview background">▣</button></div>
+            <button id="dup">Duplicate</button><button id="del">Delete</button><span id="res" role="status"></span></div>
+          <div>Canvas <select id="sz">${sheet ? `<option value="${sheet.w}x${sheet.h}">${sheet.w} × ${sheet.h} in</option>` : SIZES.map(([w, h]) => `<option value="${w}x${h}"${w === 22 ? ' selected' : ''}>${w} × ${h} in</option>`).join('')}</select>${sheet ? `<span id="shl">${esc(sheet.label)}</span>` : ''}<button id="bgb" title="Change preview background">▣</button></div>
         </div>
         <div class="fs-wrap"><div class="fs-hold" id="hold"><canvas id="cv"></canvas></div></div>
         <div class="fs-zoom"><button id="zm">−</button><input type="range" id="zr" min="5" max="200" value="50"><button id="zp">+</button><input type="number" id="zn" min="5" max="200"></div>
@@ -116,11 +134,13 @@ function build() {
   document.body.appendChild(o); document.body.style.overflow = 'hidden';
   const q = s => $(s, o);
   const mob = () => matchMedia('(max-width:820px)').matches;
-  const S = { w: 22, h: 22 }; let z = .5, tab = 'text', bgi = 0, busy = false, toastT; const ups = [], U = [], R = [];
-  const fc = new fabric.Canvas(q('#cv'), { width: S.w * PPI, height: S.h * PPI, preserveObjectStacking: true });
+  const S = sheet ? { w: sheet.w, h: sheet.h } : { w: 22, h: 22 }; let z = .5, tab = 'text', bgi = 0, busy = false, exporting = false, toastT; const ups = [], U = [], R = [];
+  let PPI = ppiFor(S.w, S.h);
+  if (sheet) { q('#sz').disabled = true; q('#sz').title = 'Change the sheet size on the product page' }
+  const fc = new fabric.Canvas(q('#cv'), { width: S.w * PPI, height: S.h * PPI, preserveObjectStacking: true, enableRetinaScaling: !sheet });
   const CW = () => S.w * PPI, CH = () => S.h * PPI, M = () => Math.min(CW(), CH());
   const ctr = () => ({ left: CW() / 2, top: CH() / 2, originX: 'center', originY: 'center' });
-  const say = m => { const t = q('#ts'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 3200) };
+  const say = (m, ms = 3200) => { const t = q('#ts'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', ms) };
   const ctl = ob => ob.set({ transparentCorners: false, cornerColor: '#fff', cornerStrokeColor: '#0B3D2E', borderColor: '#0B3D2E', cornerSize: Math.round(12 / z), borderScaleFactor: 2 / z, padding: Math.round(4 / z) });
   const zoom = v => { z = Math.max(.05, Math.min(2, v)); fc.setDimensions({ width: CW() * z + 'px', height: CH() * z + 'px' }, { cssOnly: true }); fc.getObjects().forEach(ctl); q('#zr').value = q('#zn').value = Math.round(z * 100); fc.requestRenderAll() };
   const fit = () => { const A = q('.fs-wrap'); zoom(Math.min((A.clientWidth - 48) / CW(), (A.clientHeight - 48) / CH(), 1)) };
@@ -129,7 +149,7 @@ function build() {
   const snap = () => JSON.stringify(fc.toJSON()); let cur = snap();
   const sync = () => { q('#un').disabled = !U.length; q('#re').disabled = !R.length };
   const commit = () => { if (busy) return; U.push(cur); if (U.length > 40) U.shift(); cur = snap(); R.length = 0; sync(); if (tab === 'layers') panel() };
-  const restore = j => { busy = true; fc.loadFromJSON(j, () => { fc.getObjects().forEach(ctl); fc.renderAll(); busy = false; cur = j; sync(); selUI(); if (tab === 'layers') panel() }) };
+  const restore = (j, then) => { busy = true; fc.loadFromJSON(j, () => { fc.getObjects().forEach(ctl); fc.renderAll(); busy = false; cur = j; sync(); selUI(); if (tab === 'layers') panel(); then?.() }) };
   q('#un').onclick = () => { if (U.length) { R.push(cur); restore(U.pop()) } };
   q('#re').onclick = () => { if (R.length) { U.push(cur); restore(R.pop()) } };
   const batch = fn => { if (mob()) o.classList.remove('sheet'); busy = true; fn(); busy = false; fc.getObjects().forEach(ctl); commit(); fc.requestRenderAll() };
@@ -146,7 +166,8 @@ function build() {
   function addImg(src, after) {
     fabric.Image.fromURL(src, img => {
       if (!img || !img.width) return say('That image could not be loaded.');
-      const k = Math.min(1, M() * .7 / Math.max(img.width, img.height)); img.set(Object.assign(ctr(), { scaleX: k, scaleY: k })); (after || place)(img);
+      // On a gang sheet a picture starts at its true print size: 300 pixels, or 96 SVG units, to the inch.
+      const k = Math.min(sheet ? PPI / (vectors.has(src) ? 96 : 300) : 1, M() * .7 / Math.max(img.width, img.height)); img.set(Object.assign(ctr(), { scaleX: k, scaleY: k })); (after || place)(img);
     }, { crossOrigin: 'anonymous' });
   }
   const star = (r) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r * .45 : r; p.push({ x: Math.cos(a) * d, y: Math.sin(a) * d }) } return p };
@@ -161,12 +182,18 @@ function build() {
   const isTxt = a => a && a.type === 'i-text';
   const col = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '#000000';
   function selUI() {
-    const a = act(), sl = q('#sel'); sl.classList.toggle('has', !!a); sl.style.visibility = a ? 'visible' : 'hidden'; if (!a) return;
+    const a = act(), sl = q('#sel'); sl.classList.toggle('has', !!a); sl.style.visibility = a ? 'visible' : 'hidden'; if (!a) return; showDpi();
     q('#tx').style.display = isTxt(a) ? 'contents' : 'none';
     q('#fill').value = col(a.fill); q('#str').value = col(a.stroke); q('#sw').value = a.strokeWidth || 0;
     if (isTxt(a)) { q('#ff').value = FONTS.includes(a.fontFamily) ? a.fontFamily : FONTS[0]; q('#fz').value = Math.round(a.fontSize * a.scaleY); q('#bd').classList.toggle('on', a.fontWeight === 'bold' || +a.fontWeight >= 700); q('#it').classList.toggle('on', a.fontStyle === 'italic'); q('#ul').classList.toggle('on', !!a.underline) }
     if (tab === 'layers') panel();
   }
+  // Tell the customer the real resolution of the selected picture while they resize it.
+  function showDpi() {
+    const a = act(), d = sheet && a ? picDpi(a) : Infinity, r = q('#res');
+    r.textContent = d < Infinity ? 'Image: ' + Math.round(d) + ' DPI' + (d < 150 ? ', will print soft' : '') : ''; r.classList.toggle('low', d < 150);
+  }
+  fc.on({ 'object:scaling': showDpi, 'object:modified': showDpi });
   const setP = p => { const a = act(); if (!a) return; a.set(p); a.setCoords(); fc.requestRenderAll(); fc.fire('object:modified', { target: a }) };
   const live = p => { const a = act(); if (a) { a.set(p); fc.requestRenderAll() } };
   const done = () => { const a = act(); if (a) fc.fire('object:modified', { target: a }) };
@@ -182,7 +209,7 @@ function build() {
   q('#dup').onclick = () => { const a = act(); if (!a) return; a.clone(c => { c.set({ left: a.left + 30, top: a.top + 30 }); fc.discardActiveObject(); place(c) }) };
 
   /* ---- canvas size / zoom / preview background ---- */
-  q('#sz').onchange = e => { const [w, h] = e.target.value.split('x').map(Number); S.w = w; S.h = h; fc.setDimensions({ width: CW(), height: CH() }); fit() };
+  q('#sz').onchange = e => { const [w, h] = e.target.value.split('x').map(Number); S.w = w; S.h = h; PPI = ppiFor(w, h); fc.setDimensions({ width: CW(), height: CH() }); fit() };
   const BGS = ['', '#ffffff', '#000000', '#5cff5c', '#e11d48'];
   q('#bgb').onclick = () => { bgi = (bgi + 1) % BGS.length; q('#hold').style.background = BGS[bgi] || '' };
   q('#zr').oninput = e => zoom(+e.target.value / 100); q('#zn').onchange = e => zoom(+e.target.value / 100);
@@ -206,6 +233,17 @@ function build() {
     ['Good Vibes', () => [new fabric.Polygon(star(M() * .28), Object.assign(ctr(), { fill: '#facc15', stroke: '#111', strokeWidth: M() * .012, top: CH() / 2 - M() * .08 })), T('GOOD VIBES', .26, { fontFamily: 'Bangers', k: .12, fill: '#0ea5e9' })]],
     ['Team Spirit', () => [new fabric.Rect(Object.assign(ctr(), { width: M() * .8, height: M() * .36, rx: M() * .04, ry: M() * .04, fill: '#1b3fa0' })), T('TEAM', -.06, { fontFamily: 'Anton', k: .2, fill: '#fff' }), T('SPIRIT', .09, { fontFamily: 'Bungee', k: .11, fill: '#f5c400' })]]];
 
+  // Page and sheet images are temporary blob: links, so a saved design needs its own copy of them.
+  const keepable = async json => {
+    if (!sheet) return json;
+    for (const u of new Set(json.match(/blob:[^"]+/g) || [])) {
+      const b = await fetch(u).then(r => r.blob());
+      json = json.split(u).join(await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b) }));
+    }
+    return json;
+  };
+  const overhangs = () => fc.getObjects().some(ob => { const b = ob.getBoundingRect(true); return b.left < -2 || b.top < -2 || b.left + b.width > CW() + 2 || b.top + b.height > CH() + 2 });
+
   function panel() {
     const p = q('#pn'); qa('.fs-rail button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     if (tab === 'text') {
@@ -213,9 +251,9 @@ function build() {
       q('#at').onclick = () => addText('Your Text', { fontFamily: 'Montserrat', fontWeight: '800' });
       STY.forEach(([n, t, pr, c]) => { const d = el(`<div class="fs-card"><span style="${c}">${esc(t)}</span><small>${n}</small></div>`); d.onclick = () => addText(t, pr); q('#st').appendChild(d) });
     } else if (tab === 'uploads') {
-      p.innerHTML = `<button class="fs-add" id="ub">⬆  Upload image</button><input type="file" id="uf" accept="image/*" multiple hidden><p class="fs-note">PNG, JPG, SVG or WEBP. For PDF, AI, EPS or PSD files, use Browse Files on the product page.</p><div class="fs-grid" id="ug"></div>`;
+      p.innerHTML = `<button class="fs-add" id="ub">⬆  Upload image</button><input type="file" id="uf" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" multiple hidden><p class="fs-note">PNG, JPG, JPEG, WEBP or SVG. For PDF or AI files, use Browse Files on the product page.</p><div class="fs-grid" id="ug"></div>`;
       q('#ub').onclick = () => q('#uf').click();
-      q('#uf').onchange = e => { [...e.target.files].forEach(f => { const r = new FileReader(); r.onload = () => { ups.unshift(r.result); if (ups.length > 12) ups.pop(); addImg(r.result); panel() }; r.readAsDataURL(f) }); e.target.value = '' };
+      q('#uf').onchange = e => { [...e.target.files].forEach(f => { if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)) return say(f.name + ' cannot be added. Use a PNG, JPG, JPEG, WEBP or SVG.', 6000); if (sheet) { const u = URL.createObjectURL(f); if (f.type === 'image/svg+xml') vectors.add(u); ups.unshift(u); if (ups.length > 12) ups.pop(); addImg(u); return panel() } const r = new FileReader(); r.onload = () => { ups.unshift(r.result); if (ups.length > 12) ups.pop(); addImg(r.result); panel() }; r.readAsDataURL(f) }); e.target.value = '' };
       ups.forEach(s => { const d = el(`<div class="fs-card"><img src="${s}" alt="Uploaded image"></div>`); d.onclick = () => addImg(s); q('#ug').appendChild(d) });
     } else if (tab === 'elements') {
       p.innerHTML = `<h4>Shapes</h4>${sw(fill, 'fill')}<div class="fs-grid" id="eg"></div>`;
@@ -230,15 +268,21 @@ function build() {
     } else if (tab === 'designs') {
       const list = getD();
       p.innerHTML = `<h4>My Designs</h4><button class="fs-add" id="sv">Save current design</button><p class="fs-note">Saved in this browser only.</p><div class="fs-grid" id="dg"></div>`;
-      q('#sv').onclick = () => {
+      q('#sv').onclick = async () => {
         if (!fc.getObjects().length) return say('Add something to the canvas first.');
-        const mx = Math.max(CW(), CH()), d = { id: Date.now(), name: q('#nm').value || 'Untitled design', w: S.w, h: S.h, json: snap(), thumb: fc.toDataURL({ format: 'png', multiplier: 160 / mx }) };
+        const mx = Math.max(CW(), CH()), d = { id: Date.now(), name: q('#nm').value || 'Untitled design', w: S.w, h: S.h, ppi: PPI, json: await keepable(snap()), thumb: fc.toDataURL({ format: 'png', multiplier: 160 / mx }) };
         fc.discardActiveObject(); if (putD([d].concat(getD())) ) { say('Saved.'); panel() } else say('Browser storage is full. Delete an older design and try again.');
       };
       list.forEach(d => { const c = el(`<div class="fs-card"><img src="${d.thumb}" alt="${esc(d.name)}"><small>${esc(d.name)}</small><button class="fs-btn" style="margin-top:6px;padding:3px 8px;font-size:12px">Delete</button></div>`);
         c.onclick = e => { if (e.target.tagName === 'BUTTON') { putD(getD().filter(x => x.id !== d.id)); return panel() }
           if (fc.getObjects().length && !confirm('Replace what is on the canvas with this design?')) return;
-          S.w = d.w; S.h = d.h; q('#sz').value = d.w + 'x' + d.h; fc.setDimensions({ width: CW(), height: CH() }); q('#nm').value = d.name; restore(d.json); U.push(cur); fit() };
+          const from = d.ppi || 100;
+          if (!sheet) {
+            S.w = d.w; S.h = d.h; PPI = ppiFor(d.w, d.h); const v = d.w + 'x' + d.h;
+            if (![...q('#sz').options].some(x => x.value === v)) q('#sz').add(new Option(`${d.w} × ${d.h} in`, v));
+            q('#sz').value = v; fc.setDimensions({ width: CW(), height: CH() });
+          }
+          const was = cur; q('#nm').value = d.name; restore(rescale(d.json, PPI / from), warn); U.push(was); sync(); fit() };
         q('#dg').appendChild(c) });
       if (!list.length) q('#dg').outerHTML = '<p class="fs-note">No saved designs yet.</p>';
     } else if (tab === 'premade') {
@@ -250,14 +294,17 @@ function build() {
   qa('.fs-rail button').forEach(b => b.onclick = () => { if (mob() && tab === b.dataset.tab && o.classList.contains('sheet')) { o.classList.remove('sheet'); return } tab = b.dataset.tab; o.classList.add('sheet'); panel() });
   q('.fs-wrap').addEventListener('pointerdown', () => o.classList.remove('sheet'));
 
+  const warn = () => { if (sheet && overhangs()) say('Some artwork is outside this ' + S.w + ' × ' + S.h + ' in sheet. Move or resize it, or choose a longer sheet.') };
+
   /* ---- finish ---- */
-  const onKey = e => { if ((e.key === 'Delete' || e.key === 'Backspace') && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName) ) { const a = act(); if (a && !a.isEditing) { fc.remove(a); e.preventDefault() } } };
+  const onKey = e => { if (!exporting && (e.key === 'Delete' || e.key === 'Backspace') && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName) ) { const a = act(); if (a && !a.isEditing) { fc.remove(a); e.preventDefault() } } };
   document.addEventListener('keydown', onKey);
   const close = () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', fit); fc.dispose(); o.remove(); document.body.style.overflow = '' };
   q('#x').onclick = () => { if (U.length && !confirm('Close without using this design?')) return; close() };
   q('#use').onclick = () => {
     fc.discardActiveObject(); fc.renderAll();
     const os = fc.getObjects(); if (!os.length) return say('Add some text, a shape or an image first.');
+    if (sheet) return useSheet();
     let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
     os.forEach(ob => { const b = ob.getBoundingRect(); x1 = Math.min(x1, b.left); y1 = Math.min(y1, b.top); x2 = Math.max(x2, b.left + b.width); y2 = Math.max(y2, b.top + b.height) });
     const pad = 10; x1 = Math.max(0, x1 - pad); y1 = Math.max(0, y1 - pad); x2 = Math.min(CW(), x2 + pad); y2 = Math.min(CH(), y2 + pad);
@@ -295,10 +342,92 @@ function build() {
     }
   };
 
+  /* ---- gang sheet export ---- */
+  // Real pixels per printed inch of an uploaded picture. SVG pictures stay sharp at any size.
+  const picDpi = ob => { const u = ob.type === 'image' && ob.getSrc(); return u && !vectors.has(u) && !u.startsWith('data:image/svg') ? PPI / Math.max(Math.abs(ob.scaleX), Math.abs(ob.scaleY)) : Infinity };
+
+  // Paint one strip of the sheet, k export pixels per canvas pixel, starting at export row y.
+  function paintStrip(ctx, k, y, rows, scratch) {
+    const vp = fc.viewportTransform, W = Math.round(CW() * k);
+    const draw = (ob, c, x0, y0) => {
+      // Skip Fabric's object cache: it is capped at about 2 megapixels, which would blur large text and shapes.
+      ob.shouldCache = () => ob.ownCaching = false;
+      fc.viewportTransform = [k, 0, 0, k, x0, y0];
+      c.setTransform(k, 0, 0, k, x0, y0); c.imageSmoothingQuality = 'high';
+      try { ob.render(c) } finally { delete ob.shouldCache; ob.dirty = true; fc.viewportTransform = vp }
+    };
+    fc.getObjects().forEach(ob => {
+      const s = ob.shadow;
+      if (!s || !ob.needsItsOwnCache()) return draw(ob, ctx, 0, -y);
+      // Outlined text with a shadow: the shadow belongs to the finished letters, so draw those first, then place them.
+      const sc = ob.getObjectScaling(), dx = s.offsetX * k * sc.scaleX, dy = s.offsetY * k * sc.scaleY, b = ob.getBoundingRect(true);
+      if ((b.top + b.height) * k + Math.abs(dy) < y || b.top * k - Math.abs(dy) > y + rows) return;
+      const lx = Math.ceil(Math.max(0, dx)), ly = Math.ceil(Math.max(0, dy));
+      scratch.width = W + Math.ceil(Math.abs(dx)); scratch.height = rows + Math.ceil(Math.abs(dy));
+      ob.shadow = null;
+      try { draw(ob, scratch.getContext('2d', { willReadFrequently: true }), lx, ly - y) } finally { ob.shadow = s }
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.shadowColor = s.color; ctx.shadowOffsetX = dx; ctx.shadowOffsetY = dy;
+      ctx.drawImage(scratch, -lx, -ly); ctx.restore();
+    });
+  }
+
+  // A small picture of the sheet for the product page and cart. The print file can be too large for a browser to open.
+  async function sheetPreview(dpi) {
+    const d = Math.min(dpi, Math.sqrt(6e6 / (S.w * S.h)), 16000 / S.h), c = document.createElement('canvas'), t = document.createElement('canvas');
+    c.width = Math.round(S.w * d); c.height = Math.round(S.h * d);
+    paintStrip(c.getContext('2d', { willReadFrequently: true }), c.width / CW(), 0, c.height, t);
+    const b = await new Promise(ok => c.toBlob(ok, 'image/png')); c.width = c.height = t.width = t.height = 0;
+    if (!b) throw Error('preview');
+    return new File([b], 'artwork-preview.png', { type: 'image/png' });
+  }
+
+  // Export the whole sheet, not just the artwork on it, so positions and the printed size are kept.
+  // Always 300 DPI, except: a sheet made only of low-resolution pictures is not enlarged to look like 300 DPI,
+  // and the customer may agree to a lower figure when the file would pass the upload limit.
+  async function useSheet() {
+    if (overhangs() && !confirm('Some artwork extends past the edge of the sheet and will be cut off. Use this design anyway?')) return;
+    const pics = fc.getObjects().map(picDpi), artDpi = Math.round(Math.min(...pics)), stop = new AbortController(), t = document.createElement('canvas');
+    let dpi = Math.max(1, Math.round(Math.min(300, Math.max(...pics)))), r;
+    const box = el('<div class="fs-prog" role="dialog" aria-modal="true" aria-label="Preparing your gang sheet"><div><b></b><progress max="1" value="0"></progress><p>Keep this page open. Long sheets can take a minute or more.</p><button class="fs-btn">Cancel</button></div></div>');
+    box.querySelector('button').onclick = () => stop.abort();
+    o.appendChild(box); $('.fs', o).inert = true; exporting = true; box.querySelector('button').focus();
+    const mb = n => (n / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB';
+    try {
+      for (;;) {
+        const width = Math.round(S.w * dpi), height = Math.round(S.h * dpi), k = width / CW();
+        box.querySelector('b').textContent = `Preparing your sheet at ${dpi} DPI…`;
+        r = await FineystSheetPng.encode({ width, height, dpi, max: sheet.maxBytes, quit: sheet.maxBytes * Math.max(1, (dpi * .93 / 150) ** 2), signal: stop.signal,
+          paint: (ctx, y, rows) => paintStrip(ctx, k, y, rows, t), progress: v => box.querySelector('progress').value = v });
+        if (!r.visible) return say('Nothing on this sheet would print. Add visible artwork first.');
+        if (r.blob) break;
+        const next = Math.floor(Math.min(dpi - 5, dpi * Math.sqrt(sheet.maxBytes / r.bytes) * .93));
+        if (next < 150) return say(`This sheet is ${r.partial ? 'more than ' : ''}${mb(r.bytes)} at ${dpi} DPI and the upload limit is ${mb(sheet.maxBytes)}. Making it fit would drop it below 150 DPI. Use a shorter sheet, fewer photos or the Online Builder.`, 12000);
+        if (!confirm(`This sheet is ${mb(r.bytes)} at ${dpi} DPI, over the ${mb(sheet.maxBytes)} upload limit.\n\nSave it at about ${next} DPI instead? The print will be less sharp than at ${dpi} DPI.\n\nChoose Cancel to keep editing, for example to move some designs to a second sheet.`)) return;
+        dpi = next;
+      }
+      const file = new File([r.blob], `gang-sheet-${S.w}x${S.h}in-${dpi}dpi-${Date.now()}.png`, { type: 'image/png' });
+      const studio = { json: snap(), w: S.w, h: S.h, ppi: PPI, name: q('#nm').value, dpi, artDpi, preview: await sheetPreview(dpi) };
+      document.dispatchEvent(new CustomEvent('dtf:artwork-edited', { detail: { file, studio } })); close();
+    } catch (e) {
+      if (e.cancelled) say('Export cancelled. Your design is still here.');
+      else if (e.unsupported) say('This browser cannot prepare print files. Update it, or upload a finished PNG or PDF.', 8000);
+      else say('Could not export this sheet. Remove or shrink large images and try again.', 8000);
+    } finally { t.width = t.height = 0; exporting = false; box.remove(); if ($('.fs', o)) $('.fs', o).inert = false }
+  }
+
   /* ---- start: bring in the current artwork if the page already has one ---- */
   const pa = $('[data-canvas-art]');
   panel(); fit(); window.addEventListener('resize', fit);
-  if (pa && pa.src && pa.naturalWidth) addImg(pa.src, im => { busy = true; fc.add(im); busy = false; ctl(im); fc.requestRenderAll(); cur = snap() });
+  if (sheet) {
+    if (sheet.saved) { q('#nm').value = sheet.saved.name; restore(rescale(sheet.saved.json, PPI / sheet.saved.ppi), warn) }
+    else if (sheet.tooLarge) say('Your file is too large to edit here. A design made here will replace it.');
+    else if (sheet.src) { if (sheet.svg) vectors.add(sheet.src); addImg(sheet.src, im => {
+      // The file is a finished sheet: show it at the full sheet width, from the top, in its own proportions.
+      const k = CW() / im.width; im.set({ originX: 'left', originY: 'top', left: 0, top: 0, scaleX: k, scaleY: k });
+      busy = true; fc.add(im); busy = false; ctl(im); fc.requestRenderAll(); cur = snap(); warn();
+    }) }
+  } else if (pa && pa.src && pa.naturalWidth) addImg(pa.src, im => { busy = true; fc.add(im); busy = false; ctl(im); fc.requestRenderAll(); cur = snap() });
 }
 
 window.FineystStudio = { open };

@@ -254,7 +254,7 @@
           "type": "row",
           "settings": {
             "label": "Artwork Upload Recommendations",
-            "body": "<p>For best results, upload a PNG with a transparent background at 300 DPI at the size you want printed. We also accept JPG, WEBP, SVG, single-page PDF and PDF-compatible AI files, up to 20 MB each.</p><p>Stickers can be 0.25 to 22 inches on each side. We keep your artwork's original proportions and never stretch it to fit a size.</p>"
+            "body": "<p>For best results, upload a PNG with a transparent background at 300 DPI at the size you want printed. We also accept JPG, JPEG, WEBP, SVG, single-page PDF and PDF-compatible AI files, up to 20 MB each.</p><p>Stickers can be 0.25 to 22 inches on each side. We keep your artwork's original proportions and never stretch it to fit a size.</p>"
           }
         },
         "d8": {

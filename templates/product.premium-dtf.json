@@ -242,7 +242,7 @@
           "type": "row",
           "settings": {
             "label": "Art Upload Recommendations",
-            "body": "<p>Upload PNG with a transparent background at 300 DPI for best results. We also accept PDF, AI, SVG, TIFF and JPG. Our art team reviews every file free and will flag anything that will not print cleanly.</p>"
+            "body": "<p>Upload PNG with a transparent background at 300 DPI for best results. We also accept JPG, JPEG, WEBP, SVG, single-page PDF and PDF-compatible AI, up to 20 MB. EPS, PSD and TIFF files are not accepted right now, so export those as a PNG or PDF first. Our art team reviews every file free and will flag anything that will not print cleanly.</p>"
           }
         },
         "d8": {
@@ -268,7 +268,8 @@
         "heading": "",
         "body": "<p></p>{{ product.description }}",
         "subheading": "",
-        "subbody": ""
+        "subbody": "",
+        "product_scope": "!premium-dtf-gang-sheets"
       }
     },
     "pdp-comparison": {
@@ -354,7 +355,8 @@
       ],
       "settings": {
         "heading": "Fineyst Delivers Vivid Prints & Higher Profits",
-        "subheading": "Every print you press should boost your bottom line - and with Fineyst, it does. Our vivid DTF gang sheets combine sharper colors, stronger durability, and cleaner detail that sells."
+        "subheading": "Every print you press should boost your bottom line - and with Fineyst, it does. Our vivid DTF gang sheets combine sharper colors, stronger durability, and cleaner detail that sells.",
+        "product_scope": "!premium-dtf-gang-sheets"
       }
     },
     "pdp-pressing": {
@@ -366,14 +368,16 @@
         "cta_link": "/pages/pressing-instructions",
         "static_image": "",
         "static_video": "dtf-video-6.mp4",
-        "media_position": "left"
+        "media_position": "left",
+        "product_scope": "!premium-dtf-gang-sheets"
       }
     },
     "pdp-ugc": {
       "type": "pdp-ugc",
       "settings": {
         "heading": "Fineyst Transfers Customer Feedback",
-        "files": "cr img1.webp,cr img2.webp,cr img3.webp,cr img4.webp,cr img5.webp,cr img6.webp,cr img7.webp"
+        "files": "cr img1.webp,cr img2.webp,cr img3.webp,cr img4.webp,cr img5.webp,cr img6.webp,cr img7.webp",
+        "product_scope": "!premium-dtf-gang-sheets"
       }
     },
     "pdp-related": {
@@ -487,7 +491,8 @@
         "p8"
       ],
       "settings": {
-        "heading": "Shop More Popular Products"
+        "heading": "Shop More Popular Products",
+        "product_scope": "!premium-dtf-gang-sheets"
       }
     },
     "pdp-reviews": {
@@ -568,7 +573,8 @@
         "total_reviews": "22860",
         "breakdown": "21792,752,139,72,106",
         "summary": "",
-        "topics": "quality,colors,look,transfers,design,size,results,service"
+        "topics": "quality,colors,look,transfers,design,size,results,service",
+        "product_scope": "!premium-dtf-gang-sheets"
       }
     },
     "pdp-qa": {
@@ -631,7 +637,8 @@
         "heading": "Questions & Answers",
         "ask_label": "Ask a question",
         "ask_link": "",
-        "brand": "Fineyst Transfers"
+        "brand": "Fineyst Transfers",
+        "product_scope": "!premium-dtf-gang-sheets"
       }
     },
     "partner-banner": {
@@ -641,18 +648,298 @@
         "static_logo": "",
         "static_bg": ""
       }
+    },
+    "gang-details": {
+      "type": "pdp-details",
+      "blocks": {
+        "g1": {
+          "type": "row",
+          "settings": {
+            "label": "Sheet Pricing",
+            "body": "<p>You pay for the sheet size, not for the number of designs on it.</p><ul><li>Choose a length from 1 to 40 feet. The price for that sheet shows next to the size menu.</li><li>Your total is the sheet price multiplied by the quantity.</li><li>Sheets of 10 feet or longer have the lowest prices per foot.</li><li>No setup, per-design or art fees.</li></ul>"
+          }
+        },
+        "g2": {
+          "type": "row",
+          "settings": {
+            "label": "Features",
+            "body": "<ul><li>9-color Fineyst ULTRA printing (CMYK + RGBO + White) on RGB + CMYK sheets</li><li>Your own layout, printed as one 22-inch-wide sheet</li><li>Nine lengths from 1 to 40 feet</li><li>Smooth gradients, sharp details and opaque whites</li><li>For cotton, polyester and blends</li></ul>"
+          }
+        },
+        "g3": {
+          "type": "row",
+          "settings": {
+            "label": "Specialty Film Styles",
+            "body": "<p>Available film styles:</p><ul><li>RGB + CMYK</li><li>Glitter</li><li>Glow in the Dark</li><li>Gold Foil</li><li>Silver Foil</li></ul><p>Each sheet uses one film style, so order a separate sheet for each style.</p>"
+          }
+        },
+        "g4": {
+          "type": "row",
+          "settings": {
+            "label": "Free Reprint Guarantee",
+            "body": "<p>If a print arrives with a defect, we reprint it free. <a href=\"/pages/contact-us\" title=\"Contact us\">Contact us</a> with your order number and photos so we can review it.</p>"
+          }
+        },
+        "g5": {
+          "type": "row",
+          "settings": {
+            "label": "Pressing Instructions",
+            "body": "<p>Cut each design from the sheet before pressing, leaving a small margin around the artwork.</p><ol><li>Cut out the design you need.</li><li>Pre-press the garment for 5 seconds.</li><li>Press at 300-320°F, 10-15 seconds, medium pressure.</li><li>Peel per the card included with your order.</li><li>Finish with a 5 second press using parchment or a Teflon sheet.</li></ol>"
+          }
+        },
+        "g6": {
+          "type": "row",
+          "settings": {
+            "label": "Shipping & Returns",
+            "body": "<p>Eligible gang sheets are printed and shipped within 24 hours. Shipping rates are calculated at checkout. Free local delivery is available on eligible orders of $75 or more within 10 miles of our Timonium, Maryland location.</p><p>Every sheet is made to order, so change-of-mind returns may be limited once production begins. If your sheet arrives with a print defect, contact us so we can review it.</p><p>Read our <a href=\"/pages/shipping-policy\" title=\"Shipping Policy\">Shipping Policy</a> and <a href=\"/pages/refund-policy\" title=\"Refund Policy\">Refund Policy</a>.</p>"
+          }
+        },
+        "g7": {
+          "type": "row",
+          "settings": {
+            "label": "Art Upload Recommendations",
+            "body": "<p>Upload one completed file that is already arranged the way you want it printed. For best results use a PNG at 300 DPI with a transparent background.</p><ul><li>Set the file up 22 inches wide and as long as your sheet. A 2 foot sheet is 22 x 24 inches.</li><li>Accepted files: PNG, JPG, JPEG, WEBP, SVG, single-page PDF and PDF-compatible AI, up to 20 MB.</li><li>EPS, PSD and TIFF files are not accepted right now. Export them as a PNG or single-page PDF first.</li><li>Leave at least 0.25\" between designs so they can be cut apart.</li><li>Keep 0.5\" clear of the sheet edges.</li></ul>"
+          }
+        },
+        "g8": {
+          "type": "row",
+          "settings": {
+            "label": "Names & Numbers",
+            "body": "<p>Arrange every name and number for your team on one sheet, upload it, then cut the pieces apart and press them one at a time. No per-name setup fee.</p><p>Need to create the roster text first? Use the Names &amp; Numbers tool in the <a href=\"/products/build-your-own-gang-sheet\" title=\"DTF Gang Sheet Builder\">DTF Gang Sheet Builder</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8"
+      ],
+      "settings": {
+        "heading": "Product Details",
+        "body": "<p>Already have a finished layout? Upload your completed, print-ready gang sheet and we print it on 22-inch-wide DTF film. Choose a length from 1 to 40 feet, a film style and how many sheets you need.</p><p>When your sheet arrives, cut the designs apart and heat press them onto t-shirts, hoodies, team uniforms and other compatible apparel.</p><p><strong>Upload or build?</strong> Use this page when your sheet is finished. To arrange separate designs online, use the <a href=\"/products/build-your-own-gang-sheet\" title=\"DTF Gang Sheet Builder\">DTF Gang Sheet Builder</a>.</p>",
+        "subheading": "Super Vivid Prints. No Upcharge.",
+        "subbody": "<p>RGB + CMYK gang sheets include 9-color Fineyst ULTRA printing (CMYK + RGBO + White) at no additional cost.</p>",
+        "prefer_theme_content": true,
+        "product_scope": "premium-dtf-gang-sheets"
+      }
+    },
+    "gang-benefits": {
+      "type": "feature-tiles",
+      "blocks": {
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "static_image": "any fab img.webp",
+            "static_video": "",
+            "caption": "Made for Cotton, Polyester & Blends",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "static_image": "color-spec.webp",
+            "static_video": "",
+            "caption": "Expanded Color & Bright Whites",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "static_image": "stretch-duriable.webp",
+            "static_video": "",
+            "caption": "Prints That Move With the Fabric",
+            "link": ""
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "static_image": "spt 1.webp",
+            "static_video": "",
+            "caption": "Sharp Details & Clean Edges",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Fineyst Delivers Vivid Prints & Higher Profits",
+        "subheading": "RGB + CMYK gang sheets print with 9-color Fineyst ULTRA for smooth gradients, crisp detail and opaque whites on light and dark apparel.",
+        "product_scope": "premium-dtf-gang-sheets"
+      }
+    },
+    "gang-pressing": {
+      "type": "media-split",
+      "settings": {
+        "heading": "Cut, Press and Peel",
+        "text": "<p>Cut each design from your gang sheet, press it at 300-320°F for 10-15 seconds with medium pressure, then peel as directed on the card included with your order.</p>",
+        "cta_label": "View DTF Pressing Guide",
+        "cta_link": "/pages/pressing-instructions",
+        "static_image": "",
+        "static_video": "dtf-video-6.mp4",
+        "media_position": "left",
+        "product_scope": "premium-dtf-gang-sheets"
+      }
+    },
+    "gang-related": {
+      "type": "pdp-related",
+      "blocks": {
+        "g1": {
+          "type": "item",
+          "settings": {
+            "handle": "build-your-own-gang-sheet",
+            "static_image": "dtf-gang-sheet.webp",
+            "prefer_static_image": true,
+            "title": "DTF Gang Sheet Builder",
+            "text": "No finished layout yet? Arrange your designs on a sheet online",
+            "price": "Priced by sheet size",
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Build a DTF Gang Sheet"
+          }
+        },
+        "g2": {
+          "type": "item",
+          "settings": {
+            "handle": "dtf-transfers",
+            "static_image": "dtf-transfer-by-size.webp",
+            "title": "DTF Transfers by Size",
+            "text": "Order heat-applied DTF transfers for garments in the size you need",
+            "price": "Priced by size",
+            "ships": "Delivery options at checkout",
+            "cta": "Shop DTF by Size"
+          }
+        },
+        "g3": {
+          "type": "item",
+          "settings": {
+            "handle": "uv-dtf-gang-sheet-builder",
+            "static_image": "uv img4.webp",
+            "prefer_static_image": true,
+            "title": "UV DTF Gang Sheet Builder",
+            "text": "Decorating tumblers or mugs? Build a UV DTF sheet for hard surfaces",
+            "price": "Priced by sheet size",
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Build a UV Sheet"
+          }
+        },
+        "g4": {
+          "type": "item",
+          "settings": {
+            "handle": "uv-dtf-perma-stickers",
+            "static_image": "uv img.jpg",
+            "prefer_static_image": true,
+            "title": "UV DTF Perma Stickers",
+            "text": "Need one design in a set size? Order UV DTF stickers by size and quantity",
+            "price": "Priced by size",
+            "ships": "Delivery options at checkout",
+            "cta": "Shop UV DTF Stickers"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "settings": {
+        "heading": "Shop More Popular Products",
+        "product_scope": "premium-dtf-gang-sheets"
+      }
+    },
+    "gang-qa": {
+      "type": "pdp-qa",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "name": "Yennys",
+            "question": "Can I mix multiple designs on one gang sheet?",
+            "answer": "Yes. Arrange as many designs as fit on one 22-inch-wide layout and upload it as a single print-ready file. To arrange separate images online, use the Online Builder.",
+            "date": "07/23/26"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "name": "Rosemarie",
+            "question": "Do you offer a template to help me lay out my sheet?",
+            "answer": "Set your file up 22 inches wide and as long as the sheet you choose, for example 22 x 24 inches for a 2 foot sheet. If you would rather lay it out online, use the Online Builder.",
+            "date": "07/14/26"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "name": "Charlotte",
+            "question": "What width are the gang sheets?",
+            "answer": "Every gang sheet is 22 inches wide. Choose a length from 1 to 40 feet.",
+            "date": "07/08/26"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "name": "Joycelyn",
+            "question": "Can I order more than 40 feet?",
+            "answer": "40 feet is the longest single sheet. For more, increase the quantity to repeat the same sheet, or add another sheet to your cart for a different layout.",
+            "date": "07/08/26"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "name": "Stacy",
+            "question": "I'm starting a business making tea towels with sarcastic sayings. Is this something you would print?",
+            "answer": "Yes. Arrange your designs on one sheet, choose a length and upload the finished file. You cut the designs apart and heat press them onto your towels.",
+            "date": "06/30/26"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Questions & Answers",
+        "ask_label": "Ask a question",
+        "ask_link": "",
+        "brand": "Fineyst Transfers",
+        "product_scope": "premium-dtf-gang-sheets",
+        "hide_verified": true
+      }
     }
   },
   "order": [
     "main",
     "pdp-details",
+    "gang-details",
     "pdp-comparison",
     "pdp-benefits",
+    "gang-benefits",
     "pdp-pressing",
+    "gang-pressing",
     "pdp-ugc",
     "pdp-related",
+    "gang-related",
     "pdp-reviews",
     "pdp-qa",
+    "gang-qa",
     "partner-banner"
   ]
 }

@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-31T21:55:02.032Z",
+ "results": [
+  {
+   "group": "formats",
+   "test": "premium-dtf-gang-sheets: labels, picker, instructions and messages name the same formats",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "formats",
+   "test": "Quantity stops at 9,999",
+   "status": "PASS",
+   "detail": "Enter 9,999 sheets or fewer, or contact us for a larger order."
+  },
+  {
+   "group": "formats",
+   "test": "uv-dtf-gang-sheet-upload: labels, picker, instructions and messages name the same formats",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+ ],
+ "failedRequests": [
+  "422 http://127.0.0.1:9292/cart/add.js"
+ ]
+}

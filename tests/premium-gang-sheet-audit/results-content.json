@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-31T21:57:37.538Z",
+ "results": [
+  {
+   "group": "content",
+   "test": "Unsupported claims and irrelevant content are gone",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Feature list has four different lines; one width; savings from the size table",
+   "status": "PASS",
+   "detail": "Vibrant, full-color DTF printing | Multiple designs on one 22-inch sheet | Upload your finished, print-ready sheet | Nine lengths from 1 to 40 feet"
+  },
+  {
+   "group": "content",
+   "test": "Approved shipping, returns, pressing and reprint wording",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Eight accordions open and close by mouse and keyboard",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Gallery: gang sheet first, alt text, no hard goods, thumbnails, arrows, keyboard",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Every image and link works",
+   "status": "PASS",
+   "detail": "9 checked"
+  },
+  {
+   "group": "content",
+   "test": "Structured data: no rating, $16.99",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Layout shift while loading",
+   "status": "PASS",
+   "detail": "CLS 0.011"
+  },
+  {
+   "group": "content",
+   "test": "UV sheet upload page (shared template): keeps its own content, and cannot add without artwork",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failedRequests": []
+}

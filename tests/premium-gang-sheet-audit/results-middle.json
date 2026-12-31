@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-31T21:58:49.389Z",
+ "results": [
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 768",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 768",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 430",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 430",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Swipe moves the gallery; vertical swipe does not 430",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 390",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 390",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Swipe moves the gallery; vertical swipe does not 390",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failedRequests": []
+}

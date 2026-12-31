@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-31T21:58:23.117Z",
+ "results": [
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1440",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1440",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1366",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1366",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1280",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1280",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1024",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1024",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "failedRequests": []
+}

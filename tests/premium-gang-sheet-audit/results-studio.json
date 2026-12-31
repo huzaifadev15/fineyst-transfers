@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-31T21:57:37.530Z",
+ "results": [
+  {
+   "group": "studio",
+   "test": "Canvas matches all nine sheets, with film and quantity, inside safe memory",
+   "status": "PASS",
+   "detail": "12in 2200x1200, 24in 2200x2400, 60in 1694x4620, 84in 1430x5460, 120in 1210x6600, 180in 968x7920, 240in 836x9120, 360in 682x11160, 480in 594x12960"
+  },
+  {
+   "group": "studio",
+   "test": "Empty studio design cannot be used or added",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "studio",
+   "test": "Text, elements, uploads, layers, undo, redo",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "studio",
+   "test": "Use Design: whole 22 x 12 in sheet at 300 DPI, uploaded and orderable",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "studio",
+   "test": "Reopening keeps the layers; on a longer sheet they keep their printed size",
+   "status": "PASS",
+   "detail": "6.31 in and 6.30 in wide; 22x60 export 6600x18000"
+  },
+  {
+   "group": "studio",
+   "test": "Design outside a shorter sheet: warned, and asked before anything is cut off",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "studio",
+   "test": "Uploaded sheet opens at full width with its own proportions",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "studio",
+   "test": "Exit asks before losing changes and leaves the uploaded file alone",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "studio",
+   "test": "My Designs: saved sheet reloads after a page refresh",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failedRequests": []
+}

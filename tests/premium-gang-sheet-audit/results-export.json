@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-31T21:57:48.817Z",
+ "results": [
+  {
+   "group": "export",
+   "test": "Strips match a single canvas: no seams, nothing lost, shadows included",
+   "status": "PASS",
+   "detail": "{\"max\":99,\"off\":1600,\"ink\":1955913,\"seam\":14,\"part\":0.000818032294892462,\"shadow\":9}"
+  },
+  {
+   "group": "export",
+   "test": "Low-resolution picture alone: file keeps its real DPI, no enlargement, customer warned",
+   "status": "PASS",
+   "detail": "Low resolution: an image in this design has only about 100 DPI at its printed size, so it may look soft. Make it smaller in the Design Studio or use a larger image."
+  },
+  {
+   "group": "export",
+   "test": "Low-resolution picture beside text: text at 300 DPI, picture still reported",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "export",
+   "test": "SVG stays sharp: 300 DPI file, no warning",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "export",
+   "test": "File over 20 MB: asks before lowering DPI; No keeps the design, Yes saves the stated DPI",
+   "status": "PASS",
+   "detail": "This sheet is 32.3 MB at 300 DPI, over the 20 MB upload limit.  Save it at about 219 DPI instead? The print will be less sharp than at 300 DPI.  Choose Cancel to keep editing, for example to move some designs to a second sheet."
+  },
+  {
+   "group": "export",
+   "test": "Would fall below 150 DPI: refused with a way forward, nothing uploaded",
+   "status": "PASS",
+   "detail": "This sheet is more than 71.5 MB at 300 DPI and the upload limit is 20 MB. Making it fit would drop it below 150 DPI. Use a shorter sheet, fewer photos or the Online Builder."
+  },
+  {
+   "group": "export",
+   "test": "Progress shown; Cancel and blocked keys keep the design; then it can be exported",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "export",
+   "test": "Studio takes only the listed picture formats",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+ ],
+ "failedRequests": []
+}

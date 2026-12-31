@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-31T21:55:02.034Z",
+ "results": [
+  {
+   "group": "uploads",
+   "test": "Accepted: a.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.jpg",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.jpeg",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.webp",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.svg",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.pdf",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.ai",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: UPPER CASE.PNG",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+ ],
+ "failedRequests": [
+  "422 http://127.0.0.1:9292/cart/add.js"
+ ]
+}

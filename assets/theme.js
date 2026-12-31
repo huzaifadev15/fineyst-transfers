@@ -1136,38 +1136,7 @@ document.addEventListener('click', function (e) {
         urls.push(input.value);
       }
     });
-    if (urls.length) return Promise.resolve(urls);
-
-    var preview = document.querySelector('.main-product-premium-dtf [data-gang-preview-img]');
-    var fileInput = document.querySelector('.main-product-premium-dtf [data-upload-input]');
-    var file = fileInput && fileInput.files && fileInput.files[0];
-    if (preview && preview.src && /^(blob:|data:)/.test(preview.src)) {
-      return fetch(preview.src)
-        .then(function (response) {
-          if (!response.ok) throw new Error('Could not read the artwork preview.');
-          return response.blob();
-        })
-        .then(function (blob) { return uploadArtwork(blob, file ? file.name : 'artwork.png'); });
-    }
-    if (file) return uploadArtwork(file, file.name);
-    return Promise.resolve([]);
-  }
-
-  function uploadArtwork(file, name) {
-    if (file.size > 20 * 1024 * 1024) {
-      return Promise.reject(new Error('Artwork files must be 20MB or smaller.'));
-    }
-    var formData = new FormData();
-    formData.append('file', file, name);
-    return fetch('/apps/gang-sheet-builder/upload', { method: 'POST', body: formData })
-      .then(function (response) {
-        return response.json().catch(function () { return {}; }).then(function (data) {
-          if (!response.ok || !data.url) {
-            throw new Error(data.error || 'Artwork upload failed (' + response.status + ').');
-          }
-          return [data.url];
-        });
-      });
+    return Promise.resolve(urls);
   }
 
   function readTierSchedule() {
@@ -1217,7 +1186,7 @@ document.addEventListener('click', function (e) {
         size: width.toFixed(2) + '" x ' + height.toFixed(2) + '"',
         sheetFt: Math.ceil(Math.max(width, height) / 12),
         film: film,
-        imageCount: artworkUrls.length || 1,
+        imageCount: artworkUrls.length,
         artworkUrls: artworkUrls,
         preCut: preCut && preCut.checked ? preCut.value : ''
       });
@@ -1225,7 +1194,7 @@ document.addEventListener('click', function (e) {
     return items;
   }
 
-  function gangSheetLineItems(btn, artworkUrls) {
+  function gangSheetLineItems(btn, artworkUrls, previewUrl) {
     var form = document.querySelector('.main-product-premium-dtf [data-gang-form]');
     var row = form && form.querySelector('[data-size-row]');
     if (!row) return null;
@@ -1233,11 +1202,11 @@ document.addEventListener('click', function (e) {
     var option = select && select.options[select.selectedIndex];
     var variantInput = form.querySelector('[data-gang-variant-input]');
     var variantId = parseVariantId((option && option.dataset.variantId) || (variantInput && variantInput.value));
-    var price = parseMoney(row.querySelector('[data-gang-size-price]').textContent);
-    var quantity = parseInt(row.querySelector('[data-gang-size-qty]').value, 10) || 0;
-    if (!variantId || !price || quantity < 1) {
-      throw new Error('Select a sheet size and quantity before adding it to your cart.');
-    }
+    var price = parseMoney(option && option.dataset.price);
+    var quantity = form.gangQty();
+    if (quantity.error) throw new Error(quantity.error);
+    if (!variantId || !price) throw new Error('Select a sheet size before adding it to your cart.');
+    if (!artworkUrls.length) throw new Error('Upload your completed gang sheet before adding it to your cart.');
     var filmButton = form.querySelector('[data-gang-film].is-active');
     var filmName = filmButton && filmButton.querySelector('.gang-film-name');
     var film = filmName ? filmName.textContent.trim() : 'DTF';
@@ -1245,7 +1214,7 @@ document.addEventListener('click', function (e) {
 
     return [{
       variantId: variantId,
-      quantity: quantity,
+      quantity: quantity.value,
       customPrice: true,
       unitPrice: price,
       baseUnitPrice: price,
@@ -1256,8 +1225,9 @@ document.addEventListener('click', function (e) {
       sheetLength: size,
       sheetFt: size.match(/[\d.]+/) ? parseFloat(size.match(/[\d.]+/)[0]) : 0,
       film: film,
-      imageCount: artworkUrls.length || 1,
-      artworkUrls: artworkUrls
+      imageCount: artworkUrls.length,
+      artworkUrls: artworkUrls,
+      previewUrl: previewUrl
     }];
   }
 
@@ -1341,6 +1311,37 @@ document.addEventListener('click', function (e) {
       }
       return;
     }
+
+    var gang = btn.closest('.main-product-premium-dtf');
+    if (gang) {
+      // The page order state decides. A sheet without finished artwork or with a bad quantity never reaches the cart.
+      var order = gang.gangOrder;
+      if (!order) {
+        window.FineystCartDrawer.showError('The upload form did not load. Please refresh the page and try again.');
+        return;
+      }
+      if (order.isBusy()) return;
+      var problem = order.problem();
+      if (problem) { order.report(problem); return; }
+      try {
+        var artwork = order.artwork();
+        var sheet = cartItemsFor(gangSheetLineItems(btn, artwork.urls, artwork.previewUrl), []);
+        order.setBusy(true);
+        btn.disabled = true;
+        btn.textContent = 'ADDING TO CART\u2026';
+        window.FineystCartDrawer.addItems(sheet)
+          .then(function () { order.say('Added to your cart.'); }, function (error) { order.report(error.message); })
+          .finally(function () {
+            order.setBusy(false);
+            btn.disabled = false;
+            btn.textContent = 'ADD TO CART';
+          });
+      } catch (error) {
+        order.report(error.message);
+      }
+      return;
+    }
+
     addingToCart = true;
     btn.disabled = true;
     btn.textContent = 'ADDING TO CART\u2026';
@@ -1351,7 +1352,6 @@ document.addEventListener('click', function (e) {
         btn.textContent = 'ADDING TO CART\u2026';
         artworkUrls = urls;
         var lines = sizeLineItems(btn, artworkUrls);
-        if (!lines) lines = gangSheetLineItems(btn, artworkUrls);
         var apparel = false;
         if (!lines) {
           lines = apparelLineItems();

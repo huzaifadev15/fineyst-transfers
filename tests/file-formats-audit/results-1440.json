@@ -1,0 +1,272 @@
+[
+ {
+  "width": 1440,
+  "test": "Homepage: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "0 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "FAQs: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "0 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "FAQs: answer names every accepted format",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "1 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: instructions list the same formats",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: accepts PNG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: accepts JPG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: accepts JPEG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: accepts WEBP",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: accepts SVG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: accepts PDF",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: accepts AI",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: refuses EPS",
+  "status": "PASS",
+  "detail": "1. art.epsEPS files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: refuses PSD",
+  "status": "PASS",
+  "detail": "1. art.psdPSD files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: refuses TIF",
+  "status": "PASS",
+  "detail": "1. art.tifTIF files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: refuses TIFF",
+  "status": "PASS",
+  "detail": "1. art.tiffTIFF files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: refuses GIF",
+  "status": "PASS",
+  "detail": "1. art.gifThis file type is not supported. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "DTF by Size: Design Studio refuses TIFF and takes PNG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "1 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: instructions list the same formats",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: accepts PNG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: accepts JPG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: accepts JPEG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: accepts WEBP",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: accepts SVG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: accepts PDF",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: accepts AI",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: refuses EPS",
+  "status": "PASS",
+  "detail": "1. art.epsEPS files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: refuses PSD",
+  "status": "PASS",
+  "detail": "1. art.psdPSD files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: refuses TIF",
+  "status": "PASS",
+  "detail": "1. art.tifTIF files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: refuses TIFF",
+  "status": "PASS",
+  "detail": "1. art.tiffTIFF files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: refuses GIF",
+  "status": "PASS",
+  "detail": "1. art.gifThis file type is not supported. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.Replace×"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Perma Stickers: Design Studio refuses TIFF and takes PNG",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "DTF Gang Sheet Upload: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "1 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Gang Sheet Upload: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "1 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "DTF Gang Sheet Builder: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "0 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "UV DTF Gang Sheet Builder: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "0 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "Apparel: lat-3536: wording, badges and picker agree",
+  "status": "PASS",
+  "detail": "1 picker(s)"
+ },
+ {
+  "width": 1440,
+  "test": "Apparel: lat-3536: refuses EPS and stays on the page",
+  "status": "PASS",
+  "detail": "EPS files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+ },
+ {
+  "width": 1440,
+  "test": "Apparel: lat-3536: refuses PSD and stays on the page",
+  "status": "PASS",
+  "detail": "PSD files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+ },
+ {
+  "width": 1440,
+  "test": "Apparel: lat-3536: refuses TIF and stays on the page",
+  "status": "PASS",
+  "detail": "TIF files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+ },
+ {
+  "width": 1440,
+  "test": "Apparel: lat-3536: refuses TIFF and stays on the page",
+  "status": "PASS",
+  "detail": "TIFF files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+ },
+ {
+  "width": 1440,
+  "test": "Apparel: lat-3536: refuses GIF and stays on the page",
+  "status": "PASS",
+  "detail": "This file type is not supported. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI."
+ },
+ {
+  "width": 1440,
+  "test": "Apparel: lat-3536: PNG is handed to DTF by Size and uploads there",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "width": 1440,
+  "test": "No script errors",
+  "status": "PASS",
+  "detail": ""
+ }
+]

@@ -586,11 +586,24 @@
     if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
   }
 
+  // Sheets from the gang sheet upload pages carry this pricing key. Sheets from the builder app do not.
+  function gangUploadProblem(p, quantity) {
+    if (!/\|gang-sheet$/.test(p['_Fineyst pricing key'] || '')) return '';
+    var hasArtwork = artworkPropertyKeys(p).some(function (key) {
+      try { return new URL(p[key]).protocol === 'https:'; }
+      catch (error) { return false; }
+    });
+    return hasArtwork && Number.isSafeInteger(quantity) && quantity > 0 && Number(p['_Fineyst unit price']) > 0
+      ? '' : 'A gang sheet is missing its artwork or has an invalid quantity. Remove it and upload your sheet again.';
+  }
+
   function itemProperties(item) {
     var p = properties(item);
     var custom = customUnitCents(item);
     var qty = Number(item.quantity || 0);
     var dtfTransfer = p['_Fineyst print id'] || isBySizeProduct(item);
+    var gangProblem = gangUploadProblem(p, qty);
+    if (gangProblem) throw new Error(gangProblem);
     if (dtfTransfer) {
       var dims = String(p.Size || '').match(/^([\d.]+)"?\s*[x×]\s*([\d.]+)"?$/i);
       if (!dims || !dims.slice(1).every(function (v) {
@@ -632,7 +645,7 @@
       line.sheetFt = p['_Fineyst sheet ft'] || p['Sheet Length'];
     }
     if (p.Film || p['_Fineyst film']) line.film = p['_Fineyst film'] || p.Film;
-    if (p['_Fineyst image count']) line.imageCount = Number(p['_Fineyst image count']) || 1;
+    if (p['_Fineyst image count']) line.imageCount = Number(p['_Fineyst image count']) || artworkUrls.length;
     if (artworkUrls.length) {
       line.artworkUrl = artworkUrls[0];
       line.artworkUrls = artworkUrls;
@@ -653,6 +666,12 @@
 
   function addItems(items) {
     if (!items.length) return Promise.reject(new Error('Please select at least one item.'));
+    var problem = '';
+    items.forEach(function (item) {
+      if (!Number.isSafeInteger(item.quantity) || item.quantity < 1) problem = 'Enter a whole number of 1 or more for the quantity.';
+      problem = problem || gangUploadProblem(item.properties || {}, item.quantity);
+    });
+    if (problem) return Promise.reject(new Error(problem));
     return fetch(cartUrl('cart/add.js'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

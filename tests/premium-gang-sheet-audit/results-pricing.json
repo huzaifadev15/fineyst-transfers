@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-31T21:57:37.541Z",
+ "results": [
+  {
+   "group": "pricing",
+   "test": "45 film and size combinations x 12 quantities: price, total and cart line",
+   "status": "PASS",
+   "detail": "540 orders"
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failedRequests": []
+}
