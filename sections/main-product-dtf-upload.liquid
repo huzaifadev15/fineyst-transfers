@@ -206,7 +206,7 @@
         thumbnails rather than inside the carousel.
       {%- endcomment -%}
       {%- assign image_count = product.images.size -%}
-      {%- assign custom_gallery_assets = 'uv img.jpg|t2.webp|dtf upload 1.webp|dtf upload 2.webp' | split: '|' -%}
+      {%- assign custom_gallery_assets = 't3.webp|t2.webp|dtf upload 1.webp|dtf upload 2.webp' | split: '|' -%}
       {%- assign use_custom_gallery = false -%}
       {%- if product.handle == 'build-your-own-gang-sheet' -%}
         {%- assign use_custom_gallery = true -%}
@@ -357,10 +357,18 @@
       <div class="pdp-strip">
         <a class="pdp-strip-link" href="{{ section.settings.volume_link | default: '#size-select' }}">{{ section.settings.volume_text }}</a>
         <span class="pdp-strip-sep"></span>
+        {%- comment -%} The countdown shows a delivery date nobody has confirmed. This product states the approved shipping policy instead. {%- endcomment -%}
+        {%- if product.handle == 'build-your-own-gang-sheet' -%}
+        <span class="pdp-strip-item pdp-delivery">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
+          Eligible gang sheets ship within 24 hours
+        </span>
+        {%- else -%}
         <span class="pdp-strip-item pdp-delivery" data-delivery data-cutoff-hour="{{ section.settings.cutoff_hour }}">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
           Fastest Delivery <strong data-delivery-date>—</strong> order in <strong data-delivery-countdown>—</strong>
         </span>
+        {%- endif -%}
         <span class="pdp-strip-sep"></span>
         <span class="pdp-strip-item">No Minimums, Setup or Art Fees</span>
       </div>
@@ -453,6 +461,7 @@
           {{ section.settings.builder_cta }}
         </a>
 
+        {%- comment -%} Rewards text is typed in the theme editor, not calculated. Leave the cashback note blank unless the rewards provider supplies a verified amount. {%- endcomment -%}
         {% if section.settings.rewards_cashback != blank %}
           <div class="gang-rewards">
             <div class="gang-rewards-inner">
@@ -580,6 +589,8 @@
     const ft = feetOf(size);
     if (Number.isSafeInteger(sheetQty) && sheetQty > 0) url.searchParams.set('qty',sheetQty);
     if (ft) url.searchParams.set('ft', ft);
+    /* Standard RGB + CMYK has no film value: the builder opens on DTF without one. */
+    if (film && film.dataset.filmId) url.searchParams.set('film', film.dataset.filmId);
     if (price) url.searchParams.set('price', price);
     if (size.dataset.variantId) url.searchParams.set('variant', size.dataset.variantId);
     if (sizeTable.length) url.searchParams.set('sizes', JSON.stringify(sizeTable));
@@ -683,7 +694,7 @@
     { "type": "header", "content": "Fineyst Rewards" },
     { "type": "text", "id": "rewards_label", "label": "Rewards label", "default": "FINEYST REWARDS CASHBACK" },
     { "type": "text", "id": "rewards_pct", "label": "Max cashback %", "default": "10" },
-    { "type": "text", "id": "rewards_cashback", "label": "Cashback note", "default": "Earn up to $2.00 back on this item" },
+    { "type": "text", "id": "rewards_cashback", "label": "Cashback note", "info": "Leave blank to hide the rewards box. The amount is not calculated from the sheet price." },
     { "type": "url", "id": "rewards_link", "label": "Rewards learn more link" },
 
     { "type": "header", "content": "Buy now, pay later" },
@@ -711,7 +722,7 @@
       "name": "Film Style",
       "settings": [
         { "type": "text", "id": "label", "label": "Film name", "default": "Fineyst ULTRA" },
-        { "type": "text", "id": "option_value", "label": "Option value (matches product variant)", "default": "Fineyst ULTRA" },
+        { "type": "text", "id": "option_value", "label": "Builder film value", "info": "Sent to the gang sheet builder: glitter, glow-in-dark, gold-foil or silver-foil. Leave blank for standard DTF." },
         { "type": "text", "id": "swatch_css", "label": "Swatch CSS (color, gradient, etc.)", "default": "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)" },
         { "type": "text", "id": "badge", "label": "Badge text (optional, e.g. FREE UPGRADE)" }
       ]
@@ -730,7 +741,7 @@
         { "type": "sheet_size", "settings": { "label": "20 Feet", "price": "$129.99", "discount_pct": "62" } },
         { "type": "sheet_size", "settings": { "label": "30 Feet", "price": "$179.99", "discount_pct": "65" } },
         { "type": "sheet_size", "settings": { "label": "40 Feet", "price": "$210.99", "discount_pct": "68" } },
-        { "type": "film_style", "settings": { "label": "Fineyst ULTRA",   "option_value": "RGB + CMYK",        "swatch_css": "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)", "badge": "FREE UPGRADE" } },
+        { "type": "film_style", "settings": { "label": "Fineyst ULTRA",   "swatch_css": "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)", "badge": "FREE UPGRADE" } },
         { "type": "film_style", "settings": { "label": "Glitter",         "option_value": "glitter",         "swatch_css": "radial-gradient(circle, #fffde7 30%, #f5c518 100%)", "badge": "" } },
         { "type": "film_style", "settings": { "label": "Glow in the Dark","option_value": "glow-in-dark",   "swatch_css": "#8bc34a", "badge": "" } },
         { "type": "film_style", "settings": { "label": "Gold Foil",       "option_value": "gold-foil",       "swatch_css": "linear-gradient(135deg,#c9a84c,#f5e07a,#c9a84c)", "badge": "" } },

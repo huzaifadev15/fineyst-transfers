@@ -29,6 +29,9 @@
 
 {%- liquid
   assign dj = product.metafields.custom.details_json.value
+  if section.settings.prefer_theme_content
+    assign dj = nil
+  endif
   assign dj_rows = nil
 
   if dj != blank
@@ -71,7 +74,7 @@
       Other products: preserve existing priority.
     endcomment
 
-    if product.description != blank
+    if product.description != blank and section.settings.prefer_theme_content != true
       assign d_body = product.description
     endif
 
@@ -82,7 +85,7 @@
     if dj.subheading != blank or dj.subbody != blank
       assign d_subheading = dj.subheading
       assign d_subbody = dj.subbody
-    elsif product.description != blank and dj.body == blank
+    elsif product.description != blank and dj.body == blank and section.settings.prefer_theme_content != true
       assign d_subheading = blank
       assign d_subbody = blank
     endif
@@ -90,7 +93,7 @@
 -%}
 
 
-<section class="pdp-details{% if product.handle == 'uv-dtf-perma-stickers' %} pdp-details--uv{% endif %}">
+<section class="pdp-details{% if product.handle == 'uv-dtf-perma-stickers' %} pdp-details--uv{% elsif product.handle == 'build-your-own-gang-sheet' %} pdp-details--gang{% endif %}">
   <div class="pdp-details-inner">
 
     <div class="pdp-details-copy">
@@ -145,6 +148,7 @@
   "name": "PDP Product Details",
   "settings": [
     { "type": "paragraph", "content": "Left column comes from the product description. Right column comes from the product metafield custom.details_json. The settings and blocks below are only used as a fallback when those are empty." },
+    { "type": "checkbox", "id": "prefer_theme_content", "label": "Always use the text below", "info": "Ignores the product description and custom.details_json.", "default": false },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Product Details" },
     { "type": "richtext", "id": "body", "label": "Body (fallback)", "default": "<p>Experience professional-grade DTF printing made effortless with Fineyst Transfers. Every transfer is produced using our Fineyst ULTRA DTF process, featuring an expanded CMYK + RGBO + White ink system that delivers dramatically brighter colors, smoother gradients, and sharper detail - at no extra cost. From vibrant colors and clean whites to fine lines and complex gradients, our high-quality DTF transfers give shops, brands, and creators the freedom to print virtually any design on any garment with consistently standout results.</p>" },
     { "type": "text", "id": "subheading", "label": "Sub heading (fallback)", "default": "Super Vivid Prints. No Upcharge." },
