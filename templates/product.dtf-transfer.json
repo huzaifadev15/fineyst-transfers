@@ -265,7 +265,7 @@
           "type": "row",
           "settings": {
             "label": "Art Upload Recommendations",
-            "body": "<p>For the best print quality, upload high-resolution artwork with a transparent background.</p><ul><li><strong>Recommended format:</strong> PNG at 300 DPI at final print size.</li><li><strong>Accepted formats:</strong> PNG, PDF, AI, SVG, TIFF, and JPG.</li><li><strong>Fine details:</strong> Keep small text and thin lines large enough to reproduce clearly.</li><li><strong>Transparent artwork:</strong> Avoid unwanted backgrounds and poorly rendered transparent effects.</li></ul><p>Our artwork review process helps identify potential print-quality issues before production</p>"
+            "body": "<p>For the best print quality, upload high-resolution artwork with a transparent background.</p><ul><li><strong>Recommended format:</strong> PNG at 300 DPI at final print size.</li><li><strong>Accepted formats:</strong> PNG, JPG, JPEG, WEBP, SVG, single-page PDF and PDF-compatible AI, up to 20 MB each.</li><li><strong>Fine details:</strong> Keep small text and thin lines large enough to reproduce clearly.</li><li><strong>Transparent artwork:</strong> Avoid unwanted backgrounds and poorly rendered transparent effects.</li></ul><p>Our artwork review process helps identify potential print-quality issues before production</p>"
           }
         },
         "d8": {

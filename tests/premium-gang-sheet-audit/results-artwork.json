@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-31T21:55:02.035Z",
+ "results": [
+  {
+   "group": "artwork",
+   "test": "Transparent PNG keeps its transparency in the preview; error clears",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "artwork",
+   "test": "Replace: new file is used; a bad replacement keeps the first",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "artwork",
+   "test": "Size warning follows the selected sheet",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "artwork",
+   "test": "Low resolution warning; none at 150 DPI or for vector files",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "artwork",
+   "test": "40 foot sheet: preview scrolls, page stays compact",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "artwork",
+   "test": "Very large sheet is accepted without decoding it",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "artwork",
+   "test": "Drag and drop: upload, replace, several files refused",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "artwork",
+   "test": "Browse Files opens the picker with matching formats, by mouse and keyboard",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+ ],
+ "failedRequests": [
+  "422 http://127.0.0.1:9292/cart/add.js"
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "test": "Loads: / 1440",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Design Studio on DTF Transfers by Size keeps its canvas list, scale and trimmed export",
+  "status": "PASS",
+  "detail": "1143 1143 false studio-design-1798754142118.png"
+ },
+ {
+  "test": "Loads: / 390",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Loads: /cart 1440",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Loads: /cart 390",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "Blank apparel still adds real sizes, with no artwork needed",
+  "status": "PASS",
+  "detail": "[{\"id\":44528227745891,\"quantity\":2,\"properties\":{}}]"
+ }
+]

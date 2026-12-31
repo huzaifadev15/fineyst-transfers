@@ -1,0 +1,22 @@
+{%- comment -%}
+  Outputs "yes" when a section should show for the current product. Several products share one template, so a
+  section can be limited with its "Only for product" setting:
+    blank                    every product
+    premium-dtf-gang-sheets  only that product
+    !premium-dtf-gang-sheets every product except that one
+
+  Usage: {%- capture in_scope -%}{% render 'product-scope', scope: section.settings.product_scope, handle: product.handle %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign scope_handle = scope | default: '' | strip | remove_first: '!'
+  assign scope_first = scope | default: '' | strip | slice: 0, 1
+  if scope_handle == blank
+    echo 'yes'
+  elsif scope_first == '!'
+    if handle != scope_handle
+      echo 'yes'
+    endif
+  elsif handle == scope_handle
+    echo 'yes'
+  endif
+-%}

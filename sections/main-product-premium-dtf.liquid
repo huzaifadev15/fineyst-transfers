@@ -22,11 +22,11 @@
     color: var(--color-text, #111);
     margin-bottom: 10px;
   }
-  .gang-preview { padding: 8px 4px 4px; }
+  .gang-preview { position: relative; padding: 8px 4px 4px; }
   .gang-preview-stage {
     position: relative;
     margin: 30px auto 10px;
-    padding: 0 30px 20px;
+    padding: 0 30px;
     max-width: 420px;
   }
   .gang-preview-delete {
@@ -46,16 +46,38 @@
     cursor: pointer;
     transition: background 0.15s;
   }
+  /* A 40 foot sheet is 20 times taller than it is wide, so long artwork scrolls inside the preview. */
+  .gang-preview-view { max-height: 480px; overflow: auto; }
+  .main-product-premium-dtf [hidden] { display: none !important; }
   .gang-preview-img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 2px;
+    background: repeating-conic-gradient(#eceff1 0 25%, #fff 0 50%) 0 0 / 16px 16px;
   }
+  .gang-file { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 12px; border: 1px solid var(--color-border, #e5e7eb); border-radius: 8px; font-size: 13px; }
+  .gang-file-name { flex: 1 1 140px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .gang-file-state { color: #475467; }
+  .gang-file-state[data-state="ready"] { color: #15803d; font-weight: 600; }
+  .gang-file-state[data-state="failed"] { color: #b42318; font-weight: 600; }
+  .gang-file button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--color-border, #d1d5db); border-radius: 8px; background: #fff; color: var(--color-text, #111); font: inherit; font-weight: 600; cursor: pointer; }
+  .gang-file button:hover { border-color: var(--color-accent, #12A150); }
+  .upload-card.is-busy .gang-file button, .upload-card.is-busy .gang-preview-delete { opacity: .5; pointer-events: none; }
+  .upload-card.is-dragover .gang-preview { outline: 2px dashed #12A150; border-radius: 12px; }
+  .gang-msg { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: #f0f9f3; color: #0B3D2E; font-size: 13px; line-height: 1.45; }
+  .gang-msg.is-error { background: #fef3f2; color: #b42318; }
+  .gang-msg.is-warning { background: #fffaeb; color: #93370d; list-style: none; }
+  .gang-msg li + li { margin-top: 6px; }
+  .upload-dropzone.is-required { border-color: #b42318; }
+  .gang-qty-error { margin: 10px 0 0; color: #b42318; font-size: 13px; }
+  .gang-size-cell input[aria-invalid="true"] { border-color: #b42318; }
+  .gang-size-total-cell { overflow-wrap: anywhere; }
+  .gang-size-mlabel { display: none; }
   .gang-preview-rail {
     position: absolute;
     top: 0;
-    bottom: 20px;
+    bottom: 0;
     width: 8px;
     border-left: 2px dashed #B6F000;
     border-right: 2px dashed #B6F000;
@@ -89,7 +111,7 @@
   .gang-preview-dim--w span { background: #fff; padding: 0 6px; margin-top: -8px; }
   .gang-preview-dim--h {
     top: 0;
-    bottom: 20px;
+    bottom: 0;
     left: -6px;
     flex-direction: column;
     justify-content: center;
@@ -181,6 +203,15 @@
   @media (max-width: 749px) {
     .gang-size-row { grid-template-columns: repeat(2, 1fr); row-gap: 8px; }
     .gang-size-row--head { display: none; }
+    .gang-size-row { align-items: end; }
+    .gang-size-cell { flex-wrap: wrap; }
+    .gang-size-mlabel { display: block; flex: 0 0 100%; color: var(--color-text-muted, #6b7280); font-size: 12px; font-weight: 600; }
+    .gang-size-width { flex-wrap: wrap; }
+    .gang-film-btn { min-height: 44px; }
+    .gang-size-cell select, .gang-size-cell input[type="number"], .gang-size-width { min-height: 44px; }
+    /* 16px stops iPhones zooming in when a field is focused. */
+    .gang-size-cell select, .gang-size-cell input[type="number"] { font-size: 16px; }
+    .gang-size-help a { display: inline-block; padding: 6px 0; }
   }
 
   .gang-films {
@@ -241,14 +272,37 @@
   if product.metafields.reviews.rating_count != blank
     assign has_product_reviews = true
   endif
+
+  comment
+    This template also serves other gang sheet products, so approved wording for the DTF upload page is limited to its handle.
+  endcomment
+  assign is_dtf_upload = false
+  if product.handle == 'premium-dtf-gang-sheets'
+    assign is_dtf_upload = true
+    assign rating_count = product.metafields.reviews.rating_count
+  endif
+
+  assign max_discount = 0
+  assign first_film_id = ''
+  for block in section.blocks
+    if block.type == 'sheet_size'
+      assign block_discount = block.settings.discount_pct | plus: 0
+      if block_discount > max_discount
+        assign max_discount = block_discount
+      endif
+    elsif block.type == 'film_style' and first_film_id == '' and is_dtf_upload
+      assign first_film_id = block.id
+    endif
+  endfor
+  assign builder_base = section.settings.builder_url | default: '/apps/gang-sheet-builder'
 -%}
 
-<section class="main-product main-product-premium-dtf pdp" data-sheet-width="{{ section.settings.sheet_width }}">
+<section class="main-product main-product-premium-dtf pdp{% if is_dtf_upload %} pdp--gang-upload{% endif %}" data-sheet-width="{{ section.settings.sheet_width }}">
   <div class="container pdp-inner">
 
     <div class="pdp-media">
       {%- assign image_count = product.images.size -%}
-      {%- assign custom_gallery_assets = 'dtf images 1.webp|dtf images 2.webp|dtf image 3.webp|dtf image 4.webp|upload dtf.webp|t3.webp' | split: '|' -%}
+      {%- assign custom_gallery_assets = 't3.webp|t1.webp|dtf image 4.webp|dtf images 2.webp|upload dtf.webp' | split: '|' -%}
       {%- assign use_custom_gallery = false -%}
       {%- if product.handle == 'premium-dtf-gang-sheets' -%}
         {%- assign use_custom_gallery = true -%}
@@ -460,32 +514,40 @@
       <ul class="pdp-features pdp-features--grid">
         <li>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3l3 2 3-2 5 3-2 4-2-1v12H8V9L6 10 4 6z"/></svg>
-          <span>{{ product.metafields.custom.feature_1.value | default: section.settings.feature_1 | escape }}</span>
+          <span>{% if is_dtf_upload %}Vibrant, full-color DTF printing{% else %}{{ product.metafields.custom.feature_1.value | default: section.settings.feature_1 | escape }}{% endif %}</span>
         </li>
         <li>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-          <span>{{ product.metafields.custom.feature_2.value | default: section.settings.feature_2 | escape }}</span>
+          <span>{% if is_dtf_upload %}Multiple designs on one 22-inch sheet{% else %}{{ product.metafields.custom.feature_2.value | default: section.settings.feature_2 | escape }}{% endif %}</span>
         </li>
         <li>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6.5h2"/></svg>
-          <span>{{ product.metafields.custom.feature_3.value | default: section.settings.feature_3 | escape }}</span>
+          <span>{% if is_dtf_upload %}Upload your finished, print-ready sheet{% else %}{{ product.metafields.custom.feature_3.value | default: section.settings.feature_3 | escape }}{% endif %}</span>
         </li>
         <li>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
-          <span>{{ product.metafields.custom.feature_4.value | default: section.settings.feature_4 | escape }}</span>
+          <span>{% if is_dtf_upload %}Nine lengths from 1 to 40 feet{% else %}{{ product.metafields.custom.feature_4.value | default: section.settings.feature_4 | escape }}{% endif %}</span>
         </li>
       </ul>
 
       <div class="pdp-strip">
-        <a class="pdp-strip-link" href="{{ section.settings.volume_link | default: '#size-select' }}">{{ section.settings.volume_text }}</a>
+        <a class="pdp-strip-link" href="{{ section.settings.volume_link | default: '#size-select' }}">{% if is_dtf_upload and max_discount > 0 %}Save Up To {{ max_discount }}% on Longer Sheets{% else %}{{ section.settings.volume_text }}{% endif %}</a>
+        {%- comment -%} The countdown shows a delivery date nobody has confirmed. This product states the approved shipping policy instead. {%- endcomment -%}
+        {%- if is_dtf_upload -%}
+        <span class="pdp-strip-item pdp-delivery">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
+          Eligible gang sheets ship within 24 hours
+        </span>
+        {%- else -%}
         <span class="pdp-strip-item pdp-delivery" data-delivery data-cutoff-hour="{{ section.settings.cutoff_hour }}">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
           Fastest Delivery <strong data-delivery-date>—</strong> order in <strong data-delivery-countdown>—</strong>
         </span>
+        {%- endif -%}
         <span class="pdp-strip-item">No Minimums, Setup or Art Fees</span>
       </div>
 
-      <div class="upload-card">
+      <div class="upload-card" id="upload-artwork" data-gang-upload>
         <div class="upload-card-head">
           <h2>Upload Your Artwork</h2>
           <div class="upload-tabs">
@@ -544,12 +606,13 @@
       </p>
 
       <p class="upload-sub">
-        Drag and drop your file here or click to browse
+        Drag and drop one completed, print-ready sheet here or click to browse
       </p>
 
       <input
         type="file"
-        accept="image/*,.pdf,.ai,.eps,.svg,.psd"
+        accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf"
+        aria-label="Upload your completed gang sheet"
         hidden
         data-upload-input
       >
@@ -575,41 +638,46 @@
 
   <div class="upload-types">
     <span class="upload-types-label">
-      Accepted File Types:
+      Accepted File Types (up to 20 MB):
     </span>
     <span class="upload-type">PNG</span>
     <span class="upload-type">JPG</span>
     <span class="upload-type">JPEG</span>
-    <span class="upload-type">SVG</span>
-    <span class="upload-type">PDF</span>
-    <span class="upload-type">AI</span>
-    <span class="upload-type">EPS</span>
-    <span class="upload-type">PSD</span>
-    <span class="upload-type">TIFF</span>
     <span class="upload-type">WEBP</span>
+    <span class="upload-type">SVG</span>
+    <span class="upload-type">Single-page PDF</span>
+    <span class="upload-type">PDF-compatible AI</span>
   </div>
 
-  <ul class="upload-file-list"
-      data-upload-file-list></ul>
 </div>
 
           <div class="gang-preview" data-gang-preview hidden>
             <button type="button" class="gang-preview-delete" data-gang-preview-delete aria-label="Remove artwork">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
             </button>
-            <div class="gang-preview-stage">
+            <div class="gang-preview-stage" data-gang-preview-stage>
               <div class="gang-preview-dim gang-preview-dim--w"><span data-gang-preview-w>—</span></div>
               <div class="gang-preview-dim gang-preview-dim--h"><span data-gang-preview-h>—</span></div>
               <span class="gang-preview-rail gang-preview-rail--left"></span>
               <span class="gang-preview-rail gang-preview-rail--right"></span>
-              <img class="gang-preview-img" data-gang-preview-img width="600" height="600" alt="Your uploaded artwork">
+              <div class="gang-preview-view" data-gang-preview-view tabindex="0" role="region" aria-label="Artwork preview">
+                <img class="gang-preview-img" data-gang-preview-img width="600" height="600" alt="Your uploaded artwork">
+              </div>
             </div>
-            <p class="gang-preview-caption"><strong>Preview:</strong> The image will print as shown above.</p>
+            <p class="gang-preview-caption" data-gang-preview-caption></p>
             <button type="button" class="gang-preview-enlarge" data-gang-preview-enlarge>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
               Click to enlarge
             </button>
+            <div class="gang-file">
+              <span class="gang-file-name" data-gang-file-name></span>
+              <span class="gang-file-state" data-gang-file-state role="status"></span>
+              <button type="button" data-gang-file-retry hidden>Try again</button>
+              <button type="button" data-gang-file-replace>Replace file</button>
+            </div>
           </div>
+          <p class="gang-msg is-error" data-gang-file-error role="alert" hidden></p>
+          <ul class="gang-msg is-warning" data-gang-file-warning role="status" hidden></ul>
         </div>
       </div>
 
@@ -630,18 +698,18 @@
                 {% if block.type == 'film_style' %}
                   <button
                     type="button"
-                    class="gang-film-btn {% if forloop.first %}is-active{% endif %}"
+                    class="gang-film-btn {% if block.id == first_film_id %}is-active{% endif %}"
                     {{ block.shopify_attributes }}
                     data-gang-film
                     data-film-id="{{ block.settings.option_value }}"
-                    aria-pressed="{{ forloop.first }}"
+                    aria-pressed="{% if block.id == first_film_id %}true{% else %}false{% endif %}"
                   >
                     {% if block.settings.badge != blank %}
                       <span class="gang-film-badge">{{ block.settings.badge }}</span>
                     {% endif %}
                     <span class="gang-film-swatch" style="background: {{ block.settings.swatch_css }};"></span>
                     <span class="gang-film-name">{{ block.settings.label }}</span>
-                    {% if forloop.first %}<span class="gang-film-check" aria-hidden="true">
+                    {% if block.id == first_film_id %}<span class="gang-film-check" aria-hidden="true">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
                     </span>{% endif %}
                   </button>
@@ -652,7 +720,7 @@
 
           <div class="gang-size-section">
             <h2 class="gang-section-title">Select your size</h2>
-            <p class="gang-size-help">Don't have a gang sheet ready to go? Use our <a href="{{ section.settings.builder_url | default: '/apps/gang-sheet-builder' }}">Online Builder</a>{% if section.settings.template_url != blank %} or <a href="{{ section.settings.template_url }}">Download a Template</a>{% endif %}</p>
+            <p class="gang-size-help">{% if is_dtf_upload %}Upload a finished sheet above. Need to arrange separate designs? Use our{% else %}Don't have a gang sheet ready to go? Use our{% endif %} <a href="{{ builder_base }}"{% if is_dtf_upload %} data-gang-builder-link data-builder-base="{{ builder_base }}"{% endif %}>Online Builder</a>{% if section.settings.template_url != blank %} or <a href="{{ section.settings.template_url }}">Download a Template</a>{% endif %}</p>
 
             <div class="gang-size-table" data-gang-size-table>
               <div class="gang-size-row gang-size-row--head">
@@ -665,16 +733,20 @@
               </div>
               <div class="gang-size-row" data-size-row>
                 <div class="gang-size-cell gang-size-width">
+                  <span class="gang-size-mlabel">Width (inches)</span>
                   <span>{{ section.settings.sheet_width }}"</span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
                 </div>
                 <div class="gang-size-cell">
-                  <select data-gang-size-select>
+                  <span class="gang-size-mlabel" aria-hidden="true">Height (Feet)</span>
+                  <select data-gang-size-select aria-label="Sheet height in feet">
                     {% for block in section.blocks %}
                       {% if block.type == 'sheet_size' %}
                         <option
                           value="{{ block.id }}"
+                          data-ft="{{ block.settings.label | strip | split: ' ' | first }}"
                           data-price="{{ block.settings.price }}"
+                          data-compare="{{ block.settings.compare_price }}"
                           data-discount="{{ block.settings.discount_pct }}"
                           data-variant-id="{{ block.settings.variant_id }}"
                           {% if forloop.first %}selected{% endif %}
@@ -684,19 +756,23 @@
                   </select>
                 </div>
                 <div class="gang-size-cell gang-size-price-cell">
+                  <span class="gang-size-mlabel">Price</span>
                   <span data-gang-size-price>—</span><small>ea.</small>
                 </div>
                 <div class="gang-size-cell">
-                  <input type="number" min="1" value="1" inputmode="numeric" data-gang-size-qty>
+                  <span class="gang-size-mlabel" aria-hidden="true">Qty</span>
+                  <input type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" data-gang-size-qty aria-label="Quantity" aria-describedby="gang-qty-error">
                 </div>
                 <div class="gang-size-cell gang-size-total-cell">
-                  <span data-gang-size-total>—</span>
+                  <span class="gang-size-mlabel">Total</span>
+                  <span data-gang-size-total aria-live="polite">—</span>
                 </div>
                 <div class="gang-size-cell gang-size-off-cell">
                   <span data-gang-size-off></span>
                 </div>
               </div>
             </div>
+            <p class="gang-qty-error" id="gang-qty-error" data-gang-qty-error role="alert" hidden></p>
           </div>
 
           <input type="hidden" value="{{ product.selected_or_first_available_variant.id }}" data-gang-variant-input>
@@ -711,6 +787,7 @@
             ADD TO CART
           </button>
         </div>
+        <p class="gang-msg" data-gang-status role="status" hidden></p>
       </div>
 
       {%- comment -%} Cross-sell the blanks these transfers press onto. {%- endcomment -%}
@@ -728,6 +805,8 @@
   </div>
 </section>
 
+<script src="{{ 'gang-upload.js' | asset_url }}" defer></script>
+<script src="{{ 'sheet-png.js' | asset_url }}" defer></script>
 <script src="{{ 'design-studio.js' | asset_url }}" defer></script>
 <script>
 (function () {
@@ -741,22 +820,56 @@
   const offEl = form.querySelector('[data-gang-size-off]');
   const variantInput = form.querySelector('[data-gang-variant-input]');
 
-  function parsePrice(str) {
-    return parseFloat((str || '').replace(/[^0-9.]/g, '')) || 0;
+  const qtyErrorEl = form.querySelector('[data-gang-qty-error]');
+  const builderLink = form.querySelector('[data-gang-builder-link]');
+  const maxQty = 9999;
+
+  function parseCents(str) {
+    return Math.round((parseFloat((str || '').replace(/[^0-9.]/g, '')) || 0) * 100);
   }
-  function money(value) {
-    return '$' + value.toFixed(2);
+  function money(cents) {
+    return '$' + (cents / 100).toFixed(2);
+  }
+  /* The one quantity check, also used by the cart code. Number inputs report "" for text they cannot read. */
+  form.gangQty = function () {
+    const raw = (qtyInput ? qtyInput.value : '').trim(), value = Number(raw);
+    if (!/^\d+$/.test(raw) || value < 1) return { error: 'Enter a whole number of sheets, 1 or more.' };
+    if (value > maxQty) return { error: 'Enter ' + maxQty.toLocaleString('en-US') + ' sheets or fewer, or contact us for a larger order.' };
+    return { value: value };
+  };
+  /* Same link contract as the Build Your Own Gang Sheet page. Standard RGB + CMYK has no film value there. */
+  function syncBuilder(opt, qty) {
+    if (!builderLink) return;
+    const url = new URL(builderLink.dataset.builderBase, window.location.origin);
+    const film = form.querySelector('[data-gang-film].is-active');
+    const filmId = film ? film.dataset.filmId : '';
+    if (qty) url.searchParams.set('qty', qty);
+    if (opt.dataset.ft) url.searchParams.set('ft', opt.dataset.ft);
+    if (filmId && !/^rgb/i.test(filmId)) url.searchParams.set('film', filmId);
+    if (opt.dataset.price) url.searchParams.set('price', opt.dataset.price);
+    if (opt.dataset.variantId) url.searchParams.set('variant', opt.dataset.variantId);
+    url.searchParams.set('sizes', JSON.stringify(Array.from(sizeSelect.options, function (o) {
+      return { ft: o.dataset.ft || '', variantId: o.dataset.variantId || '', price: o.dataset.price || '', compare: o.dataset.compare || '', discount: o.dataset.discount || '' };
+    })));
+    builderLink.href = url.toString();
   }
   function updateSize() {
     if (!sizeSelect) return;
     const opt = sizeSelect.options[sizeSelect.selectedIndex];
     if (!opt) return;
-    const price = parsePrice(opt.dataset.price);
-    const qty = parseInt(qtyInput && qtyInput.value, 10) || 1;
+    const price = parseCents(opt.dataset.price);
+    const qty = form.gangQty();
     if (priceEl) priceEl.textContent = money(price);
-    if (totalEl) totalEl.textContent = money(price * qty);
+    if (totalEl) totalEl.textContent = qty.error ? '—' : money(price * qty.value);
     if (offEl) offEl.textContent = opt.dataset.discount ? opt.dataset.discount + '% off' : '';
     if (variantInput && opt.dataset.variantId) variantInput.value = opt.dataset.variantId;
+    if (qtyInput) qtyInput.setAttribute('aria-invalid', String(!!qty.error));
+    if (qtyErrorEl) {
+      qtyErrorEl.textContent = qty.error || '';
+      qtyErrorEl.hidden = !qty.error;
+    }
+    syncBuilder(opt, qty.value);
+    form.dispatchEvent(new CustomEvent('gang:change'));
   }
 
     function lenOf(s,sheetW){
@@ -778,7 +891,12 @@
     }
   }
   if (sizeSelect) sizeSelect.addEventListener('change', updateSize);
-  if (qtyInput) qtyInput.addEventListener('input', updateSize);
+  if (qtyInput) {
+    qtyInput.addEventListener('input', updateSize);
+    qtyInput.addEventListener('change', updateSize);
+  }
+  /* Browsers can restore an earlier size or quantity after this script has run. */
+  window.addEventListener('pageshow', updateSize);
   updateSize();
 
   form.querySelectorAll('[data-gang-film]').forEach(btn => {
@@ -798,90 +916,9 @@
         chk.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
         btn.appendChild(chk);
       }
+      updateSize();
     });
   });
-
-  const pdp = document.querySelector('.main-product-premium-dtf');
-  const dropzone = pdp && pdp.querySelector('[data-upload-dropzone]');
-  const fileInput = dropzone && dropzone.querySelector('[data-upload-input]');
-  const preview = pdp && pdp.querySelector('[data-gang-preview]');
-
-  if (pdp && dropzone && fileInput && preview) {
-    const previewImg = preview.querySelector('[data-gang-preview-img]');
-    const previewW = preview.querySelector('[data-gang-preview-w]');
-    const previewH = preview.querySelector('[data-gang-preview-h]');
-    const deleteBtn = preview.querySelector('[data-gang-preview-delete]');
-    const enlargeBtn = preview.querySelector('[data-gang-preview-enlarge]');
-    const sheetWidth = parseFloat(pdp.getAttribute('data-sheet-width')) || 22;
-    let previewUrl = null;
-
-    function formatInches(value) {
-      return parseFloat(value.toFixed(2)) + '"';
-    }
-
-    function showPreview(file) {
-      if (!file || file.type.indexOf('image/') !== 0) return;
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = URL.createObjectURL(file);
-      if (previewImg) previewImg.src = previewUrl;
-
-      const probe = new Image();
-      probe.onload = function () {
-        const heightIn = probe.naturalWidth ? sheetWidth * (probe.naturalHeight / probe.naturalWidth) : sheetWidth;
-        if (previewW) previewW.textContent = formatInches(sheetWidth);
-        if (previewH) previewH.textContent = formatInches(heightIn);
-      };
-      probe.src = previewUrl;
-
-      dropzone.hidden = true;
-      preview.hidden = false;
-    }
-
-    function resetPreview() {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = null;
-      if (previewImg) previewImg.removeAttribute('src');
-      fileInput.value = '';
-      const fileList = dropzone.querySelector('[data-upload-file-list]');
-      if (fileList) fileList.innerHTML = '';
-      preview.hidden = true;
-      dropzone.hidden = false;
-    }
-
-    var browseBtn = dropzone.querySelector('[data-upload-browse]');
-    if (browseBtn) browseBtn.addEventListener('click', function () { fileInput.click(); });
-
-    
-dropzone.addEventListener('click', function (e) {
-  if (
-    e.target === dropzone ||
-    e.target.closest(
-      '.upload-dz-art, .upload-title, .upload-sub'
-    )
-  ) {
-    fileInput.click();
-  }
-});
-
-
-    fileInput.addEventListener('change', function () {
-      if (fileInput.files && fileInput.files.length) showPreview(fileInput.files[0]);
-    });
-
-    dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('is-dragover'); });
-    dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('is-dragover'); });
-    dropzone.addEventListener('drop', function (e) {
-      e.preventDefault();
-      dropzone.classList.remove('is-dragover');
-      if (e.dataTransfer && e.dataTransfer.files.length) showPreview(e.dataTransfer.files[0]);
-    });
-    if (deleteBtn) deleteBtn.addEventListener('click', resetPreview);
-    if (enlargeBtn) {
-      enlargeBtn.addEventListener('click', function () {
-        if (previewUrl) window.open(previewUrl, '_blank');
-      });
-    }
-  }
 })();
 </script>
 

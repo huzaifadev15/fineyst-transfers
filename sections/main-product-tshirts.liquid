@@ -530,16 +530,18 @@ rather than hard-coded. {%- endcomment -%}
               <div class="pdp-dtf-title">{{ section.settings.dtf_panel_title | default: 'Upload Your Artwork' }}</div>
               <p data-dtf-text>{{ section.settings.dtf_panel_text | default: 'Click the button below to add your file(s) or drag into this area' }}</p>
               <input type="file" hidden data-dtf-input
-                     accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,.eps,.psd,image/*">
+                     accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf">
               <button type="button" class="pdp-dtf-btn" data-dtf-browse>
                 {{ section.settings.dtf_button_label | default: 'Upload Your Design' }}
               </button>
               <div class="pdp-dtf-chips">
                 <span class="pdp-dtf-chip">PNG</span>
                 <span class="pdp-dtf-chip">JPG</span>
-                <span class="pdp-dtf-chip">PDF</span>
+                <span class="pdp-dtf-chip">JPEG</span>
+                <span class="pdp-dtf-chip">WEBP</span>
+                <span class="pdp-dtf-chip">Single-page PDF</span>
                 <span class="pdp-dtf-chip">SVG</span>
-                <span class="pdp-dtf-chip">AI</span>
+                <span class="pdp-dtf-chip">PDF-compatible AI</span>
               </div>
             </div>
             {%- if section.settings.dtf_image -%}
@@ -955,6 +957,13 @@ rather than hard-coded. {%- endcomment -%}
 
     function handoff(file) {
       if (!file) { window.location.href = dtfTarget; return; }
+      // The transfer page accepts these formats only, so say so before sending anyone there.
+      if (!/\.(png|jpe?g|webp|svg|pdf|ai)$/i.test(file.name)) {
+        var ext = (file.name.match(/\.(eps|psd|tiff?)$/i) || [])[1];
+        if (dtfText) dtfText.textContent = (ext ? ext.toUpperCase() + ' files are not accepted right now.' : 'This file type is not supported.') + ' Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.';
+        dtfInput.value = '';
+        return;
+      }
       if (file.size > MAX_BYTES) {
         if (dtfText) dtfText.textContent = 'That file is over 20MB. Please compress it and try again.';
         return;

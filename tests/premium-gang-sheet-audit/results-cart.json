@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-31T21:55:02.025Z",
+ "results": [
+  {
+   "group": "cart",
+   "test": "No artwork: nothing is sent, inline message, no drawer",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Keyboard activation without artwork is blocked too",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "While uploading: blocked, then the message clears by itself",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Artwork removed: blocked again, dropzone back, focus on Browse Files",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Failed upload (server error): blocked, Try again recovers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Failed upload (no file link returned): blocked, Try again recovers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Failed upload (connection lost): blocked, Try again recovers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Removing during an upload cancels it",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Valid order: one exact cart line, one image, no invented values",
+   "status": "PASS",
+   "detail": "{\"_Fineyst unit price\":\"49.99\",\"_Fineyst base unit price\":\"49.990000\",\"_Fineyst tier schedule\":\"[[1,0]]\",\"_Fineyst pricing key\":\"/products/premium-dtf-gang-sheets|gang-sheet\",\"_Fineyst product title\":\"DTF Gang Sheet - Upload\",\"_Fineyst sheet ft\":\"5\",\"Film\":\"Gold Foil\",\"Size\":\"5 Feet\",\"Sheet Length\":\"5 Feet\",\"_Fineyst image count\":\"1\",\"_Artwork\":\"https://example.invalid/9/final.png\",\"_Preview\":\"https://example.invalid/9/final.png\"}"
+  },
+  {
+   "group": "cart",
+   "test": "Double and rapid clicks add once",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Cart error is shown inline and the button recovers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "Shared cart code refuses empty sheets, bad quantities and old empty lines",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "cart",
+   "test": "No other write was attempted (Shopify's own Shop Pay check aside, also blocked)",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+ ],
+ "failedRequests": [
+  "422 http://127.0.0.1:9292/cart/add.js"
+ ]
+}

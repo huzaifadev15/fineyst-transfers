@@ -337,6 +337,10 @@
     if (!file.size || file.size>maxBytes) throw Error('Choose a non-empty file up to 20 MB.');
     const ext=file.name.split('.').pop().toLowerCase();
     let preview=file, width;
+    if (!/^(png|jpe?g|webp|svg|pdf|ai)$/.test(ext)) {
+      throw Error((/^(eps|psd|tiff?)$/.test(ext) ? ext.toUpperCase()+' files are not accepted right now.' : 'This file type is not supported.')+
+        ' Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.');
+    }
     if (ext==='pdf' || ext==='ai') {
       if (!(await file.slice(0,8).text()).startsWith('%PDF-')) throw Error('Export as a single-page PDF or PNG.');
       ({preview,width}=await pdfPreview(file));
@@ -348,8 +352,8 @@
         throw Error('Use a self-contained SVG without scripts or external links.');
       }
       preview = new Blob([file],{type:'image/svg+xml'});
-    } else if (!/^(png|jpe?g|webp|tiff?)$/.test(ext) || !/^image\/(png|jpeg|webp|tiff)$/.test(file.type)) {
-      throw Error('Cannot preview this format. Export a PNG, JPG, SVG or single-page PDF.');
+    } else if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
+      throw Error('This image could not be read. Export it as a PNG or JPG.');
     }
     const url=URL.createObjectURL(preview);
     const img=new Image();

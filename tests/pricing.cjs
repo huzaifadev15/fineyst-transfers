@@ -146,7 +146,7 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
           let original;
           function cart(sheet){
             const btn=el('[data-checkout-btn]');
-            const items=lines.cartItemsFor((sheet?lines.gangSheetLineItems:['dtf','uv'].includes(key)?window.serializeFixture:lines.sizeLineItems)(btn,[]),[]);
+            const items=lines.cartItemsFor((sheet?lines.gangSheetLineItems:['dtf','uv'].includes(key)?window.serializeFixture:lines.sizeLineItems)(btn,sheet?['https://example.invalid/sheet.png']:[]),[]);
             const item={...items.at(-1),handle};
             original??=item;
             const changed={...original,quantity:item.quantity};

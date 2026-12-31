@@ -4,6 +4,8 @@
   PDP Q&A block.
 {%- endcomment -%}
 
+{%- capture in_scope -%}{% render 'product-scope', scope: section.settings.product_scope, handle: product.handle %}{%- endcapture -%}
+{%- if in_scope contains 'yes' -%}
 <section class="pdp-qa">
   <div class="pdp-qa-inner">
 
@@ -41,11 +43,13 @@
 
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "PDP Questions & Answers",
   "settings": [
+    { "type": "text", "id": "product_scope", "label": "Only for product", "info": "Product handle. Put ! in front to show for every product except that one. Leave blank for all products." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Questions & Answers" },
     { "type": "text", "id": "ask_label", "label": "CTA label", "default": "Ask a question" },
     { "type": "url", "id": "ask_link", "label": "CTA link" },

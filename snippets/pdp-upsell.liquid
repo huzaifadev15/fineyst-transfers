@@ -18,6 +18,9 @@
     when 'uv-dtf-perma-stickers', 'uv-dtf-gang-sheet-builder', 'uv-dtf-gang-sheet-upload'
       assign default_collection = 'drinkware-hard-goods'
       assign default_heading = 'Complete your order with hard goods'
+      if product.handle == 'uv-dtf-gang-sheet-builder'
+        assign default_sub = 'No Minimums | Explore Our Hard Goods'
+      endif
     when 'build-your-own-gang-sheet'
       assign default_collection = 't-shirts'
       assign default_heading = 'Complete Your Order With Blank Apparel'
@@ -25,6 +28,7 @@
     when 'premium-dtf-gang-sheets'
       assign default_collection = 'blank-apparel'
       assign default_heading = 'Complete your order with blank apparel'
+      assign default_sub = 'No Minimums | Explore Our Blank Apparel'
     else
       assign default_collection = 't-shirts'
       assign default_heading = 'Complete your order with blank tees'

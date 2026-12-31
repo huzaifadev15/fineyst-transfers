@@ -5059,3 +5059,6 @@ body.fineyst-cart-open { overflow: hidden; }
 .pdp-details--gang .pdp-acc-panel-inner ul { list-style:disc; }
 .pdp-details--gang .pdp-acc-panel-inner ol { list-style:decimal; }
 .pdp-reviews-note { text-align:center; margin:-12px 0 16px; font-size:0.85rem; color:#667085; }
+
+/* UV DTF Gang Sheet Builder and DTF gang sheet upload: let the info strip wrap in the narrow two-column layout instead of running off screen */
+@media (min-width: 769px) and (max-width: 1279px) { :is(.pdp--uv-gang, .pdp--gang-upload) .pdp-strip { flex-wrap:wrap; gap:8px 24px; } :is(.pdp--uv-gang, .pdp--gang-upload) .pdp-strip > * + * { padding-left:0; border-left:0; } }

@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-31T21:58:23.173Z",
+ "results": [
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 375",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 375",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Swipe moves the gallery; vertical swipe does not 375",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 360",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 360",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Swipe moves the gallery; vertical swipe does not 360",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 320",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 320",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Swipe moves the gallery; vertical swipe does not 320",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "failedRequests": []
+}

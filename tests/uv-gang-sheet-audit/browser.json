@@ -1,0 +1,233 @@
+{
+  "results": [
+    {
+      "group": "selection",
+      "test": "6 inches is preselected with ft=0.5, $10.99 and film=uv-dtf in the link",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "No apparel DTF, durability, rating, review or cashback claims",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Description, application steps and prices are the approved UV content",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Shipping copy; 24 hours only for gang sheets on the whole page",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "test": "Nine sizes by mouse: summary, price, compare-at, discount; link identical to before",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "test": "Nine sizes by keyboard, with visible focus",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "test": "Builder button sends the 6 inch link",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "test": "Price calculator links preselect a sheet and quantity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 1440",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 33.6px"
+    },
+    {
+      "group": "content",
+      "test": "Eight accordions open and close by mouse and keyboard",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Gallery: UV images only, alt text, size, loading, thumbnails, arrows, keyboard",
+      "status": "PASS",
+      "detail": "uv img.jpg: Applying a floral UV DTF sticker to a teal tumbler | uv img 2.webp: Row of white water bottles with personalized names and UV DTF logos | uv-dtf-transfers.webp: White mug with a colorful lion design and blue travel mug with a sunset beach design | uv img4.webp: Brew Vibe Cafe UV DTF logo on a white tumbler"
+    },
+    {
+      "group": "content",
+      "test": "Application button goes to the UV steps on this page",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Structured data has no rating",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Layout shift while loading",
+      "status": "PASS",
+      "detail": "CLS 0.009"
+    },
+    {
+      "group": "recommendations",
+      "test": "Recommendations: heading, 12 products, images, titles, prices, links, arrows",
+      "status": "PASS",
+      "detail": "12oz Sublimation Wine Tumbler - MakerFlo Crafts $7.95 | 32oz Hydro Water Bottle - MakerFlo Crafts $11.95 | 12oz Wine Tumbler - MakerFlo Crafts $8.95 | The Crafters Mechanical Pencil - MakerFlo Crafts $21.95 | Wood Memory Boxes, Medium - MakerFlo Crafts $9.95 | Wood Cigar Boxes - MakerFlo Crafts $9.95 | Sublimation Kitchen Towel - MakerFlo Crafts $49.95 | Sublimation Luggage Tag - MakerFlo Crafts $29.95 | Walnut Wood Cutting Board - MakerFlo Crafts $24.95 | 12oz Sippy Cup Duo - MakerFlo Crafts $4.97 | Bamboo Cutting Board - MakerFlo Crafts $9.95 | Marble Serving Board Set - MakerFlo Crafts $19.95"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 1440",
+      "status": "PASS",
+      "detail": "related cards all fit"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 1366",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 33.6px"
+    },
+    {
+      "group": "recommendations",
+      "test": "No broken images or product section links",
+      "status": "PASS",
+      "detail": "35 images, 20 links"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 768",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 23.2px"
+    },
+    {
+      "group": "recommendations",
+      "test": "Related products: four cards, working links, no repeat of this product",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 1366",
+      "status": "PASS",
+      "detail": "related cards all fit"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 1280",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 33.6px"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 1024",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 33.6px"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 768",
+      "status": "PASS",
+      "detail": "related cards scroll"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 1280",
+      "status": "PASS",
+      "detail": "related cards all fit"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 320",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 20px"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 1024",
+      "status": "PASS",
+      "detail": "related cards all fit"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 430",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 23.2px"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 390",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 23.2px"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 320",
+      "status": "PASS",
+      "detail": "related cards scroll"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 430",
+      "status": "PASS",
+      "detail": "related cards scroll"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 375",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 23.2px"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 390",
+      "status": "PASS",
+      "detail": "related cards scroll"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 375",
+      "status": "PASS",
+      "detail": "related cards scroll"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, fonts, sizes, builder button 360",
+      "status": "PASS",
+      "detail": "Averta, body 14.72px, title 23.2px"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, carousels by touch 360",
+      "status": "PASS",
+      "detail": "related cards scroll"
+    },
+    {
+      "group": "console",
+      "test": "No theme script errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "externalErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+    "Failed to load resource: net::ERR_FAILED",
+    "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:"
+  ],
+  "network": []
+}

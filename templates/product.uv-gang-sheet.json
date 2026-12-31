@@ -127,22 +127,22 @@
         "badge_text": "{{ product.metafields.custom.title_badge.value }}",
         "unit_price": "$0.03/sq in",
         "fulfillment_note": "Printed by Fineyst · Ships from the USA",
-        "rating_value": "4.9",
-        "rating_count": "1,582",
+        "rating_value": "",
+        "rating_count": "",
         "wash_count": "100",
-        "feature_1": "Sticks to Glass, Metal, Plastic & Wood",
-        "feature_2": "Vibrant Colors & Ultra-Fine Details",
+        "feature_1": "Sticks to Glass, Metal & Compatible Plastics",
+        "feature_2": "Full-Color Printing & Fine Details",
         "feature_3": "No Heat Press Needed – Peel & Apply",
-        "feature_4": "Durable, Scratch-Resistant UV Prints",
-        "volume_text": "Save More with Bulk Orders",
+        "feature_4": "Multiple Designs on One 22-Inch Sheet",
+        "volume_text": "Save More on Longer Sheets",
         "volume_link": "",
         "cutoff_hour": 17,
         "sheet_width": "22",
         "builder_url": "/apps/gang-sheet-builder?film=uv-dtf",
         "builder_cta": "BUILD YOUR OWN GANG SHEET",
         "rewards_label": "Fineyst REWARDS CASHBACK",
-        "rewards_pct": "10",
-        "rewards_cashback": "Earn up to $2.00 back on this item",
+        "rewards_pct": "",
+        "rewards_cashback": "",
         "rewards_link": "",
         "show_bnpl": true,
         "bnpl_title": "Finance with Buy Now Pay Later options",
@@ -156,57 +156,57 @@
         "d1": {
           "type": "row",
           "settings": {
-            "label": "Price Calculator",
-            "body": "<p>Pricing is calculated per square inch, so you only pay for the space your design uses. Volume discounts apply automatically at 15, 50, 100 and 250 pieces - up to 50% off.</p>"
+            "label": "Sheet Pricing",
+            "body": "<p>Pricing is based on sheet length. Every sheet is 22 inches wide.</p><ul><li>22 x 6 in: $10.99</li><li>22 x 12 in: $18.99</li><li>22 x 24 in: $29.99</li><li>22 x 60 in: $69.99</li><li>22 x 120 in: $135.99</li><li>22 x 180 in: $149.99</li><li>22 x 240 in: $183.99</li><li>22 x 360 in: $244.99</li><li>22 x 480 in: $275.99</li></ul><p>Fit as many designs as the sheet allows for the same price. Choose your size on this page before you open the builder.</p>"
           }
         },
         "d2": {
           "type": "row",
           "settings": {
             "label": "Features",
-            "body": "<p>9-color Fineyst ULTRA printing, 16.7 million colors, bright opaque whites, and 100+ wash durability. Works on cotton, polyester, blends, canvas, denim and nylon.</p>"
+            "body": "<ul><li>Multiple designs on one 22-inch-wide sheet</li><li>Nine sheet lengths from 6 inches to 40 feet</li><li>Full-color printing with fine artwork details</li><li>Peel-and-apply, with no heat press required</li><li>For glass, metal, suitable plastics and other smooth, hard surfaces</li></ul>"
           }
         },
         "d3": {
           "type": "row",
           "settings": {
-            "label": "Specialty DTF Styles",
-            "body": "<p>Beyond standard DTF we print puff, glitter, glow-in-the-dark, reflective, metallic foil and UV DTF. Each specialty style ships press-ready with its own pressing card.</p>"
+            "label": "Compatible Surfaces",
+            "body": "<p>Made for clean, smooth, hard surfaces such as glass, metal, acrylic and other suitable plastics.</p><p>Textured, flexible, sharply curved or specially coated items can affect adhesion, so test one design before applying a full sheet. UV DTF is not made for fabric. For garments, choose the <a href=\"/products/build-your-own-gang-sheet\">DTF Gang Sheet Builder</a>.</p>"
           }
         },
         "d4": {
           "type": "row",
           "settings": {
-            "label": "Free Reprint Guarantee",
-            "body": "<p>If a print arrives with a defect, we reprint it free.</p>"
+            "label": "Building Your Sheet",
+            "body": "<ol><li>Choose your sheet size on this page and open the builder.</li><li>Add your artwork with Auto Build for a batch of images, or Manual Build to add them one at a time.</li><li>Arrange your designs on the 22-inch-wide sheet, and duplicate any you need more of.</li></ol>"
           }
         },
         "d5": {
           "type": "row",
           "settings": {
-            "label": "Pressing Instructions",
-            "body": "<p>Press at 300-320°F for 10-15 seconds with medium pressure, then peel. Peel temperature depends on the transfer type and is printed on the card that ships with every order.</p>"
+            "label": "Free Reprint Guarantee",
+            "body": "<p>If a print arrives with a defect, we reprint it free. Contact us with your order number and photos so we can review it.</p>"
           }
         },
         "d6": {
           "type": "row",
           "settings": {
-            "label": "Shipping & Returns",
-            "body": "<p>Most orders are printed and shipped within 24 hours. Free local delivery on orders $75+ within 10 miles. Because every transfer is made to order we cannot accept returns, but our reprint guarantee covers any defect.</p>"
+            "label": "Application Instructions",
+            "body": "<p>Cut the design you need from the sheet, then:</p><ol><li>Clean and dry the surface.</li><li>Carefully remove the backing.</li><li>Position the design.</li><li>Apply firm, even pressure.</li><li>Slowly peel away the carrier film.</li></ol><p>No heat press required. <a href=\"#how-to-apply-uv-dtf\">See the full application steps</a>.</p>"
           }
         },
         "d7": {
           "type": "row",
           "settings": {
-            "label": "Art Upload Recommendations",
-            "body": "<p>Upload PNG with a transparent background at 300 DPI for best results. We also accept PDF, AI, SVG, TIFF and JPG. Our art team reviews every file free and will flag anything that will not print cleanly.</p>"
+            "label": "Shipping & Returns",
+            "body": "<p>Eligible gang sheets are printed and shipped within 24 hours. Shipping rates are calculated at checkout. Free local delivery is available on eligible orders of $75 or more within 10 miles of our Timonium, Maryland location.</p><p>Every sheet is made to order, so change-of-mind returns may be limited once production begins. If your sheet arrives with a print defect, contact us so we can review it.</p><p>Read our <a href=\"/pages/shipping-policy\">Shipping Policy</a> and <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
           }
         },
         "d8": {
           "type": "row",
           "settings": {
-            "label": "Names & Numbers",
-            "body": "<p>Building team apparel? Use the Gang Sheet Builder to lay out names and numbers on a single sheet, then press them one at a time. No per-name setup fee.</p>"
+            "label": "Artwork Recommendations",
+            "body": "<p>For best results, upload each design as its own PNG with a transparent background at 300 DPI, then place it in the builder.</p><ul><li>The builder accepts PNG, JPG, SVG and PDF files.</li><li>Upload each design separately instead of one pre-arranged image.</li></ul>"
           }
         }
       },
@@ -222,9 +222,9 @@
       ],
       "settings": {
         "heading": "Product Details",
-        "body": "<p>Experience professional-grade DTF printing made effortless with Fineyst Transfers. Every transfer is produced using our Fineyst ULTRA DTF process, featuring an expanded CMYK + RGBO + White ink system that delivers dramatically brighter colors, smoother gradients, and sharper detail - at no extra cost. From vibrant colors and clean whites to fine lines and complex gradients, our high-quality DTF transfers give shops, brands, and creators the freedom to print virtually any design on any garment with consistently standout results.</p>",
-        "subheading": "Super Vivid Prints. No Upcharge.",
-        "subbody": "<p>Most DTF providers still use 5-color printing as their standard. Accessing 9-color printing typically requires a paid upgrade.</p><p>Fineyst includes 9-color Fineyst ULTRA printing on every DTF order at no additional cost.</p>"
+        "body": "<p>Build a custom UV DTF gang sheet by placing multiple designs on one 22-inch-wide sheet. Choose a sheet length from 6 inches to 40 feet, then open the builder to add and arrange your artwork.</p><p>UV DTF is made for smooth, hard surfaces such as glass, metal and suitable plastics. Peel and apply each design by hand. No heat press required.</p>",
+        "subheading": "One Sheet. Multiple Designs.",
+        "subbody": "<p>You pay for the sheet length, not for the number of designs on it. Cut the designs apart when your sheet arrives and apply each one to a tumbler, bottle, mug, glass or other suitable hard item.</p>"
       }
     },
     "pdp-comparison": {
@@ -260,7 +260,8 @@
         "ours_sub": "Fineyst ULTRA, 9-Color Printing",
         "theirs_title": "Competitor's Standard DTF",
         "theirs_sub": "Basic, 5-Color Printing"
-      }
+      },
+      "disabled": true
     },
     "pdp-benefits": {
       "type": "feature-tiles",
@@ -268,36 +269,36 @@
         "b1": {
           "type": "tile",
           "settings": {
-            "static_image": "any fab img.webp",
+            "static_image": "uv img 2.webp",
             "static_video": "",
-            "caption": "Works on Any Fabric or Color",
+            "caption": "Water Bottles",
             "link": ""
           }
         },
         "b2": {
           "type": "tile",
           "settings": {
-            "static_image": "color-spec.webp",
+            "static_image": "uv img4.webp",
             "static_video": "",
-            "caption": "Unrivaled Color Spectrum & Brighter Whites",
+            "caption": "Tumblers",
             "link": ""
           }
         },
         "b3": {
           "type": "tile",
           "settings": {
-            "static_image": "stretch-duriable.webp",
+            "static_image": "uv img5.webp",
             "static_video": "",
-            "caption": "Stretchability Means Durability",
+            "caption": "Mugs",
             "link": ""
           }
         },
         "b4": {
           "type": "tile",
           "settings": {
-            "static_image": "spt 1.webp",
+            "static_image": "uv-dtf-transfers.webp",
             "static_video": "",
-            "caption": "Sharper Details & Cleaner Edges",
+            "caption": "Full-Color Artwork",
             "link": ""
           }
         }
@@ -309,19 +310,19 @@
         "b4"
       ],
       "settings": {
-        "heading": "Fineyst Delivers Vivid Prints & Higher Profits",
-        "subheading": "Every print you press should boost your bottom line - and with Fineyst, it does. Our vivid DTF transfers combine sharper colors, stronger durability, and cleaner detail that sells."
+        "heading": "Made for Smooth, Hard Surfaces",
+        "subheading": "Put different designs for drinkware, gifts and packaging on one UV DTF gang sheet. No heat press required."
       }
     },
     "pdp-pressing": {
       "type": "media-split",
       "settings": {
-        "heading": "Easily Applies in Seconds",
-        "text": "<p>Thanks to our proprietary Fineyst Peel Technology, our DTF transfers deliver professional results in just 13 seconds - making it easier than ever to press on anything!</p>",
-        "cta_label": "View DTF Pressing Guide",
-        "cta_link": "/pages/pressing-instructions",
-        "static_image": "",
-        "static_video": "dtf-video-6.mp4",
+        "heading": "Peel, Stick and Apply by Hand",
+        "text": "<p>Cut a design from your gang sheet, peel it, and press it onto a clean, smooth, hard surface with firm hand pressure. There is no heat press or iron to set up.</p>",
+        "cta_label": "How to Apply UV DTF",
+        "cta_link": "#how-to-apply-uv-dtf",
+        "static_image": "uv img-720.webp",
+        "static_video": "",
         "media_position": "left"
       }
     },
@@ -330,7 +331,8 @@
       "settings": {
         "heading": "Fineyst Transfers Customer Feedback",
         "files": "cr img1.webp,cr img2.webp,cr img3.webp,cr img4.webp,cr img5.webp,cr img6.webp,cr img7.webp"
-      }
+      },
+      "disabled": true
     },
     "pdp-related": {
       "type": "pdp-related",
@@ -338,97 +340,52 @@
         "p1": {
           "type": "item",
           "settings": {
-            "handle": "glitter-transfers",
-            "static_image": "dtf-1.jpg",
-            "title": "Glitter DTF",
-            "text": "Glitter DTF creates bold, sparkling designs that instantly stand out",
-            "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Glitter DTF"
+            "handle": "uv-dtf-perma-stickers",
+            "static_image": "uv img.jpg",
+            "prefer_static_image": true,
+            "title": "UV DTF Perma Stickers",
+            "text": "Need one design in a set size? Order UV DTF stickers by size and quantity",
+            "price": "Starting at $0.29 per sticker",
+            "ships": "Delivery options at checkout",
+            "cta": "Shop UV DTF Stickers"
           }
         },
         "p2": {
           "type": "item",
           "settings": {
-            "handle": "puff-transfers",
-            "static_image": "dtf-2.jpg",
-            "title": "3D Puff Transfers",
-            "text": "Puff transfers deliver raised, textured designs without any weeding",
-            "price": "As low as $0.02 per sq. inch",
-            "ships": "Ships in 3 business days",
-            "cta": "Shop Puff Transfers"
+            "handle": "uv-dtf-gang-sheet-upload",
+            "static_image": "uv img 2.webp",
+            "prefer_static_image": true,
+            "title": "Upload a UV DTF Gang Sheet",
+            "text": "Already have a finished layout? Upload your print-ready UV DTF sheet",
+            "price": "As low as $0.03 per sq. inch",
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Upload a UV Sheet"
           }
         },
         "p3": {
           "type": "item",
           "settings": {
-            "handle": "spangle-transfers",
-            "static_image": "spt 1.webp",
-            "title": "Spangle Transfers",
-            "text": "Durable, holographic Spangle Transfers make any design instantly pop",
-            "price": "As low as $0.04 per sq. inch",
-            "ships": "Ships in 6 business days",
-            "cta": "Shop Spangles"
+            "handle": "build-your-own-gang-sheet",
+            "static_image": "dtf-gang-sheet.webp",
+            "prefer_static_image": true,
+            "title": "DTF Gang Sheet Builder",
+            "text": "Decorating garments? Arrange your designs on a heat-applied DTF sheet",
+            "price": "Priced by sheet size",
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Build a DTF Gang Sheet"
           }
         },
         "p4": {
           "type": "item",
           "settings": {
-            "handle": "gold-foil-dtf",
-            "static_image": "dtf-4.jpg",
-            "title": "Gold Foil DTF",
-            "text": "Durable Gold Foil DTF adds premium metallic accents effortlessly",
-            "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Gold Foil"
-          }
-        },
-        "p5": {
-          "type": "item",
-          "settings": {
-            "handle": "silver-foil-dtf",
-            "static_image": "t3.webp",
-            "title": "Silver Foil DTF",
-            "text": "Silver Foil DTF brings crisp, reflective metallic detail effortlessly",
-            "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Silver Foil"
-          }
-        },
-        "p6": {
-          "type": "item",
-          "settings": {
-            "handle": "glow-in-the-dark-dtf",
-            "static_image": "t2.webp",
-            "title": "Glow in the Dark DTF",
-            "text": "Glow coatings create bold, high-contrast designs that shine brilliantly",
-            "price": "As low as $0.03 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Shop Glow in the Dark"
-          }
-        },
-        "p7": {
-          "type": "item",
-          "settings": {
-            "handle": "glitter-puff-transfers",
-            "static_image": "t1.webp",
-            "title": "3D Glitter Puff Transfers",
-            "text": "Glitter Puff transfers deliver vibrant, raised sparkle effects beautifully",
-            "price": "As low as $0.02 per sq. inch",
-            "ships": "Ships in 3 business days",
-            "cta": "Shop 3D Glitter Puff"
-          }
-        },
-        "p8": {
-          "type": "item",
-          "settings": {
-            "handle": "names-numbers-gang-sheet",
-            "static_image": "cr img3.webp",
-            "title": "Names & Numbers Gang Sheet",
-            "text": "Easily create a Names & Numbers DTF gang sheet with our Gang Sheet Builder",
-            "price": "As low as $0.02 per sq. inch",
-            "ships": "Ships as fast as 1 business day",
-            "cta": "Create a Gang Sheet"
+            "handle": "dtf-transfers",
+            "static_image": "dtf-transfer-by-size.webp",
+            "title": "DTF Transfers by Size",
+            "text": "Order heat-applied DTF transfers for garments in the size you need",
+            "price": "Priced by size",
+            "ships": "Delivery options at checkout",
+            "cta": "Shop DTF by Size"
           }
         }
       },
@@ -436,11 +393,7 @@
         "p1",
         "p2",
         "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "p8"
+        "p4"
       ],
       "settings": {
         "heading": "Shop More Popular Products"
@@ -525,7 +478,8 @@
         "breakdown": "21792,752,139,72,106",
         "summary": "",
         "topics": "quality,colors,look,transfers,design,size,results,service"
-      }
+      },
+      "disabled": true
     },
     "pdp-qa": {
       "type": "pdp-qa",
@@ -537,14 +491,15 @@
             "question": "I need DTF patches",
             "answer": "We print DTF patch sheets too - upload your artwork and choose the patch size at checkout.",
             "date": "07/23/26"
-          }
+          },
+          "disabled": true
         },
         "q2": {
           "type": "qa",
           "settings": {
             "name": "Rosemarie",
             "question": "Can you help me design a decal for tumblers?",
-            "answer": "We do not create designs from scratch, but our art team will clean up and resize any file you send. For tumblers, UV DTF is the transfer you want.",
+            "answer": "We do not create designs from scratch. For tumblers, UV DTF is the transfer you want: add your finished artwork to a sheet in the gang sheet builder.",
             "date": "07/14/26"
           }
         },
@@ -555,14 +510,15 @@
             "question": "What size do you recommend for a left-chest pocket design on a t-shirt?",
             "answer": "For pocket-size designs we recommend around 3\" wide.",
             "date": "07/08/26"
-          }
+          },
+          "disabled": true
         },
         "q4": {
           "type": "qa",
           "settings": {
             "name": "Joycelyn",
             "question": "Do you make UV DTF stickers as small as 1.5 x 2 inches?",
-            "answer": "Absolutely - there is no minimum size, and small designs price out at just a few cents each.",
+            "answer": "Yes. Add the design to your sheet at that size and repeat it as many times as it fits. You pay for the sheet length, not for each sticker.",
             "date": "07/08/26"
           }
         },
@@ -573,7 +529,8 @@
             "question": "I'm starting a business making tea towels with sarcastic sayings. Is this something you would print?",
             "answer": "Yes. Upload your designs, choose the size and quantity, and we will ship you press-ready transfers for your towels.",
             "date": "06/30/26"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -587,7 +544,8 @@
         "heading": "Questions & Answers",
         "ask_label": "Ask a question",
         "ask_link": "",
-        "brand": "Fineyst Transfers"
+        "brand": "Fineyst Transfers",
+        "hide_verified": true
       }
     },
     "partner-banner": {
@@ -597,6 +555,59 @@
         "static_logo": "",
         "static_bg": ""
       }
+    },
+    "uv-application": {
+      "type": "uv-application",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Clean and dry",
+            "text": "Clean the surface and let it dry completely. Dust and oils weaken the bond."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Remove the backing",
+            "text": "Carefully peel away the backing. Keep the design on its clear carrier film."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Position the design",
+            "text": "Line up the design before it touches the surface, then lay it down from one edge."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Apply firm, even pressure",
+            "text": "Rub over the whole design with your fingers or a squeegee, working from the center out."
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "title": "Peel the carrier film",
+            "text": "Slowly peel away the carrier film. If an edge lifts, lay it back down and press again."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "settings": {
+        "heading": "How to Apply UV DTF From Your Gang Sheet",
+        "intro": "Cut out the design you need, then follow these five steps. No heat press required.",
+        "note": "Test one design first on textured, curved or coated items.",
+        "anchor": "how-to-apply-uv-dtf"
+      }
     }
   },
   "order": [
@@ -605,6 +616,7 @@
     "pdp-comparison",
     "pdp-benefits",
     "pdp-pressing",
+    "uv-application",
     "pdp-ugc",
     "pdp-related",
     "pdp-reviews",

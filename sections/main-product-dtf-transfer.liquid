@@ -325,7 +325,7 @@
             </span>
             <p class="upload-title">Upload your files (up to {{ section.settings.max_files }})</p>
             <p class="upload-sub">Drag and drop files here or click to browse</p>
-            <input type="file" accept="image/png,image/jpeg,image/webp,.svg,.pdf,.ai,.eps,.psd,.tif,.tiff" multiple hidden data-upload-input>
+            <input type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf" multiple hidden data-upload-input>
             <button type="button" class="btn-blue" data-upload-browse>Browse</button>
             <ul class="upload-file-list" data-upload-file-list></ul>
           </div>
@@ -354,7 +354,7 @@
     <div class="upload-dz-copy">
       <p class="upload-title">Upload Your Files (up to {{ section.settings.max_files }})</p>
       <p class="upload-sub">Drag and drop files here or click to browse</p>
-      <input type="file" accept="image/png,image/jpeg,image/webp,.svg,.pdf,.ai,.tif,.tiff" multiple hidden data-upload-input>
+      <input type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf" multiple hidden data-upload-input>
       <button type="button" class="btn-blue upload-browse-btn" data-upload-browse>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
         Browse Files
@@ -363,7 +363,7 @@
   </div>
 
   <div class="upload-types">
-    <span class="upload-types-label">Accepted File Types:</span>
+    <span class="upload-types-label">Accepted File Types (up to 20 MB each):</span>
     <span class="upload-type">PNG</span>
     <span class="upload-type">JPG</span>
     <span class="upload-type">JPEG</span>

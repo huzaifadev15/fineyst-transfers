@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-31T21:57:37.539Z",
+ "results": [
+  {
+   "group": "builder",
+   "test": "RGB + CMYK is preselected; one film active at a time, mouse and keyboard",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "builder",
+   "test": "Online Builder link carries film, length, price, quantity and size table: 45 combinations",
+   "status": "PASS",
+   "detail": "45 links"
+  },
+  {
+   "group": "builder",
+   "test": "Same link as Build Your Own Gang Sheet for the same choice",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "builder",
+   "test": "Clicking the link opens the builder with that choice",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failedRequests": []
+}

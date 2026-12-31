@@ -1,0 +1,65 @@
+[
+ {
+  "sheet": "1 Foot",
+  "pixels": "6600 x 3600",
+  "dpi": 300,
+  "megabytes": 0.5,
+  "seconds": 1.5
+ },
+ {
+  "sheet": "2 Feet",
+  "pixels": "6600 x 7200",
+  "dpi": 300,
+  "megabytes": 0.92,
+  "seconds": 2.5
+ },
+ {
+  "sheet": "5 Feet",
+  "pixels": "6600 x 18000",
+  "dpi": 300,
+  "megabytes": 1.27,
+  "seconds": 8.6
+ },
+ {
+  "sheet": "7 Feet",
+  "pixels": "6600 x 25200",
+  "dpi": 300,
+  "megabytes": 1.45,
+  "seconds": 6.2
+ },
+ {
+  "sheet": "10 Feet",
+  "pixels": "6600 x 36000",
+  "dpi": 300,
+  "megabytes": 1.71,
+  "seconds": 7.9
+ },
+ {
+  "sheet": "15 Feet",
+  "pixels": "6600 x 54000",
+  "dpi": 300,
+  "megabytes": 2.16,
+  "seconds": 7.6
+ },
+ {
+  "sheet": "20 Feet",
+  "pixels": "6600 x 72000",
+  "dpi": 300,
+  "megabytes": 2.6,
+  "seconds": 10.8
+ },
+ {
+  "sheet": "30 Feet",
+  "pixels": "6600 x 108000",
+  "dpi": 300,
+  "megabytes": 3.48,
+  "seconds": 18.1
+ },
+ {
+  "sheet": "40 Feet",
+  "pixels": "6600 x 144000",
+  "dpi": 300,
+  "megabytes": 4.36,
+  "seconds": 17.4
+ }
+]
