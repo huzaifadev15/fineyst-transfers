@@ -1223,7 +1223,7 @@ document.addEventListener('click', function (e) {
       productTitle: btn.getAttribute('data-product-title') || 'Premium DTF Gang Sheet',
       size: size,
       sheetLength: size,
-      sheetFt: size.match(/[\d.]+/) ? parseFloat(size.match(/[\d.]+/)[0]) : 0,
+      sheetFt: parseFloat(option && option.dataset.ft) || 0,
       film: film,
       imageCount: artworkUrls.length,
       artworkUrls: artworkUrls,

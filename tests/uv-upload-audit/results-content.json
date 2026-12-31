@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-31T22:45:26.380Z",
+ "results": [
+  {
+   "group": "content",
+   "test": "No garment, discount, review, delivery-date or durability claims",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Six different UV features, once each",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Six application steps in the approved order; guide links to them",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Approved shipping and returns wording",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Seven accordions open and close",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "content",
+   "test": "Hard goods: 12 suitable products, no fabric or tools",
+   "status": "PASS",
+   "detail": "12oz Sublimation Wine Tumbler - MakerFlo Crafts | 32oz Hydro Water Bottle - MakerFlo Crafts | 12oz Wine Tumbler - MakerFlo Crafts | The Crafters Mechanical Pencil - MakerFlo Crafts | Wood Memory Boxes, Medium - MakerFlo Crafts | Wood Cigar Boxes - MakerFlo Crafts | Sublimation Luggage Tag - MakerFlo Crafts | Walnut Wood Cutting Board - MakerFlo Crafts | 12oz Sippy Cup Duo - MakerFlo Crafts | Bamboo Cutting Board - MakerFlo Crafts | Marble Serving Board Set - MakerFlo Crafts | Marble Charcuterie Board - MakerFlo Crafts"
+  },
+  {
+   "group": "content",
+   "test": "Structured data: UV description, $10.99, no rating",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "TypeError: Failed to fetch |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)"
+ ],
+ "failedRequests": []
+}

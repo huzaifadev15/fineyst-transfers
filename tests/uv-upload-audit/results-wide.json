@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-31T22:45:29.604Z",
+ "results": [
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1440",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1440",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1366",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1366",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1280",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1280",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Layout, fonts, touch targets, order form 1024",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "responsive",
+   "test": "Header, menu, cart drawer 1024",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "TypeError: Failed to fetch |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "TypeError: Failed to fetch |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js) |     at performEligibilityCheck (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)"
+ ],
+ "failedRequests": []
+}

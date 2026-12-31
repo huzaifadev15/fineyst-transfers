@@ -183,7 +183,8 @@
         "template_url": "",
         "guarantee_text": "Free Reprint Guarantee",
         "feature_video": "",
-        "feature_link": ""
+        "feature_link": "",
+        "product_scope": "!uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-details": {
@@ -269,7 +270,7 @@
         "body": "<p></p>{{ product.description }}",
         "subheading": "",
         "subbody": "",
-        "product_scope": "!premium-dtf-gang-sheets"
+        "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-comparison": {
@@ -304,7 +305,8 @@
         "ours_title": "Fineyst Standard DTF",
         "ours_sub": "Fineyst ULTRA, 9-Color Printing",
         "theirs_title": "Competitor's Standard DTF",
-        "theirs_sub": "Basic, 5-Color Printing"
+        "theirs_sub": "Basic, 5-Color Printing",
+        "product_scope": "!uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-benefits": {
@@ -356,7 +358,7 @@
       "settings": {
         "heading": "Fineyst Delivers Vivid Prints & Higher Profits",
         "subheading": "Every print you press should boost your bottom line - and with Fineyst, it does. Our vivid DTF gang sheets combine sharper colors, stronger durability, and cleaner detail that sells.",
-        "product_scope": "!premium-dtf-gang-sheets"
+        "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-pressing": {
@@ -369,7 +371,7 @@
         "static_image": "",
         "static_video": "dtf-video-6.mp4",
         "media_position": "left",
-        "product_scope": "!premium-dtf-gang-sheets"
+        "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-ugc": {
@@ -377,7 +379,7 @@
       "settings": {
         "heading": "Fineyst Transfers Customer Feedback",
         "files": "cr img1.webp,cr img2.webp,cr img3.webp,cr img4.webp,cr img5.webp,cr img6.webp,cr img7.webp",
-        "product_scope": "!premium-dtf-gang-sheets"
+        "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-related": {
@@ -492,7 +494,7 @@
       ],
       "settings": {
         "heading": "Shop More Popular Products",
-        "product_scope": "!premium-dtf-gang-sheets"
+        "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-reviews": {
@@ -574,7 +576,7 @@
         "breakdown": "21792,752,139,72,106",
         "summary": "",
         "topics": "quality,colors,look,transfers,design,size,results,service",
-        "product_scope": "!premium-dtf-gang-sheets"
+        "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
     "pdp-qa": {
@@ -638,7 +640,7 @@
         "ask_label": "Ask a question",
         "ask_link": "",
         "brand": "Fineyst Transfers",
-        "product_scope": "!premium-dtf-gang-sheets"
+        "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
     "partner-banner": {
@@ -923,22 +925,498 @@
         "product_scope": "premium-dtf-gang-sheets",
         "hide_verified": true
       }
+    },
+    "uv-main": {
+      "type": "main-product-premium-dtf",
+      "blocks": {
+        "size-6in": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "6 Inches",
+            "size_ft": "0.5",
+            "price": "$10.99",
+            "compare_price": "",
+            "discount_pct": "",
+            "variant_id": ""
+          }
+        },
+        "size-1ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "1 Foot",
+            "size_ft": "1",
+            "price": "$18.99",
+            "compare_price": "$22.08",
+            "discount_pct": "14",
+            "variant_id": ""
+          }
+        },
+        "size-2ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "2 Feet",
+            "size_ft": "2",
+            "price": "$29.99",
+            "compare_price": "$44.10",
+            "discount_pct": "32",
+            "variant_id": ""
+          }
+        },
+        "size-5ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "5 Feet",
+            "size_ft": "5",
+            "price": "$69.99",
+            "compare_price": "$109.36",
+            "discount_pct": "36",
+            "variant_id": ""
+          }
+        },
+        "size-10ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "10 Feet",
+            "size_ft": "10",
+            "price": "$135.99",
+            "compare_price": "$219.34",
+            "discount_pct": "38",
+            "variant_id": ""
+          }
+        },
+        "size-15ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "15 Feet",
+            "size_ft": "15",
+            "price": "$149.99",
+            "compare_price": "$288.44",
+            "discount_pct": "48",
+            "variant_id": ""
+          }
+        },
+        "size-20ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "20 Feet",
+            "size_ft": "20",
+            "price": "$183.99",
+            "compare_price": "$438.07",
+            "discount_pct": "58",
+            "variant_id": ""
+          }
+        },
+        "size-30ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "30 Feet",
+            "size_ft": "30",
+            "price": "$244.99",
+            "compare_price": "$662.14",
+            "discount_pct": "63",
+            "variant_id": ""
+          }
+        },
+        "size-40ft": {
+          "type": "sheet_size",
+          "settings": {
+            "label": "40 Feet",
+            "size_ft": "40",
+            "price": "$275.99",
+            "compare_price": "$766.64",
+            "discount_pct": "64",
+            "variant_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "size-6in",
+        "size-1ft",
+        "size-2ft",
+        "size-5ft",
+        "size-10ft",
+        "size-15ft",
+        "size-20ft",
+        "size-30ft",
+        "size-40ft"
+      ],
+      "settings": {
+        "badge_text": "",
+        "unit_price": "",
+        "fulfillment_note": "Printed by Fineyst · Ships from the USA",
+        "rating_value": "",
+        "rating_count": "",
+        "wash_count": "100",
+        "feature_1": "Vibrant Full-Color UV DTF Printing",
+        "feature_2": "Multiple Designs on One Gang Sheet",
+        "feature_3": "No Heat Press Required",
+        "feature_4": "Easy Peel & Apply Application",
+        "volume_text": "Save More on Longer Sheets",
+        "volume_link": "",
+        "cutoff_hour": 17,
+        "sheet_width": "22",
+        "builder_url": "/apps/gang-sheet-builder?film=uv-dtf",
+        "template_url": "",
+        "guarantee_text": "Free Reprint Guarantee",
+        "feature_video": "",
+        "feature_link": "",
+        "product_scope": "uv-dtf-gang-sheet-upload",
+        "feature_5": "Designed for Smooth Hard Surfaces",
+        "feature_6": "No Setup Fees",
+        "schema_description": "Upload a finished, print-ready UV DTF gang sheet. Sheets are 22 inches wide, from 6 inches to 40 feet long, with multiple designs on one sheet. For smooth, hard surfaces such as glass, metal and suitable plastics. Peel and apply by hand, with no heat press required."
+      }
+    },
+    "uv-details": {
+      "type": "pdp-details",
+      "blocks": {
+        "u1": {
+          "type": "row",
+          "settings": {
+            "label": "Sheet Pricing",
+            "body": "<p>Pricing is based on sheet length. Every sheet is 22 inches wide.</p><ul><li>22 x 6 in: $10.99</li><li>22 x 12 in: $18.99</li><li>22 x 24 in: $29.99</li><li>22 x 60 in: $69.99</li><li>22 x 120 in: $135.99</li><li>22 x 180 in: $149.99</li><li>22 x 240 in: $183.99</li><li>22 x 360 in: $244.99</li><li>22 x 480 in: $275.99</li></ul><p>Fit as many designs as the sheet allows for the same price. Your total is the sheet price multiplied by the quantity.</p>"
+          }
+        },
+        "u2": {
+          "type": "row",
+          "settings": {
+            "label": "Compatible Surfaces",
+            "body": "<p>Made for clean, smooth, hard surfaces such as glass, metal, acrylic and other suitable plastics.</p><p>Textured, flexible, sharply curved or specially coated items can affect adhesion, so test one design before applying a full sheet. UV DTF is not made for fabric. For garments, choose the <a href=\"/products/premium-dtf-gang-sheets\">DTF Gang Sheet Upload</a>.</p>"
+          }
+        },
+        "u3": {
+          "type": "row",
+          "settings": {
+            "label": "Artwork File Requirements",
+            "body": "<p>Upload one completed file that is already arranged the way you want it printed. For best results use a PNG at 300 DPI with a transparent background.</p><ul><li>Accepted files: PNG, JPG, JPEG, WEBP, SVG, single-page PDF and PDF-compatible AI, up to 20 MB.</li><li>EPS, PSD and TIFF files are not accepted right now. Export them as a PNG or single-page PDF first.</li></ul>"
+          }
+        },
+        "u4": {
+          "type": "row",
+          "settings": {
+            "label": "Setting Up Your UV Sheet",
+            "body": "<p>Make your file the same size as the sheet you order:</p><ul><li>Width: 22 inches, or 6,600 pixels at 300 DPI.</li><li>6 inch sheet: 22 x 6 inches, or 6,600 x 1,800 pixels.</li><li>1 foot sheet: 22 x 12 inches, or 6,600 x 3,600 pixels.</li><li>2 foot sheet: 22 x 24 inches, or 6,600 x 7,200 pixels.</li><li>Leave at least 0.25\" between designs so they can be cut apart.</li><li>Keep 0.5\" clear of the sheet edges.</li></ul><p>No layout software? Place your images on the sheet with the Design Studio on this page.</p>"
+          }
+        },
+        "u5": {
+          "type": "row",
+          "settings": {
+            "label": "UV Application Guide",
+            "body": "<ol><li>Clean and dry the application surface.</li><li>Cut individual designs from the gang sheet.</li><li>Carefully remove the backing.</li><li>Position the design on the surface.</li><li>Apply firm, even pressure.</li><li>Slowly peel away the carrier film.</li></ol><p>No heat press required. <a href=\"#how-to-apply-uv-dtf\">See the full application steps</a>.</p>"
+          }
+        },
+        "u6": {
+          "type": "row",
+          "settings": {
+            "label": "Free Reprint Guarantee",
+            "body": "<p>If a print arrives with a defect, we reprint it free. <a href=\"/pages/contact-us\" title=\"Contact us\">Contact us</a> with your order number and photos so we can review it.</p>"
+          }
+        },
+        "u7": {
+          "type": "row",
+          "settings": {
+            "label": "Shipping & Returns",
+            "body": "<p>Gang sheets ship within 24 hours. Shipping rates are calculated at checkout. Free local delivery is available on eligible orders of $75 or more within 10 miles of our Timonium, Maryland location.</p><p>Every sheet is made to order, so change-of-mind returns may be limited once production begins. If your sheet arrives with a print defect, contact us so we can review it.</p><p>Read our <a href=\"/pages/shipping-policy\" title=\"Shipping Policy\">Shipping Policy</a> and <a href=\"/pages/refund-policy\" title=\"Refund Policy\">Refund Policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7"
+      ],
+      "settings": {
+        "heading": "Product Details",
+        "body": "<p>Already have a finished layout? Upload your completed, print-ready gang sheet and we print it on 22-inch-wide UV DTF film. Choose a length from 6 inches to 40 feet and how many sheets you need.</p><p>UV DTF is made for smooth, hard surfaces such as glass, metal and suitable plastics. Peel and apply each design by hand. No heat press required.</p><p><strong>Upload or build?</strong> Use this page when your sheet is finished. To arrange separate designs online, use the <a href=\"/products/uv-dtf-gang-sheet-builder\">UV DTF Gang Sheet Builder</a>.</p>",
+        "subheading": "One Sheet. Multiple Designs.",
+        "subbody": "<p>You pay for the sheet length, not for the number of designs on it. Cut the designs apart when your sheet arrives and apply each one to a tumbler, bottle, mug, glass or other suitable hard item.</p>",
+        "prefer_theme_content": true,
+        "product_scope": "uv-dtf-gang-sheet-upload"
+      }
+    },
+    "uv-benefits": {
+      "type": "feature-tiles",
+      "blocks": {
+        "u1": {
+          "type": "tile",
+          "settings": {
+            "static_image": "uv img 2.webp",
+            "static_video": "",
+            "caption": "Water Bottles",
+            "link": ""
+          }
+        },
+        "u2": {
+          "type": "tile",
+          "settings": {
+            "static_image": "uv img4.webp",
+            "static_video": "",
+            "caption": "Tumblers",
+            "link": ""
+          }
+        },
+        "u3": {
+          "type": "tile",
+          "settings": {
+            "static_image": "uv-dtf-transfers.webp",
+            "static_video": "",
+            "caption": "Mugs",
+            "link": ""
+          }
+        },
+        "u4": {
+          "type": "tile",
+          "settings": {
+            "static_image": "uv img.jpg",
+            "static_video": "",
+            "caption": "Peel & Apply by Hand",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ],
+      "settings": {
+        "heading": "Made for Smooth, Hard Surfaces",
+        "subheading": "Put different designs for drinkware, gifts and packaging on one UV DTF gang sheet. No heat press required.",
+        "product_scope": "uv-dtf-gang-sheet-upload"
+      }
+    },
+    "uv-pressing": {
+      "type": "media-split",
+      "settings": {
+        "heading": "Peel, Stick and Apply by Hand",
+        "text": "<p>Cut a design from your gang sheet, peel it, and press it onto a clean, smooth, hard surface with firm hand pressure. There is no heat press or iron to set up.</p>",
+        "cta_label": "View UV Application Guide",
+        "cta_link": "#how-to-apply-uv-dtf",
+        "static_image": "uv img-720.webp",
+        "static_video": "",
+        "media_position": "left",
+        "product_scope": "uv-dtf-gang-sheet-upload"
+      }
+    },
+    "uv-application": {
+      "type": "uv-application",
+      "blocks": {
+        "u1": {
+          "type": "step",
+          "settings": {
+            "title": "Clean and dry the application surface",
+            "text": "Dust and oils weaken the bond, so let the surface dry completely."
+          }
+        },
+        "u2": {
+          "type": "step",
+          "settings": {
+            "title": "Cut individual designs from the gang sheet",
+            "text": "Leave a small margin around each design."
+          }
+        },
+        "u3": {
+          "type": "step",
+          "settings": {
+            "title": "Carefully remove the backing",
+            "text": "Keep the design on its clear carrier film."
+          }
+        },
+        "u4": {
+          "type": "step",
+          "settings": {
+            "title": "Position the design on the surface",
+            "text": "Line it up before it touches, then lay it down from one edge."
+          }
+        },
+        "u5": {
+          "type": "step",
+          "settings": {
+            "title": "Apply firm, even pressure",
+            "text": "Rub over the whole design with your fingers or a squeegee, working from the center out."
+          }
+        },
+        "u6": {
+          "type": "step",
+          "settings": {
+            "title": "Slowly peel away the carrier film",
+            "text": "If an edge lifts, lay it back down and press again."
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "settings": {
+        "heading": "How to Apply UV DTF From Your Gang Sheet",
+        "intro": "Follow these six steps for each design. No heat press required.",
+        "note": "Test one design first on textured, curved or coated items.",
+        "anchor": "how-to-apply-uv-dtf",
+        "product_scope": "uv-dtf-gang-sheet-upload"
+      }
+    },
+    "uv-related": {
+      "type": "pdp-related",
+      "blocks": {
+        "u1": {
+          "type": "item",
+          "settings": {
+            "handle": "uv-dtf-gang-sheet-builder",
+            "static_image": "uv img4.webp",
+            "prefer_static_image": true,
+            "title": "UV DTF Gang Sheet Builder",
+            "text": "Decorating tumblers or mugs? Build a UV DTF sheet for hard surfaces",
+            "price": "Priced by sheet size",
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Build a UV Sheet"
+          }
+        },
+        "u2": {
+          "type": "item",
+          "settings": {
+            "handle": "uv-dtf-perma-stickers",
+            "static_image": "uv img.jpg",
+            "prefer_static_image": true,
+            "title": "UV DTF Perma Stickers",
+            "text": "Need one design in a set size? Order UV DTF stickers by size and quantity",
+            "price": "Priced by size",
+            "ships": "Delivery options at checkout",
+            "cta": "Shop UV DTF Stickers"
+          }
+        },
+        "u3": {
+          "type": "item",
+          "settings": {
+            "handle": "premium-dtf-gang-sheets",
+            "static_image": "upload dtf.webp",
+            "prefer_static_image": true,
+            "title": "Upload a DTF Gang Sheet",
+            "text": "Decorating garments? Upload a finished sheet for heat-applied DTF",
+            "price": "Priced by sheet size",
+            "ships": "Gang sheets ship in 24 hours",
+            "cta": "Upload a DTF Sheet"
+          }
+        },
+        "u4": {
+          "type": "item",
+          "settings": {
+            "handle": "dtf-transfers",
+            "static_image": "dtf-transfer-by-size.webp",
+            "title": "DTF Transfers by Size",
+            "text": "Order heat-applied DTF transfers for garments in the size you need",
+            "price": "Priced by size",
+            "ships": "Delivery options at checkout",
+            "cta": "Shop DTF by Size"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ],
+      "settings": {
+        "heading": "Shop More Popular Products",
+        "product_scope": "uv-dtf-gang-sheet-upload"
+      }
+    },
+    "uv-qa": {
+      "type": "pdp-qa",
+      "blocks": {
+        "u1": {
+          "type": "qa",
+          "settings": {
+            "name": "",
+            "question": "Can I put different designs on one UV DTF gang sheet?",
+            "answer": "Yes. Arrange as many designs as fit on one 22-inch-wide layout and upload it as a single print-ready file. You pay for the sheet length, not for each design.",
+            "date": ""
+          }
+        },
+        "u2": {
+          "type": "qa",
+          "settings": {
+            "name": "",
+            "question": "What surfaces does UV DTF work on?",
+            "answer": "Clean, smooth, hard surfaces such as glass, metal, acrylic and other suitable plastics. Test one design first on textured, curved or coated items. UV DTF is not made for fabric.",
+            "date": ""
+          }
+        },
+        "u3": {
+          "type": "qa",
+          "settings": {
+            "name": "",
+            "question": "Do I need a heat press?",
+            "answer": "No. UV DTF designs are peeled and applied by hand with firm, even pressure.",
+            "date": ""
+          }
+        },
+        "u4": {
+          "type": "qa",
+          "settings": {
+            "name": "",
+            "question": "How should I set up my file?",
+            "answer": "Make it 22 inches wide and as long as the sheet you choose, for example 22 x 6 inches for the 6 inch sheet. A PNG at 300 DPI with a transparent background works best.",
+            "date": ""
+          }
+        },
+        "u5": {
+          "type": "qa",
+          "settings": {
+            "name": "",
+            "question": "Can I order more than 40 feet?",
+            "answer": "40 feet is the longest single sheet. For more, increase the quantity to repeat the same sheet, or add another sheet to your cart for a different layout.",
+            "date": ""
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5"
+      ],
+      "settings": {
+        "heading": "Questions & Answers",
+        "ask_label": "Ask a question",
+        "ask_link": "",
+        "brand": "Fineyst Transfers",
+        "hide_verified": true,
+        "product_scope": "uv-dtf-gang-sheet-upload"
+      }
     }
   },
   "order": [
     "main",
+    "uv-main",
     "pdp-details",
+    "uv-details",
     "gang-details",
     "pdp-comparison",
     "pdp-benefits",
+    "uv-benefits",
     "gang-benefits",
     "pdp-pressing",
+    "uv-pressing",
+    "uv-application",
     "gang-pressing",
     "pdp-ugc",
     "pdp-related",
+    "uv-related",
     "gang-related",
     "pdp-reviews",
     "pdp-qa",
+    "uv-qa",
     "gang-qa",
     "partner-banner"
   ]

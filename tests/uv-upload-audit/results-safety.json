@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-31T22:43:55.765Z",
+ "results": [
+  {
+   "group": "safety",
+   "test": "No artwork: nothing is sent, inline message",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "Uploading: blocked until finished",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "Removed: blocked again",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "Failed upload (500): blocked, Try again recovers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "Failed upload (bad): blocked, Try again recovers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "Failed upload (drop): blocked, Try again recovers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "Cancelled upload cannot be ordered",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "6 inch order: one exact UV cart line with 0.5 ft",
+   "status": "PASS",
+   "detail": "{\"_Fineyst unit price\":\"10.99\",\"_Fineyst base unit price\":\"10.990000\",\"_Fineyst tier schedule\":\"[[1,0]]\",\"_Fineyst pricing key\":\"/products/uv-dtf-gang-sheet-upload|gang-sheet\",\"_Fineyst product title\":\"UV DTF Gang Sheet - Upload\",\"_Fineyst sheet ft\":\"0.5\",\"Film\":\"UV DTF\",\"Size\":\"6 Inches\",\"Sheet Length\":\"6 Inches\",\"_Fineyst image count\":\"1\",\"_Artwork\":\"https://example.invalid/9/final.png\",\"_Preview\":\"https://example.invalid/9/final.png\"} | drawer: Your cart × Added to your cart. UV DTF Gang Sheet - Upload Size: 6 Inches Film: UV DTF Sheet Length: 6 Inches Images: 1 $10.99 each − 2 + Remove $21.98 Subtotal $21.98 Shipping and taxes are calculated at checkout. Checkout View cart Continue shopping"
+  },
+  {
+   "group": "safety",
+   "test": "Rapid clicks add once",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "Size warning uses the 6 inch length",
+   "status": "PASS",
+   "detail": "At 22 inches wide this artwork is 12\" long, but the sheet you selected is 6\" long. Select 1 Foot or upload a shorter layout."
+  },
+  {
+   "group": "safety",
+   "test": "Low resolution warning kept",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "safety",
+   "test": "No other write was attempted",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+  "Failed to load resource: net::ERR_FAILED",
+  "TypeError: Failed to fetch |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "TypeError: Failed to fetch |     at fetch (event-observer-collector.js:2:875) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
+  "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
+  "TypeError: Failed to fetch |     at fetch (event-observer-collector.js:2:875) |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379)"
+ ],
+ "failedRequests": []
+}

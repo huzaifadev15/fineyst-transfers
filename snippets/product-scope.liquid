@@ -4,19 +4,22 @@
     blank                    every product
     premium-dtf-gang-sheets  only that product
     !premium-dtf-gang-sheets every product except that one
+  Separate several handles with commas. A leading ! applies to the whole list:
+    !premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload  every product except those two
 
   Usage: {%- capture in_scope -%}{% render 'product-scope', scope: section.settings.product_scope, handle: product.handle %}{%- endcapture -%}
 {%- endcomment -%}
 {%- liquid
-  assign scope_handle = scope | default: '' | strip | remove_first: '!'
-  assign scope_first = scope | default: '' | strip | slice: 0, 1
-  if scope_handle == blank
+  assign scope_text = scope | default: '' | strip
+  assign scope_first = scope_text | slice: 0, 1
+  assign scope_handles = scope_text | remove: '!' | remove: ' ' | split: ','
+  if scope_text == blank
     echo 'yes'
   elsif scope_first == '!'
-    if handle != scope_handle
+    unless scope_handles contains handle
       echo 'yes'
-    endif
-  elsif handle == scope_handle
+    endunless
+  elsif scope_handles contains handle
     echo 'yes'
   endif
 -%}

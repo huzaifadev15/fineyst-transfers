@@ -1,3 +1,5 @@
+{%- capture in_scope -%}{% render 'product-scope', scope: section.settings.product_scope, handle: product.handle %}{%- endcapture -%}
+{%- if in_scope contains 'yes' -%}
 <style>
   .main-product-premium-dtf .pdp-features--grid {
     display: grid;
@@ -255,6 +257,8 @@
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
+  .gang-film-fixed { width: fit-content; cursor: default; }
+  .gang-film-note { font-size: 13px; color: var(--color-text-muted, #6b7280); margin: 8px 0 0; }
   .gang-film-check { color: var(--brand-text, #82C341); display: flex; align-items: center; }
 
   .main-product-premium-dtf .btn-checkout { display: block; width: 100%; background: #0B3D2E; color: #fff; border: none; border-radius: 10px; padding: 18px 24px; font-size: 1rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.15s; margin-top: 16px; text-align: center; }
@@ -282,6 +286,19 @@
     assign rating_count = product.metafields.reviews.rating_count
   endif
 
+  comment
+    UV DTF gang sheet upload: one film, its own sheet sizes, and wording for hard surfaces instead of garments.
+  endcomment
+  assign is_uv_upload = false
+  if product.handle == 'uv-dtf-gang-sheet-upload'
+    assign is_uv_upload = true
+    assign rating_count = product.metafields.reviews.rating_count
+  endif
+  assign is_gang_upload = false
+  if is_dtf_upload or is_uv_upload
+    assign is_gang_upload = true
+  endif
+
   assign max_discount = 0
   assign first_film_id = ''
   for block in section.blocks
@@ -295,18 +312,53 @@
     endif
   endfor
   assign builder_base = section.settings.builder_url | default: '/apps/gang-sheet-builder'
+
+  assign unit_price = section.settings.unit_price
+  if is_uv_upload
+    comment
+      Worked out from the sheet sizes below, rounded up to a whole cent, so it can never drift from them or understate the price.
+    endcomment
+    assign lowest_rate = 0
+    for block in section.blocks
+      if block.type == 'sheet_size'
+        assign block_area = section.settings.sheet_width | times: 12.0 | times: block.settings.size_ft
+        if block_area > 0
+          assign block_rate = block.settings.price | remove: '$' | remove: ',' | times: 100.0 | divided_by: block_area
+          if lowest_rate == 0 or block_rate < lowest_rate
+            assign lowest_rate = block_rate
+          endif
+        endif
+      endif
+    endfor
+    if lowest_rate > 0
+      assign unit_price = lowest_rate | ceil | money | append: '/sq in'
+    endif
+  endif
 -%}
 
-<section class="main-product main-product-premium-dtf pdp{% if is_dtf_upload %} pdp--gang-upload{% endif %}" data-sheet-width="{{ section.settings.sheet_width }}">
+<section class="main-product main-product-premium-dtf pdp{% if is_gang_upload %} pdp--gang-upload{% endif %}" data-sheet-width="{{ section.settings.sheet_width }}">
   <div class="container pdp-inner">
 
     <div class="pdp-media">
       {%- assign image_count = product.images.size -%}
       {%- assign custom_gallery_assets = 't3.webp|t1.webp|dtf image 4.webp|dtf images 2.webp|upload dtf.webp' | split: '|' -%}
       {%- assign use_custom_gallery = false -%}
+      {%- assign gallery_lead = blank -%}
+      {%- assign gallery_offset = 0 -%}
+      {%- assign gallery_lead_alt = 'Roll of clear gang sheet film printed with rows of colorful designs' -%}
       {%- if product.handle == 'premium-dtf-gang-sheets' -%}
         {%- assign use_custom_gallery = true -%}
         {%- assign gallery_image_count = custom_gallery_assets.size -%}
+      {%- elsif is_uv_upload -%}
+        {%- comment -%} The product's own gang sheet photo first, then the UV DTF photos from the UV DTF builder page. {%- endcomment -%}
+        {%- assign use_custom_gallery = true -%}
+        {%- assign custom_gallery_assets = 'uv img.jpg|uv img 2.webp|uv-dtf-transfers.webp|uv img4.webp' | split: '|' -%}
+        {%- assign gallery_image_count = custom_gallery_assets.size -%}
+        {%- if product.featured_image != blank -%}
+          {%- assign gallery_lead = product.featured_image -%}
+          {%- assign gallery_offset = 1 -%}
+          {%- assign gallery_image_count = gallery_image_count | plus: 1 -%}
+        {%- endif -%}
       {%- else -%}
         {%- assign gallery_image_count = image_count -%}
         {%- if image_count > 0 -%}
@@ -323,16 +375,35 @@
 
         <div class="gallery-main" data-gallery-main>
           {%- if use_custom_gallery -%}
+            {%- if gallery_lead != blank -%}
+              <div class="gallery-slide is-active" data-gallery-slide>
+                <img src="{{ gallery_lead | image_url: width: 1100 }}"
+                     width="{{ gallery_lead.width }}" height="{{ gallery_lead.height }}"
+                     srcset="{% render 'image-srcset', image: gallery_lead, widths: '360, 540, 720, 900, 1100' %}"
+                     alt="{{ gallery_lead_alt }}"
+                     loading="eager" fetchpriority="high"
+                     sizes="(min-width: 1440px) 550px, (min-width: 1101px) 40vw, (min-width: 768px) 36vw, calc(100vw - 48px)">
+              </div>
+            {%- endif -%}
             {%- for asset in custom_gallery_assets -%}
-              <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-gallery-slide>
+              {%- assign slide_index = forloop.index | plus: gallery_offset -%}
+              {%- assign asset_w = 1254 -%}
+              {%- assign asset_h = 1254 -%}
+              {%- if is_uv_upload -%}
+                {%- capture asset_dims -%}{% render 'asset-size', file: asset %}{%- endcapture -%}
+                {%- assign asset_dims = asset_dims | split: '"' -%}
+                {%- assign asset_w = asset_dims[1] | default: 640 -%}
+                {%- assign asset_h = asset_dims[3] | default: 640 -%}
+              {%- endif -%}
+              <div class="gallery-slide{% if slide_index == 1 %} is-active{% endif %}" data-gallery-slide>
                 <img src="{{ asset | asset_url }}"
-                     width="1254" height="1254"
+                     width="{{ asset_w }}" height="{{ asset_h }}"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
-                     loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}"
-                     {% unless forloop.first %}decoding="async"{% endunless %}
-                     {% if forloop.first %}fetchpriority="high"{% endif %}
+                     loading="{% if slide_index <= 2 %}eager{% else %}lazy{% endif %}"
+                     {% unless slide_index == 1 %}decoding="async"{% endunless %}
+                     {% if slide_index == 1 %}fetchpriority="high"{% endif %}
                      sizes="(min-width: 1440px) 550px, (min-width: 1101px) 40vw, (min-width: 768px) 36vw, calc(100vw - 48px)">
               </div>
             {%- endfor -%}
@@ -411,12 +482,26 @@
       {%- if gallery_image_count > 1 -%}
         <div class="gallery-thumbs">
           {%- if use_custom_gallery -%}
+            {%- if gallery_lead != blank -%}
+              <button class="gallery-thumb is-active" type="button" data-gallery-thumb data-index="0" aria-label="View image 1">
+                <img src="{{ gallery_lead | image_url: width: 200 }}" width="{{ gallery_lead.width }}" height="{{ gallery_lead.height }}" sizes="80px" alt="{{ gallery_lead_alt }}" loading="lazy" decoding="async">
+              </button>
+            {%- endif -%}
             {%- for asset in custom_gallery_assets -%}
-              <button class="gallery-thumb{% if forloop.first %} is-active{% endif %}" type="button"
-                      data-gallery-thumb data-index="{{ forloop.index0 }}"
-                      aria-label="View image {{ forloop.index }}">
+              {%- assign slide_index = forloop.index | plus: gallery_offset -%}
+              {%- assign asset_w = 1254 -%}
+              {%- assign asset_h = 1254 -%}
+              {%- if is_uv_upload -%}
+                {%- capture asset_dims -%}{% render 'asset-size', file: asset %}{%- endcapture -%}
+                {%- assign asset_dims = asset_dims | split: '"' -%}
+                {%- assign asset_w = asset_dims[1] | default: 640 -%}
+                {%- assign asset_h = asset_dims[3] | default: 640 -%}
+              {%- endif -%}
+              <button class="gallery-thumb{% if slide_index == 1 %} is-active{% endif %}" type="button"
+                      data-gallery-thumb data-index="{{ slide_index | minus: 1 }}"
+                      aria-label="View image {{ slide_index }}">
                 <img src="{{ asset | asset_url }}"
-                     width="1254" height="1254"
+                     width="{{ asset_w }}" height="{{ asset_h }}"
                      srcset="{% render 'asset-srcset', file: asset %}"
                      {% render 'asset-size', file: asset %}
                      sizes="80px" alt="{%- capture asset_alt -%}{% render 'asset-alt', file: asset, fallback: product.title %}{%- endcapture -%}{{ asset_alt | escape }}"
@@ -494,8 +579,8 @@
       <div class="pdp-meta">
         <span class="pdp-meta-item pdp-meta-price">
           <strong>As Low As</strong>
-          {% if section.settings.unit_price != blank %}
-            {{ section.settings.unit_price }}
+          {% if unit_price != blank %}
+            {{ unit_price }}
           {% else %}
             {{ product.price | money }}
           {% endif %}
@@ -512,6 +597,32 @@
       </div>
 
       <ul class="pdp-features pdp-features--grid">
+        {%- if is_uv_upload %}
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+          <span>{{ section.settings.feature_1 | escape }}</span>
+        </li>
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 10h8M12 14h8"/></svg>
+          <span>{{ section.settings.feature_2 | escape }}</span>
+        </li>
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h16M6 15V9h12v6M8 19h8"/><path d="M4 4l16 16"/></svg>
+          <span>{{ section.settings.feature_3 | escape }}</span>
+        </li>
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v10l-6 6H4z"/><path d="M20 14h-6v6"/></svg>
+          <span>{{ section.settings.feature_4 | escape }}</span>
+        </li>
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-1.5 16h-9z"/><path d="M6.6 10h10.8"/></svg>
+          <span>{{ section.settings.feature_5 | escape }}</span>
+        </li>
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          <span>{{ section.settings.feature_6 | escape }}</span>
+        </li>
+        {%- else %}
         <li>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3l3 2 3-2 5 3-2 4-2-1v12H8V9L6 10 4 6z"/></svg>
           <span>{% if is_dtf_upload %}Vibrant, full-color DTF printing{% else %}{{ product.metafields.custom.feature_1.value | default: section.settings.feature_1 | escape }}{% endif %}</span>
@@ -528,6 +639,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
           <span>{% if is_dtf_upload %}Nine lengths from 1 to 40 feet{% else %}{{ product.metafields.custom.feature_4.value | default: section.settings.feature_4 | escape }}{% endif %}</span>
         </li>
+        {%- endif %}
       </ul>
 
       <div class="pdp-strip">
@@ -537,6 +649,11 @@
         <span class="pdp-strip-item pdp-delivery">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
           Eligible gang sheets ship within 24 hours
+        </span>
+        {%- elsif is_uv_upload -%}
+        <span class="pdp-strip-item pdp-delivery">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
+          Gang sheets ship within 24 hours
         </span>
         {%- else -%}
         <span class="pdp-strip-item pdp-delivery" data-delivery data-cutoff-hour="{{ section.settings.cutoff_hour }}">
@@ -691,6 +808,19 @@
       <div class="pdp-form" id="size-select">
         <div class="gang-sheet-form" data-gang-form>
 
+          {%- if is_uv_upload -%}
+          {%- comment -%} One film, so there is nothing to pick. The hooks let the cart, builder link and Design Studio read it like a chosen film. {%- endcomment -%}
+          <div class="gang-film-section">
+            <h2 class="gang-section-title">Film type</h2>
+            <div class="gang-film-btn gang-film-fixed is-active" data-gang-film data-film-id="uv-dtf">
+              <span class="gang-film-name">UV DTF</span>
+              <span class="gang-film-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+              </span>
+            </div>
+            <p class="gang-film-note">Every sheet on this page is printed on UV DTF film for smooth, hard surfaces.</p>
+          </div>
+          {%- else -%}
           <div class="gang-film-section">
             <h2 class="gang-section-title">Select film style</h2>
             <div class="gang-films" data-gang-films>
@@ -717,15 +847,16 @@
               {% endfor %}
             </div>
           </div>
+          {%- endif %}
 
           <div class="gang-size-section">
             <h2 class="gang-section-title">Select your size</h2>
-            <p class="gang-size-help">{% if is_dtf_upload %}Upload a finished sheet above. Need to arrange separate designs? Use our{% else %}Don't have a gang sheet ready to go? Use our{% endif %} <a href="{{ builder_base }}"{% if is_dtf_upload %} data-gang-builder-link data-builder-base="{{ builder_base }}"{% endif %}>Online Builder</a>{% if section.settings.template_url != blank %} or <a href="{{ section.settings.template_url }}">Download a Template</a>{% endif %}</p>
+            <p class="gang-size-help">{% if is_gang_upload %}Upload a finished sheet above. Need to arrange separate designs? Use our{% else %}Don't have a gang sheet ready to go? Use our{% endif %} <a href="{{ builder_base }}"{% if is_gang_upload %} data-gang-builder-link data-builder-base="{{ builder_base }}"{% endif %}>Online Builder</a>{% if section.settings.template_url != blank %} or <a href="{{ section.settings.template_url }}">Download a Template</a>{% endif %}</p>
 
             <div class="gang-size-table" data-gang-size-table>
               <div class="gang-size-row gang-size-row--head">
                 <span>Width (inches)</span>
-                <span>Height (Feet)</span>
+                <span>{% if is_uv_upload %}Length{% else %}Height (Feet){% endif %}</span>
                 <span>Price</span>
                 <span>Qty</span>
                 <span>Total</span>
@@ -738,13 +869,13 @@
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
                 </div>
                 <div class="gang-size-cell">
-                  <span class="gang-size-mlabel" aria-hidden="true">Height (Feet)</span>
-                  <select data-gang-size-select aria-label="Sheet height in feet">
+                  <span class="gang-size-mlabel" aria-hidden="true">{% if is_uv_upload %}Length{% else %}Height (Feet){% endif %}</span>
+                  <select data-gang-size-select aria-label="{% if is_uv_upload %}Sheet length{% else %}Sheet height in feet{% endif %}">
                     {% for block in section.blocks %}
                       {% if block.type == 'sheet_size' %}
                         <option
                           value="{{ block.id }}"
-                          data-ft="{{ block.settings.label | strip | split: ' ' | first }}"
+                          data-ft="{% if block.settings.size_ft != blank %}{{ block.settings.size_ft | strip }}{% else %}{{ block.settings.label | strip | split: ' ' | first }}{% endif %}"
                           data-price="{{ block.settings.price }}"
                           data-compare="{{ block.settings.compare_price }}"
                           data-discount="{{ block.settings.discount_pct }}"
@@ -794,7 +925,13 @@
       {% render 'pdp-upsell' %}
        {%- assign gang_offer_block = section.blocks | where: 'type', 'sheet_size' | first -%}
        {%- if gang_offer_block != blank -%}
-         {% render 'product-schema', offer_price_override: gang_offer_block.settings.price, offer_width_inches: section.settings.sheet_width, offer_height_inches: 12 %}
+         {%- assign offer_height = 12 -%}
+         {%- assign schema_description = '' -%}
+         {%- if is_uv_upload -%}
+           {%- assign offer_height = gang_offer_block.settings.size_ft | times: 12 -%}
+           {%- assign schema_description = section.settings.schema_description -%}
+         {%- endif -%}
+         {% render 'product-schema', offer_price_override: gang_offer_block.settings.price, offer_width_inches: section.settings.sheet_width, offer_height_inches: offer_height, description_override: schema_description %}
        {%- endif -%}
        {%- comment -%}
       {% if product.description != blank %}
@@ -899,7 +1036,7 @@
   window.addEventListener('pageshow', updateSize);
   updateSize();
 
-  form.querySelectorAll('[data-gang-film]').forEach(btn => {
+  form.querySelectorAll('button[data-gang-film]').forEach(btn => {
     btn.addEventListener('click', () => {
       form.querySelectorAll('[data-gang-film]').forEach(b => {
         b.classList.remove('is-active');
@@ -921,11 +1058,13 @@
   });
 })();
 </script>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Premium DTF Product",
   "settings": [
+    { "type": "text", "id": "product_scope", "label": "Only for product", "info": "Product handle, or several separated by commas. Put ! in front to show for every product except those. Leave blank for all products." },
     { "type": "text", "id": "badge_text", "label": "Title badge", "default": "Fineyst ULTRA" },
     { "type": "text", "id": "unit_price", "label": "\"As low as\" price", "default": "$0.02/sq in" },
     { "type": "text", "id": "fulfillment_note", "label": "Fulfillment note", "default": "Ships from us" },
@@ -937,6 +1076,9 @@
     {"type": "text", "id": "feature_2", "label": "Feature 2 text", "default": "Vibrant Colors & Ultra-Fine Details"},
     {"type": "text", "id": "feature_3", "label": "Feature 3 text", "default": "No Heat Press Required"},
     {"type": "text", "id": "feature_4", "label": "Feature 4 text", "default": "Quality Printing You Can Trust"},
+    {"type": "text", "id": "feature_5", "label": "Feature 5 text", "info": "UV DTF Gang Sheet Upload only. That page shows features 1 to 6 from these settings."},
+    {"type": "text", "id": "feature_6", "label": "Feature 6 text", "info": "UV DTF Gang Sheet Upload only."},
+    {"type": "textarea", "id": "schema_description", "label": "Description for search engines", "info": "UV DTF Gang Sheet Upload only. Replaces the product description in the structured data."},
     {"type": "paragraph", "content": "These are fallback texts. For each product, edit custom.feature_1 through custom.feature_4 in product metafields. Product-specific values override these defaults."},
     { "type": "text", "id": "volume_text", "label": "Volume discount text", "default": "Buy More & Save Up To 62%" },
     { "type": "url", "id": "volume_link", "label": "Volume discount link" },
@@ -956,6 +1098,7 @@
       "name": "Sheet Size",
       "settings": [
         { "type": "text", "id": "label", "label": "Size label", "default": "1 Foot" },
+        { "type": "text", "id": "size_ft", "label": "Length in feet", "info": "Needed when the label is not in feet, such as 0.5 for 6 Inches. Otherwise the number in the label is used." },
         { "type": "text", "id": "price", "label": "Price (display)", "default": "$16.99" },
         { "type": "text", "id": "compare_price", "label": "Compare-at price" },
         { "type": "text", "id": "discount_pct", "label": "Discount % (leave blank for none)" },

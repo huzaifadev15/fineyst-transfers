@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-31T22:23:35.883Z",
+ "results": [
+  {
+   "group": "uploads",
+   "test": "Accepted: a.png",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.jpg",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.jpeg",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.webp",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.svg",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.pdf",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "uploads",
+   "test": "Accepted: a.ai",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "pageErrors": [
+  "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failedRequests": []
+}

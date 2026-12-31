@@ -26,7 +26,7 @@ for (const key of ['home',...Object.keys(products)]) {
   const defaults = JSON.parse(schema.split('{% endschema %}')[0]).settings;
   for(const setting of defaults) section.settings[setting.id] ??= setting.default;
   section.blocks = (section.block_order||[]).map(id=>({...section.blocks[id],id}));
-  const source = body.replace(/{%-?\s*render\s+'(?!pdp-price-calc|fineyst-uv-bands)[^%]*%}/g,'');
+  const source = body.replace(/{%-?\s*render\s+'(?!pdp-price-calc|fineyst-uv-bands|product-scope)[^%]*%}/g,'');
   html[key] = engine.parseAndRenderSync(source,{section,product:catalog[handle],all_products:catalog});
 }
 // Feed sample references to the serializer in isolation. No upload success is simulated.
