@@ -282,22 +282,21 @@
                 <button type="button" class="cart-item__remove" data-cart-remove>Remove</button>
               </div>
 
-              <div class="cart-item__total">
+                            <div class="cart-item__total">
                 {%- assign display_was_cents = item.original_line_price -%}
+                {%- assign display_now_cents = item.final_line_price -%}
                 {%- if custom_unit_cents > 0 -%}
+                  {%- assign display_now_cents = custom_unit_cents | times: item.quantity -%}
                   {%- if custom_base_cents > custom_unit_cents -%}
                     {%- assign display_was_cents = custom_base_cents | times: item.quantity -%}
                   {%- else -%}
-                    {%- assign display_now_cents = item.final_line_price -%}
-{%- if custom_unit_cents > 0 -%}
-  {%- assign display_now_cents = custom_unit_cents | times: item.quantity -%}
-{%- endif -%}
-<s class="cart-item__was" data-cart-item-was {% unless display_was_cents > display_now_cents %}hidden{% endunless %}>
-  {%- if display_was_cents > display_now_cents -%}{{ display_was_cents | money }}{%- endif -%}
-</s>
-                <span class="cart-item__price" data-cart-item-price>
-                  {% if custom_unit_cents > 0 %}{{ custom_unit_cents | times: item.quantity | money }}{% else %}{{ item.final_line_price | money }}{% endif %}
-                </span>
+                    {%- assign display_was_cents = 0 -%}
+                  {%- endif -%}
+                {%- endif -%}
+                <s class="cart-item__was" data-cart-item-was {% unless display_was_cents > display_now_cents %}hidden{% endunless %}>
+                  {%- if display_was_cents > display_now_cents -%}{{ display_was_cents | money }}{%- endif -%}
+                </s>
+                <span class="cart-item__price" data-cart-item-price>{{ display_now_cents | money }}</span>
               </div>
 
             </div>
