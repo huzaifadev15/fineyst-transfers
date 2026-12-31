@@ -63,7 +63,7 @@ const url='http://127.0.0.1:9292/products/dtf-transfers';
    g.font='bold 39px Arial';g.fillText('SAMPLE',300,420);
    return cv.toDataURL('image/'+format).split(',')[1];
  },{w,h,format}),'base64')});
- await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000});await wait(1800);
+ await p.goto(url+(url.includes('?')?'&':'?')+'country=US',{waitUntil:'domcontentloaded',timeout:60000});await wait(1800);
  console.log(await p.title(),await p.evaluate(()=>[typeof document.querySelector('[data-dtf-order]')?.dtfOrder,document.body.innerText.match(/Liquid error.{0,100}/g),document.body.innerText.split('\n').filter(s=>/24 hour/i.test(s)),[...document.scripts].filter(n=>n.src).map(n=>n.src.split('?')[0]).filter(src=>src.includes('dtf-'))]));
  check('Empty cart guard',await get('[data-checkout-btn]').isDisabled());
  const png=await sample('round.png',600,600),jpeg=await sample('wide.jpg',1200,600,'jpeg');

@@ -51,10 +51,12 @@ async function session(browser,group,{width=1440,uploads='ok'}={}){
     if(path.endsWith('/checkout'))return r.fulfill({json:{ok:false,message:'Simulated checkout stop'}});
     return r.abort('blockedbyclient');
   });
-  await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
+  await p.goto(url+'?country=US',{waitUntil:'domcontentloaded',timeout:60000});assert.equal(await p.evaluate(()=>Shopify.country),'US'); // Products are not sold in every market, so the audit always shops as US.
   await p.waitForFunction(()=>document.querySelector('[data-dtf-order]')?.dtfOrder&&window.FineystCartDrawer,null,{timeout:30000});
   s.get=q=>p.locator(q).first();
   s.text=q=>s.get(q).textContent();s.value=q=>s.get(q).inputValue();
+  // Shoppers scroll a control clear of the sticky header before touching it.
+  s.tap=async q=>{await s.get(q).evaluate(e=>{document.documentElement.style.scrollBehavior='auto';e.scrollIntoView({block:'center'})});await p.waitForTimeout(350);await s.get(q).tap()};
   s.fill=(q,v)=>s.get(q).fill(String(v));
   s.sizes=async()=>(await Promise.all(['w','h','qty'].map(k=>s.value('[data-size-'+k+']')))).map(Number);
   s.upload=async(f,ready=true)=>{
@@ -71,6 +73,13 @@ async function session(browser,group,{width=1440,uploads='ok'}={}){
   };
   s.overflow=async()=>{const x=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(x<=1,'Overflow '+x)};
   s.shot=async(q,name)=>{await s.get(q).evaluate(e=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,e.getBoundingClientRect().top+scrollY-190)});await p.waitForTimeout(450);await p.screenshot({path:dir+'/'+name+'.png'})};
+  // Customer route: close button (the open drawer covers the header), then the visible cart icon.
+  s.closeCart=async()=>{await s.get('.fineyst-cart-drawer__close').click();await p.waitForFunction(()=>!document.querySelector('[data-fineyst-cart-drawer]').classList.contains('is-open'))};
+  s.openCart=async()=>{
+    // Phones hide the header while scrolling down and show it on scroll up.
+    await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,300)});await p.waitForTimeout(150);await p.mouse.move(200,400);await p.mouse.wheel(0,-120);await p.waitForTimeout(500);
+    await p.locator('.cart-icon-link:visible').first().click();await p.waitForSelector('[data-fineyst-cart-drawer].is-open');
+  };
   return s;
 }
 const groups={
@@ -146,13 +155,13 @@ const groups={
       assert.equal(s.posts.length,0);assert.match(await s.text('[data-order-status]'),/Upload your artwork/);
       await s.get('[data-checkout-btn]').evaluate(e=>{e.disabled=true});
     });
-    const cases=[['PNG transparent',await s.image('a.png',600,600,'image/png'),[2,2,1]],['PNG opaque',svgFile('x.svg',1,1),null],['JPG',await s.image('b.jpg',1200,600,'image/jpeg'),[4,2,1]],['WEBP',await s.image('c.webp',900,600,'image/webp'),[3,2,1]],['SVG',svgFile('d.svg',600,300),[2,1,1]],['PDF single page',{name:'e.pdf',mimeType:'application/pdf',buffer:pdf()},[3,2,1]]].filter(c=>c[2]);
+    const cases=[['PNG transparent',await s.image('a.png',600,600,'image/png'),[2,2,1]],['PNG opaque',svgFile('x.svg',1,1),null],['JPG',await s.image('b.jpg',1200,600,'image/jpeg'),[4,2,1]],['WEBP',await s.image('c.webp',900,600,'image/webp'),[3,2,1]],['SVG',svgFile('d.svg',600,300),[2,1,1]],['PDF single page',{name:'e.pdf',mimeType:'application/pdf',buffer:pdf()},[3,2,1]],['AI PDF-compatible',{name:'e.ai',mimeType:'application/postscript',buffer:pdf()},[3,2,1]]].filter(c=>c[2]);
     for(const [name,file,want] of cases)await test('SIMULATED upload '+name,async()=>{
       await s.upload(file);assert.deepEqual(await s.sizes(),want);assert(!await s.disabled(),await s.text('[data-order-status]'));
       if(name==='PNG transparent')assert.equal(await s.get('[data-canvas-art]').evaluate(i=>{const c=document.createElement('canvas'),g=c.getContext('2d');g.drawImage(i,0,0);return g.getImageData(0,0,1,1).data[3]}),0);
       await s.get('.upload-file-remove').click();assert(await s.disabled());
     });
-    const invalid=[['corrupt PNG',{name:'x.png',mimeType:'image/png',buffer:Buffer.from('nope')}],['TXT',{name:'x.txt',mimeType:'text/plain',buffer:Buffer.from('hi')}],['EPS',{name:'x.eps',mimeType:'application/postscript',buffer:Buffer.from('%!PS')}],['empty file',{name:'x.png',mimeType:'image/png',buffer:Buffer.alloc(0)}],['blank transparent',svgFile('x.svg',50,50,'')],['scripted SVG',svgFile('x.svg',50,50,'<script>1</script><rect width="9" height="9"/>')],['renamed PDF',{name:'x.pdf',mimeType:'application/pdf',buffer:Buffer.from('hello')}]];
+    const invalid=[['corrupt PNG',{name:'x.png',mimeType:'image/png',buffer:Buffer.from('nope')}],['TXT',{name:'x.txt',mimeType:'text/plain',buffer:Buffer.from('hi')}],['TIFF',{name:'x.tif',mimeType:'image/tiff',buffer:Buffer.from('II*\0\x08\0\0\0\0\0\0\0\0\0','latin1')}],['AI without PDF content',{name:'x.ai',mimeType:'application/postscript',buffer:Buffer.from('%!PS-Adobe')}],['EPS',{name:'x.eps',mimeType:'application/postscript',buffer:Buffer.from('%!PS')}],['empty file',{name:'x.png',mimeType:'image/png',buffer:Buffer.alloc(0)}],['blank transparent',svgFile('x.svg',50,50,'')],['scripted SVG',svgFile('x.svg',50,50,'<script>1</script><rect width="9" height="9"/>')],['renamed PDF',{name:'x.pdf',mimeType:'application/pdf',buffer:Buffer.from('hello')}]];
     for(const [name,file] of invalid)await test('Rejects '+name,async()=>{
       await s.upload(file);assert(await s.disabled());const m=await s.text('.upload-file-err');assert(m.length>10);await s.get('.upload-file-remove').click();return m;
     });
@@ -231,7 +240,7 @@ const groups={
     });
     await test('SIMULATED drawer subtotal and checkout payload match $10.73',async()=>{
       assert.equal((await s.text('[data-cart-drawer-subtotal]')).trim(),'$10.73');await p.waitForTimeout(400);await p.screenshot({path:dir+'/cart-1440.png'});
-      await p.evaluate(()=>window.FineystCartDrawer.checkoutCart().catch(()=>{}));
+      await s.get('[data-cart-drawer-checkout]').click();await p.getByText('Simulated checkout stop').first().waitFor();
       const l=s.posts.find(x=>x.path.endsWith('/checkout')).body.lineItems;payloads.checkout={lineItems:l};
       assert.equal(l.reduce((n,i)=>n+Math.round(i.unitPrice*100)*i.quantity,0),1073);
       assert(l.every(i=>i.film==='UV DTF'&&i.productTitle==='UV DTF Perma Stickers'&&!('sheetFt' in i)&&i.artworkUrls.length===1));
@@ -241,15 +250,15 @@ const groups={
       const sub=async t=>p.waitForFunction(x=>document.querySelector('[data-cart-drawer-subtotal]').textContent.trim()===x&&!document.querySelector('[data-fineyst-cart-drawer]').classList.contains('is-busy'),t);
       await s.get('[data-cart-drawer-action="increase"]').click();await sub('$20.72');
       await s.get('[data-cart-drawer-action="decrease"]').click();await sub('$10.73');
-      s.cart[0].quantity=14;await p.evaluate(()=>window.FineystCartDrawer.open());await sub('$140.60');await s.get('[data-cart-drawer-action="increase"]').click();await sub('$120.74');
+      s.cart[0].quantity=14;await s.closeCart();await s.openCart();await sub('$140.60');await s.get('[data-cart-drawer-action="increase"]').click();await sub('$120.74');
       await s.get('[data-cart-drawer-action="remove"]').click();await sub('$0.74');
     });
     await test('SIMULATED legacy $0.00 cart line cannot check out',async()=>{
       s.cart=[{id:44522159505507,quantity:1,properties:{},uid:9}];const n=s.posts.length;
-      const m=await p.evaluate(()=>window.FineystCartDrawer.checkoutCart().then(()=>'accepted',e=>e.message));assert.match(m,/UV DTF sticker is missing artwork/);assert.equal(s.posts.length,n);return m;
+      await s.closeCart();await s.openCart();await p.waitForFunction(()=>document.querySelector('[data-cart-drawer-subtotal]').textContent.trim()==='$0.00');await s.get('[data-cart-drawer-checkout]').click();const e=p.getByText(/UV DTF sticker is missing artwork/).first();await e.waitFor();const m=await e.textContent();assert.match(m,/UV DTF sticker is missing artwork/);assert.equal(s.posts.length,n);return m;
     });
     await test('Calculator size carries into the upload',async()=>{
-      await p.goto(url+'?w=8&h=8&qty=50',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.querySelector('[data-dtf-order]')?.dtfOrder);
+      await p.goto(url+'?country=US&w=8&h=8&qty=50',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.querySelector('[data-dtf-order]')?.dtfOrder);
       await s.upload(svgFile('q.svg',600,600));assert.deepEqual(await s.sizes(),[8,8,50]);assert.equal(await s.text(total),'Subtotal $245.00');
     });
   },
@@ -306,17 +315,25 @@ const responsive=list=>async b=>{
     await test('Page overflow and layout '+w,async()=>{await s.overflow();if([1440,768,390].includes(w))await p.screenshot({path:dir+'/product-'+w+'.png'})});
     await s.upload([await s.image('A.png',600,600,'image/png'),await s.image('B.png',600,600,'image/png')]);
     await test('Touch upload, sizing and totals '+w,async()=>{
-      await p.locator('[data-designs] button').first().tap();await s.fill('[data-size-w]',10);assert.equal(await s.text('[data-order-total]'),'Subtotal $10.73');
-      await s.get('[data-stepper="q:up"]').tap();assert.equal(await s.text('[data-order-total]'),'Subtotal $20.72');await s.get('[data-stepper="q:dn"]').tap();
-      await s.get('.size-tab[data-size-tab="popular"]').tap();await s.get('[data-popular-select]').selectOption({index:1});assert.equal(await s.text('[data-order-total]'),'Subtotal $1.48');await s.fill('[data-size-w]',10);
-      await s.get('[data-canvas-zoom]').tap();await s.get('[data-canvas-zoom]').tap();assert(!await s.disabled());await s.overflow();
+      await s.tap('[data-designs] button');await s.fill('[data-size-w]',10);assert.equal(await s.text('[data-order-total]'),'Subtotal $10.73');
+      await s.tap('[data-stepper="q:up"]');assert.equal(await s.text('[data-order-total]'),'Subtotal $20.72');await s.tap('[data-stepper="q:dn"]');assert.equal(await s.text('[data-order-total]'),'Subtotal $10.73');
+      await s.tap('.size-tab[data-size-tab="popular"]');await s.get('[data-popular-select]').selectOption({index:1});assert.equal(await s.text('[data-order-total]'),'Subtotal $1.48');await s.fill('[data-size-w]',10);
+      await s.tap('[data-canvas-zoom]');await s.tap('[data-canvas-zoom]');assert(!await s.disabled());await s.overflow();
       if([768,390].includes(w)){await s.shot('[data-sizes]','sizes-'+w);await s.shot('[data-editor]','editor-'+w)}
     });
+    await test('Header spacing survives hide, resize and load '+w,async()=>{
+      const pad=()=>p.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('main')).paddingTop));
+      await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)});await p.waitForTimeout(400);const rest=await pad();assert(rest>100,'offset '+rest);
+      await p.evaluate(()=>scrollTo(0,700));await p.waitForTimeout(100);await p.evaluate(()=>dispatchEvent(new Event('resize')));assert.equal(await pad(),rest);
+      await p.waitForTimeout(500);await p.evaluate(()=>dispatchEvent(new Event('resize')));assert.equal(await pad(),rest);
+      // The first control must be reachable below the header at the top of the page.
+      await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);await p.locator('[data-designs] button').first().tap();return rest+'px';
+    });
     await test('Accordion, guide and cart drawer '+w,async()=>{
-      await p.locator('.pdp-acc-btn').first().tap();await p.waitForTimeout(350);await s.fill('[data-dtf-calculator] [data-quantity]',50);assert.match(await s.text('[data-dtf-calculator] output'),/350\.00/);await s.overflow();
+      await s.tap('.pdp-acc-btn');await p.waitForTimeout(350);await s.fill('[data-dtf-calculator] [data-quantity]',50);assert.match(await s.text('[data-dtf-calculator] output'),/350\.00/);await s.overflow();
       if([768,390].includes(w)){await s.shot('.pdp-details','details-'+w);await s.shot('.media-split','application-'+w);await s.shot('#how-to-apply-uv-dtf','steps-'+w);await s.shot('.feature-tiles','surfaces-'+w)}
-      await s.get('[data-checkout-btn]').tap();await p.waitForSelector('[data-fineyst-cart-drawer].is-open');await p.waitForTimeout(400);assert.equal((await s.text('[data-cart-drawer-subtotal]')).trim(),'$10.73');await s.overflow();
-      if(w===390)await p.screenshot({path:dir+'/cart-390.png'});
+      await s.tap('[data-checkout-btn]');await p.waitForSelector('[data-fineyst-cart-drawer].is-open');await p.waitForTimeout(400);assert.equal((await s.text('[data-cart-drawer-subtotal]')).trim(),'$10.73');await s.overflow();await s.closeCart();await s.openCart();
+      await p.waitForTimeout(600);if(w===390)await p.screenshot({path:dir+'/cart-390.png'});
     });
     await p.context().close();
   }

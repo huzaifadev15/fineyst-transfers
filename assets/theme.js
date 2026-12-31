@@ -1392,23 +1392,19 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!header || !navbar) return;
 
     function measure() {
-      var wasHidden = header.classList.contains('header-hidden');
-      if (wasHidden) header.classList.remove('header-hidden');
-
-      // The header is position:fixed, so these rects are already viewport
-      // relative and constant. Adding scrollY here would inflate the offset by
-      // however far the page happened to be scrolled when measure() re-ran.
-      var navBottom = navbar.getBoundingClientRect().bottom;
+      // Measure from the header's own top edge. It slides off screen on phones
+      // (header-hidden, 0.3s transition), so viewport positions are wrong while
+      // it is hidden or moving and would pull the page up underneath it.
+      var headerTop = header.getBoundingClientRect().top;
+      var navBottom = navbar.getBoundingClientRect().bottom - headerTop;
       var capsule = header.querySelector('.capsule-tabs-wrap');
       var bottom = capsule
-        ? capsule.getBoundingClientRect().bottom
+        ? capsule.getBoundingClientRect().bottom - headerTop
         : navBottom;
 
       var root = document.documentElement;
       root.style.setProperty('--nav-bottom', Math.round(navBottom) + 'px');
       root.style.setProperty('--header-offset', Math.round(bottom + 8) + 'px');
-
-      if (wasHidden) header.classList.add('header-hidden');
     }
 
     measure();

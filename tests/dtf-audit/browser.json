@@ -273,25 +273,27 @@
   ],
   "errors": [
     "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
-    "TypeError: Failed to fetch\n    at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379)\n    at https://hjpvga-ub.myshopify.com/cdn/wpm/bc50d2325wfc30a9cap0b53a4c9m90cc2209m.js:1:93064",
+    "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+    "Failed to load resource: net::ERR_FAILED",
     "Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.sh",
     "Failed to load resource: the server responded with a status of 403 ()"
   ],
   "network": [
     "net::ERR_BLOCKED_BY_CLIENT.Inspector https://hjpvga-ub.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "net::ERR_FAILED http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js",
     "net::ERR_BLOCKED_BY_CLIENT.Inspector https://www.google-analytics.com/g/collect",
-    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/api/collect",
-    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://www.google.com/g/collect",
-    "net::ERR_ABORTED http://127.0.0.1:9292/cdn/shop/videos/c/vp/93e6f9d846114a3c8ef3b79801589d74/93e6f9d846114a3c8ef3b79801589d74.HD-1080p-7.2Mbps-103930596.mp4",
     "net::ERR_BLOCKED_BY_CLIENT.Inspector https://otlp-http-production.shopifysvc.com/v1/metrics",
-    "net::ERR_ABORTED http://127.0.0.1:9292/web-pixels@c50d2325wfc30a9cap0b53a4c9m90cc2209/custom/web-pixel-200802403@4/sandbox/modern/products/dtf-transfers",
-    "net::ERR_ABORTED http://127.0.0.1:9292/web-pixels@c50d2325wfc30a9cap0b53a4c9m90cc2209/custom/web-pixel-shopify-custom-pixel@0541/sandbox/modern/products/dtf-transfers",
-    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/shopify_pay/accelerated_checkout",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://www.google.com/g/collect",
     "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/.well-known/shopify/monorail/unstable/produce_batch",
     "403 https://shop.app/pay/hop",
     "net::ERR_BLOCKED_BY_RESPONSE https://shop.app/pay/hop",
-    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://r.clarity.ms/collect",
+    "net::ERR_ABORTED http://127.0.0.1:9292/web-pixels@c50d2325wfc30a9cap0b53a4c9m90cc2209/custom/web-pixel-200802403@4/sandbox/modern/products/dtf-transfers",
+    "net::ERR_ABORTED http://127.0.0.1:9292/web-pixels@c50d2325wfc30a9cap0b53a4c9m90cc2209/custom/web-pixel-shopify-custom-pixel@0541/sandbox/modern/products/dtf-transfers",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector https://h.clarity.ms/collect",
+    "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/api/collect",
+    "net::ERR_ABORTED http://127.0.0.1:9292/cdn/shop/videos/c/vp/93e6f9d846114a3c8ef3b79801589d74/93e6f9d846114a3c8ef3b79801589d74.HD-1080p-7.2Mbps-103930596.mp4",
     "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/.well-known/shopify/fec/produce",
+    "net::ERR_ABORTED http://127.0.0.1:9292/cdn/shop/t/5/assets/dtf-video-6.mp4",
     "net::ERR_BLOCKED_BY_CLIENT.Inspector http://127.0.0.1:9292/apps/gang-sheet-builder/upload"
   ]
 }
