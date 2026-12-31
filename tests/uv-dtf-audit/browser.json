@@ -212,7 +212,19 @@
     },
     {
       "group": "responsive",
+      "test": "Header spacing survives hide, resize and load 1440",
+      "status": "PASS",
+      "detail": "153px"
+    },
+    {
+      "group": "responsive",
       "test": "Accordion, guide and cart drawer 1440",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Page overflow and layout 1366",
       "status": "PASS",
       "detail": ""
     },
@@ -224,7 +236,37 @@
     },
     {
       "group": "responsive",
+      "test": "Touch upload, sizing and totals 1366",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
       "test": "Touch upload, sizing and totals 768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Header spacing survives hide, resize and load 1366",
+      "status": "PASS",
+      "detail": "153px"
+    },
+    {
+      "group": "responsive",
+      "test": "Header spacing survives hide, resize and load 768",
+      "status": "PASS",
+      "detail": "153px"
+    },
+    {
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 1366",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Page overflow and layout 1280",
       "status": "PASS",
       "detail": ""
     },
@@ -242,7 +284,37 @@
     },
     {
       "group": "responsive",
+      "test": "Touch upload, sizing and totals 1280",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Header spacing survives hide, resize and load 1280",
+      "status": "PASS",
+      "detail": "153px"
+    },
+    {
+      "group": "responsive",
       "test": "Touch upload, sizing and totals 375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Header spacing survives hide, resize and load 375",
+      "status": "PASS",
+      "detail": "172px"
+    },
+    {
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 1280",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Page overflow and layout 390",
       "status": "PASS",
       "detail": ""
     },
@@ -260,9 +332,27 @@
     },
     {
       "group": "responsive",
+      "test": "Touch upload, sizing and totals 390",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
       "test": "Touch upload, sizing and totals 360",
       "status": "PASS",
       "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Header spacing survives hide, resize and load 390",
+      "status": "PASS",
+      "detail": "172px"
+    },
+    {
+      "group": "responsive",
+      "test": "Header spacing survives hide, resize and load 360",
+      "status": "PASS",
+      "detail": "172px"
     },
     {
       "group": "responsive",
@@ -271,10 +361,10 @@
       "detail": ""
     },
     {
-      "group": "responsiveB",
-      "test": "Group completed",
-      "status": "FAIL",
-      "detail": "page.goto: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:9292/products/uv-dtf-perma-stickers\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 390",
+      "status": "PASS",
+      "detail": ""
     },
     {
       "group": "uploads",
@@ -314,6 +404,12 @@
     },
     {
       "group": "uploads",
+      "test": "SIMULATED upload AI PDF-compatible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "uploads",
       "test": "Rejects corrupt PNG",
       "status": "PASS",
       "detail": "This image could not be read. Export it as a PNG or JPG."
@@ -323,6 +419,18 @@
       "test": "Rejects TXT",
       "status": "PASS",
       "detail": "Cannot preview this format. Export a PNG, JPG, SVG or single-page PDF."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects TIFF",
+      "status": "PASS",
+      "detail": "This image could not be read. Export it as a PNG or JPG."
+    },
+    {
+      "group": "uploads",
+      "test": "Rejects AI without PDF content",
+      "status": "PASS",
+      "detail": "Export as a single-page PDF or PNG."
     },
     {
       "group": "uploads",
@@ -393,14 +501,9 @@
   ],
   "externalErrors": [
     "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
-    "TypeError: Failed to fetch |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js) |     at performEligibilityCheck (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
-    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
     "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
     "Failed to load resource: net::ERR_FAILED",
-    "TypeError: Failed to fetch |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379) |     at setRedirectState (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js)",
-    "TypeError: Failed to fetch |     at fetch (event-observer-collector.js:2:875) |     at window2.fetch (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js:1:7379)",
-    "TypeError: Failed to fetch\n    at M (http://127.0.0.1:9292/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter_origin_attribution-2b56bd7e.js:",
-    "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
   ],
   "network": [
     "500 http://127.0.0.1:9292/apps/gang-sheet-builder/upload"
