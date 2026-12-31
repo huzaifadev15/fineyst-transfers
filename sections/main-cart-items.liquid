@@ -59,8 +59,7 @@
           <circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
         </svg>
         <h2 class="cart-empty__title">Your cart is empty</h2>
-        <p class="cart-empty__text">Build a gang sheet or pick a transfer size to get started &mdash; printed and shipped in 24 hours.</p>
-        <div class="cart-empty__actions">
+<p class="cart-empty__text">Build a gang sheet or pick a transfer size to get started. Gang sheets ship within 24 hours.</p>        <div class="cart-empty__actions">
           <a href="{{ routes.all_products_collection_url }}" class="btn btn-accent">Shop transfers</a>
           <a href="/products/build-your-own-gang-sheet" class="btn btn-outline">Build a gang sheet</a>
         </div>
@@ -289,12 +288,13 @@
                   {%- if custom_base_cents > custom_unit_cents -%}
                     {%- assign display_was_cents = custom_base_cents | times: item.quantity -%}
                   {%- else -%}
-                    {%- assign display_was_cents = 0 -%}
-                  {%- endif -%}
-                {%- endif -%}
-                <s class="cart-item__was" data-cart-item-was {% if display_was_cents <= item.final_line_price %}hidden{% endif %}>
-                  {% if custom_unit_cents > 0 %}{{ display_was_cents | money }}{% else %}{{ item.original_line_price | money }}{% endif %}
-                </s>
+                    {%- assign display_now_cents = item.final_line_price -%}
+{%- if custom_unit_cents > 0 -%}
+  {%- assign display_now_cents = custom_unit_cents | times: item.quantity -%}
+{%- endif -%}
+<s class="cart-item__was" data-cart-item-was {% unless display_was_cents > display_now_cents %}hidden{% endunless %}>
+  {%- if display_was_cents > display_now_cents -%}{{ display_was_cents | money }}{%- endif -%}
+</s>
                 <span class="cart-item__price" data-cart-item-price>
                   {% if custom_unit_cents > 0 %}{{ custom_unit_cents | times: item.quantity | money }}{% else %}{{ item.final_line_price | money }}{% endif %}
                 </span>
@@ -320,11 +320,12 @@
           {%- endfor -%}
 
           <div class="cart-summary__row">
-            <span>Shipping</span>
-            <span class="cart-summary__free">Free</span>
-          </div>
+  <span>Shipping</span>
+  <span>Calculated at checkout</span>
+</div>
+<p class="cart-summary__note">Free local delivery on orders $75+ within 10 miles.</p>
 
-          <p class="cart-summary__note">Taxes and any discount codes are applied at checkout.</p>
+          
 
           <button type="submit" name="checkout" class="btn btn-accent cart-summary__checkout" data-cart-checkout>
             Checkout &middot; <span data-cart-checkout-price>{{ cart_display_total | money }}</span>
