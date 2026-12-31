@@ -18,10 +18,12 @@
         <article class="pdp-qa-item" {{ block.shopify_attributes }}>
           <div class="pdp-qa-who">
             <p class="pdp-qa-name">{{ block.settings.name }}</p>
+            {%- unless section.settings.hide_verified -%}
             <span class="pdp-qa-verified">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
               Verified User
             </span>
+            {%- endunless -%}
           </div>
 
           <div class="pdp-qa-main">
@@ -47,6 +49,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Questions & Answers" },
     { "type": "text", "id": "ask_label", "label": "CTA label", "default": "Ask a question" },
     { "type": "url", "id": "ask_link", "label": "CTA link" },
+    { "type": "checkbox", "id": "hide_verified", "label": "Hide Verified User badges", "default": false },
     { "type": "text", "id": "brand", "label": "Answered by", "default": "Fineyst Transfers" }
   ],
   "blocks": [

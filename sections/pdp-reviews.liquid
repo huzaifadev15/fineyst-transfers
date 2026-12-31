@@ -146,16 +146,23 @@
     assign topics = section.settings.topics | default: 'quality,colors,look,transfers,design,size,results,service' | split: ','
   endif
 
+  comment
+    Reviews only: totals, averages, summaries and buyer badges need a verified source.
+  endcomment
+  assign reviews_only = section.settings.reviews_only
+
   assign per_page = section.settings.per_page | default: 5 | plus: 0
   if per_page < 1
     assign per_page = 5
   endif
 -%}
 
-<section class="pdp-reviews" data-per-page="{{ per_page }}">
+<section class="pdp-reviews{% if reviews_only %} pdp-reviews--plain{% endif %}" data-per-page="{{ per_page }}">
   <div class="pdp-reviews-inner">
     <h2 class="pdp-reviews-title">{{ heading }}</h2>
+    {%- if section.settings.note != blank -%}<p class="pdp-reviews-note">{{ section.settings.note | escape }}</p>{%- endif -%}
 
+    {%- unless reviews_only -%}
     <!-- Summary -->
     <div class="rv-summary">
       <div class="rv-score">
@@ -202,6 +209,8 @@
       </div>
     {%- endif -%}
 
+    {%- endunless -%}
+
     <!-- Review list -->
     <div class="rv-list">
       {%- if rv_items != blank -%}
@@ -211,7 +220,7 @@
           <article class="rv-item" data-page="{{ page_no }}"{% if page_no > 1 %} hidden{% endif %}>
             <div class="rv-item-who">
               <p class="rv-item-name">{{ r.name | default: r.author }}</p>
-              {%- unless r.verified == false -%}
+              {%- unless r.verified == false or reviews_only -%}
                 <span class="rv-item-verified">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                   Verified Buyer
@@ -249,10 +258,12 @@
           <article class="rv-item" data-page="{{ page_no }}"{% if page_no > 1 %} hidden{% endif %} {{ block.shopify_attributes }}>
             <div class="rv-item-who">
               <p class="rv-item-name">{{ block.settings.name }}</p>
+              {%- unless reviews_only -%}
               <span class="rv-item-verified">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 Verified Buyer
               </span>
+              {%- endunless -%}
             </div>
 
             <div class="rv-item-main">
@@ -348,6 +359,8 @@
   "settings": [
     { "type": "paragraph", "content": "Reviews come from the product metafield custom.review_json. The settings and blocks below are only used as a fallback when that metafield is empty." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Reviews" },
+    { "type": "checkbox", "id": "reviews_only", "label": "Show reviews only", "info": "Hides the average, totals, summary, topics and Verified Buyer badges. Use until a verified review source is connected.", "default": false },
+    { "type": "text", "id": "note", "label": "Note under the heading" },
     { "type": "range", "id": "per_page", "label": "Reviews per page", "min": 3, "max": 20, "step": 1, "default": 5 },
     { "type": "text", "id": "average", "label": "Average rating (fallback)", "default": "4.9" },
     { "type": "text", "id": "total_reviews", "label": "Total reviews (fallback)", "default": "22860" },

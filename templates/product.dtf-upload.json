@@ -115,7 +115,7 @@
           "type": "film_style",
           "settings": {
             "label": "RGB + CMYK",
-            "option_value": "vivid-af",
+            "option_value": "",
             "swatch_css": "conic-gradient(red, yellow, lime, cyan, blue, magenta, red)",
             "badge": "FREE UPGRADE"
           }
@@ -177,18 +177,18 @@
         "badge_text": "{{ product.metafields.custom.title_badge.value }}",
         "unit_price": "$0.02/sq in",
         "fulfillment_note": "Printed by Fineyst · Ships from the USA",
-        "rating_value": "4.9",
-        "rating_count": "1,582",
+        "rating_value": "",
+        "rating_count": "",
         "wash_count": "100",
-        "volume_text": "Save More with Bulk Orders",
+        "volume_text": "Save More on Larger Sheets",
         "volume_link": "",
         "cutoff_hour": 17,
         "sheet_width": "22",
         "builder_url": "",
         "builder_cta": "BUILD YOUR OWN GANG SHEET",
         "rewards_label": "Fineyst REWARDS CASHBACK",
-        "rewards_pct": "10",
-        "rewards_cashback": "Earn up to $2.00 back on this item",
+        "rewards_pct": "",
+        "rewards_cashback": "",
         "rewards_link": "",
         "show_bnpl": true,
         "bnpl_title": "Finance with Buy Now Pay Later options",
@@ -202,57 +202,57 @@
         "d1": {
           "type": "row",
           "settings": {
-            "label": "Price Calculator",
-            "body": "<p>Pricing is calculated per square inch, so you only pay for the space your design uses. Volume discounts apply automatically at 15, 50, 100 and 250 pieces - up to 50% off.</p>"
+            "label": "Sheet Pricing",
+            "body": "<ul><li>Priced by sheet size, from $16.99 for 1 foot to $210.99 for 40 feet.</li><li>Fit as many designs as the sheet allows for the same price.</li><li>No setup, per-design or art fees.</li></ul><p>Choose your size on this page before you open the builder. Your order total is confirmed at checkout.</p>"
           }
         },
         "d2": {
           "type": "row",
           "settings": {
             "label": "Features",
-            "body": "<p>9-color Fineyst ULTRA printing, 16.7 million colors, bright opaque whites, and 100+ wash durability. Works on cotton, polyester, blends, canvas, denim and nylon.</p>"
+            "body": "<ul><li>Multiple designs on one 22-inch-wide sheet</li><li>Nine lengths from 1 to 40 feet</li><li>Add PNG, JPG, SVG or PDF artwork in the builder</li><li>Start with Auto Build for a batch of images, or Manual Build to add them one at a time</li><li>Duplicate and Names &amp; Numbers tools</li><li>9-color Fineyst ULTRA printing on RGB + CMYK sheets</li></ul>"
           }
         },
         "d3": {
           "type": "row",
           "settings": {
-            "label": "Specialty DTF Styles",
-            "body": "<p>Beyond standard DTF we print puff, glitter, glow-in-the-dark, reflective, metallic foil and UV DTF. Each specialty style ships press-ready with its own pressing card.</p>"
+            "label": "Specialty Film Styles",
+            "body": "<p>Available film styles:</p><ul><li>RGB + CMYK</li><li>Glitter</li><li>Glow in the Dark</li><li>Gold Foil</li><li>Silver Foil</li></ul><p>Each sheet uses one film style, so build a separate sheet for each style.</p>"
           }
         },
         "d4": {
           "type": "row",
           "settings": {
-            "label": "Free Reprint Guarantee",
-            "body": "<p>If a print arrives with a defect, we reprint it free.</p>"
+            "label": "Satisfaction Guarantee",
+            "body": "<p>If a built sheet arrives with a print defect we reprint the whole sheet free. No return shipping, no restocking fee. Send a photo and a replacement goes into production the same day.</p>"
           }
         },
         "d5": {
           "type": "row",
           "settings": {
             "label": "Pressing Instructions",
-            "body": "<p>Press at 300-320°F for 10-15 seconds with medium pressure, then peel. Peel temperature depends on the transfer type and is printed on the card that ships with every order.</p>"
+            "body": "<p>Cut each design from the sheet before pressing, leaving a small margin around the artwork.</p><ol><li>Cut out the design you need.</li><li>Pre-press the garment for 5 seconds.</li><li>Press at 300-320°F, 10-15 seconds, medium pressure.</li><li>Peel per the card included with your order.</li><li>Finish with a 5 second press using parchment or a Teflon sheet.</li></ol>"
           }
         },
         "d6": {
           "type": "row",
           "settings": {
             "label": "Shipping & Returns",
-            "body": "<p>Most orders are printed and shipped within 24 hours. Free local delivery on orders $75+ within 10 miles. Because every transfer is made to order we cannot accept returns, but our reprint guarantee covers any defect.</p>"
+            "body": "<p>Eligible gang sheets are printed and shipped within 24 hours. Shipping rates are calculated at checkout. Free local delivery is available on eligible orders of $75 or more within 10 miles of our Timonium, Maryland location.</p><p>Made-to-order sheets cannot be returned, but the reprint guarantee covers any print defect.</p>"
           }
         },
         "d7": {
           "type": "row",
           "settings": {
             "label": "Art Upload Recommendations",
-            "body": "<p>Upload PNG with a transparent background at 300 DPI for best results. We also accept PDF, AI, SVG, TIFF and JPG. Our art team reviews every file free and will flag anything that will not print cleanly.</p>"
+            "body": "<p>Upload each design as its own PNG with a transparent background at 300 DPI, then place it in the builder.</p><ul><li>The builder accepts PNG, JPG, SVG and PDF files.</li><li>Upload each design separately - do not pre-arrange them into one image.</li><li>Avoid drop shadows fading into transparency; they print as speckle.</li><li>Keep strokes and text above 2pt so fine lines survive the press.</li></ul>"
           }
         },
         "d8": {
           "type": "row",
           "settings": {
             "label": "Names & Numbers",
-            "body": "<p>Building team apparel? Use the Gang Sheet Builder to lay out names and numbers on a single sheet, then press them one at a time. No per-name setup fee.</p>"
+            "body": "<p>Choose Names &amp; Numbers in the builder to create roster text for a team. Place the whole team on one sheet, cut the pieces apart, and press one at a time. No per-name setup fee.</p>"
           }
         }
       },
@@ -268,9 +268,10 @@
       ],
       "settings": {
         "heading": "Product Details",
-        "body": "<p>Experience professional-grade DTF printing made effortless with Fineyst Transfers. Every transfer is produced using our Fineyst ULTRA DTF process, featuring an expanded CMYK + RGBO + White ink system that delivers dramatically brighter colors, smoother gradients, and sharper detail - at no extra cost. From vibrant colors and clean whites to fine lines and complex gradients, our high-quality DTF transfers give shops, brands, and creators the freedom to print virtually any design on any garment with consistently standout results.</p>",
+        "body": "<p>Build a custom DTF gang sheet by placing several designs on one 22-inch-wide sheet. Choose a length from 1 to 40 feet, pick a film style, then open the builder to add and arrange your artwork.</p><p>You pay for the sheet size, not for the number of designs on it. Cut the designs apart when your sheet arrives and press them one at a time.</p>",
         "subheading": "Super Vivid Prints. No Upcharge.",
-        "subbody": "<p>Most DTF providers still use 5-color printing as their standard. Accessing 9-color printing typically requires a paid upgrade.</p><p>Fineyst includes 9-color Fineyst ULTRA printing on every DTF order at no additional cost.</p>"
+        "subbody": "<p>RGB + CMYK gang sheets include 9-color Fineyst ULTRA printing (CMYK + RGBO + White) at no additional cost.</p>",
+        "prefer_theme_content": true
       }
     },
     "pdp-comparison": {
@@ -296,7 +297,7 @@
         "c3"
       ],
       "settings": {
-        "heading": "The Next Generation of DTF Transfers",
+        "heading": "The Next Generation of DTF Gang Sheets",
         "intro": "",
         "image_ours": "comp-img1.webp",
         "label_ours": "Fineyst ULTRA 9-Color DTF",
@@ -316,7 +317,7 @@
           "settings": {
             "static_image": "any fab img.webp",
             "static_video": "",
-            "caption": "Works on Any Fabric or Color",
+            "caption": "Made for Cotton, Polyester & Blends",
             "link": ""
           }
         },
@@ -356,14 +357,14 @@
       ],
       "settings": {
         "heading": "Fineyst Delivers Vivid Prints & Higher Profits",
-        "subheading": "Every print you press should boost your bottom line - and with Fineyst, it does. Our vivid DTF transfers combine sharper colors, stronger durability, and cleaner detail that sells."
+        "subheading": "Every print you press should boost your bottom line - and with Fineyst, it does. Our vivid DTF gang sheets combine sharper colors, stronger durability, and cleaner detail that sells."
       }
     },
     "pdp-pressing": {
       "type": "media-split",
       "settings": {
-        "heading": "Easily Applies in Seconds",
-        "text": "<p>Thanks to our proprietary Fineyst Peel Technology, our DTF transfers deliver professional results in just 13 seconds - making it easier than ever to press on anything!</p>",
+        "heading": "Cut, Press and Peel",
+        "text": "<p>Cut each design from your gang sheet, press it at 300-320°F for 10-15 seconds with medium pressure, then peel as directed on the card included with your order.</p>",
         "cta_label": "View DTF Pressing Guide",
         "cta_link": "/pages/pressing-instructions",
         "static_image": "",
@@ -566,11 +567,13 @@
       "settings": {
         "heading": "Customer Reviews",
         "per_page": 5,
-        "average": "4.9",
-        "total_reviews": "22860",
-        "breakdown": "21792,752,139,72,106",
+        "average": "",
+        "total_reviews": "",
+        "breakdown": "",
         "summary": "",
-        "topics": "quality,colors,look,transfers,design,size,results,service"
+        "topics": "",
+        "reviews_only": true,
+        "note": "Store-wide feedback from Fineyst Transfers customers, not specific to this product."
       }
     },
     "pdp-qa": {
@@ -583,7 +586,8 @@
             "question": "I need DTF patches",
             "answer": "We print DTF patch sheets too - upload your artwork and choose the patch size at checkout.",
             "date": "07/23/26"
-          }
+          },
+          "disabled": true
         },
         "q2": {
           "type": "qa",
@@ -592,7 +596,8 @@
             "question": "Can you help me design a decal for tumblers?",
             "answer": "We do not create designs from scratch, but our art team will clean up and resize any file you send. For tumblers, UV DTF is the transfer you want.",
             "date": "07/14/26"
-          }
+          },
+          "disabled": true
         },
         "q3": {
           "type": "qa",
@@ -610,14 +615,15 @@
             "question": "Do you make UV DTF stickers as small as 1.5 x 2 inches?",
             "answer": "Absolutely - there is no minimum size, and small designs price out at just a few cents each.",
             "date": "07/08/26"
-          }
+          },
+          "disabled": true
         },
         "q5": {
           "type": "qa",
           "settings": {
             "name": "Stacy",
             "question": "I'm starting a business making tea towels with sarcastic sayings. Is this something you would print?",
-            "answer": "Yes. Upload your designs, choose the size and quantity, and we will ship you press-ready transfers for your towels.",
+            "answer": "Yes. Add your designs to a gang sheet, choose a sheet length, and we will ship you a press-ready sheet for your towels.",
             "date": "06/30/26"
           }
         }
@@ -633,7 +639,8 @@
         "heading": "Questions & Answers",
         "ask_label": "Ask a question",
         "ask_link": "",
-        "brand": "Fineyst Transfers"
+        "brand": "Fineyst Transfers",
+        "hide_verified": true
       }
     },
     "partner-banner": {

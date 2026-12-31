@@ -13,10 +13,15 @@
 {%- endcomment -%}
 
 {%- liquid
+  assign default_sub = 'No Minimums | Ships in 24 Hours'
   case product.handle
     when 'uv-dtf-perma-stickers', 'uv-dtf-gang-sheet-builder', 'uv-dtf-gang-sheet-upload'
       assign default_collection = 'drinkware-hard-goods'
       assign default_heading = 'Complete your order with hard goods'
+    when 'build-your-own-gang-sheet'
+      assign default_collection = 't-shirts'
+      assign default_heading = 'Complete Your Order With Blank Apparel'
+      assign default_sub = 'No Minimums | Explore Our Blank Apparel'
     when 'premium-dtf-gang-sheets'
       assign default_collection = 'blank-apparel'
       assign default_heading = 'Complete your order with blank apparel'
@@ -28,7 +33,7 @@
   assign upsell_handle = collection_handle | default: default_collection
   assign upsell_collection = collections[upsell_handle]
   assign upsell_heading = heading | default: default_heading
-  assign upsell_sub = subheading | default: 'No Minimums | Ships in 24 Hours'
+  assign upsell_sub = subheading | default: default_sub
   assign upsell_limit = limit | default: 12
 -%}
 

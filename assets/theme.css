@@ -2467,6 +2467,7 @@ body.template-index main { padding-top: 0; }
 }
 
 .rv-list { display: flex; flex-direction: column; }
+.rv-item[hidden] { display: none; }
 .rv-item {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
@@ -3541,6 +3542,7 @@ body.template-index main { padding-top: 0; }
   background: rgba(17, 24, 39, 0.55); color: #fff;
   transition: background 0.15s ease;
 }
+.pdp-upsell-nav[hidden] { display: none; }
 .pdp-upsell-nav--prev { left: -6px; }
 .pdp-upsell-nav--next { right: -6px; }
 
@@ -5052,3 +5054,8 @@ body.fineyst-cart-open { overflow: hidden; }
 .pdp-details--uv .pdp-acc-panel-inner ul { list-style:disc; }
 .pdp-details--uv .pdp-acc-panel-inner ol { list-style:decimal; }
 .media-split-media > img { height:auto; }
+
+/* DTF Gang Sheet Builder: visible list markers and reviews without a summary block */
+.pdp-details--gang .pdp-acc-panel-inner ul { list-style:disc; }
+.pdp-details--gang .pdp-acc-panel-inner ol { list-style:decimal; }
+.pdp-reviews-note { text-align:center; margin:-12px 0 16px; font-size:0.85rem; color:#667085; }

@@ -1,0 +1,190 @@
+{
+  "results": [
+    {
+      "group": "content",
+      "test": "No wrong product, cashback, review count or unsupported claim",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "24 hour wording only for gang sheets, on the whole page",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Approved shipping copy with original return terms",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Film list matches the selectable styles",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "test": "All 45 size and film combinations: size, film, price, summary, builder link = earlier link + film",
+      "status": "PASS",
+      "detail": "45 of 45"
+    },
+    {
+      "group": "selection",
+      "test": "Specialty films are sent, standard film sends nothing",
+      "status": "PASS",
+      "detail": "45 of 45"
+    },
+    {
+      "group": "selection",
+      "test": "Compare-at price and discount follow the size",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "test": "Builder button opens the builder link",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "test": "Links from the price calculator still preselect a sheet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Eight accordions open and close",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Gallery: four DTF images, unique alt text, loading, navigation",
+      "status": "PASS",
+      "detail": "t3.webp: Roll of DTF gang sheet film printed with Fineyst logo designs | t2.webp: Uploading designs to the Fineyst gang sheet builder on a laptop | dtf%20upload%201.webp: Building a gang sheet on a laptop and peeling a DTF transfer off a black T-shirt | dtf%20upload%202.webp: Fineyst gang sheet software and an astronaut DTF transfer being peeled off a black T-shirt"
+    },
+    {
+      "group": "recommendations",
+      "test": "Recommendations: heading, 12 products, images, titles, prices, links, arrows",
+      "status": "PASS",
+      "detail": "Men's Bradley Performance Woven Shirt - UltraClub UC500 $15.60 | Youth Zone Performance Mesh T-Shirt - Team 365 TT15Y $7.60 | Women's Long Sleeve UV Daybreak Shirt - Port Authority LW960 $37.54 | Women's Textured Crepe Long Tunic - Port Authority LW715 $31.44 | Women's Long Sleeve Performance Staff Shirt - Port Authority LW401 $29.84 | Women's Short Sleeve Performance Staff Shirt - Port Authority LW400 $28.06 | Long Sleeve Carefree Poplin Shirt - Port Authority W100 $23.23 | Women's Long Sleeve Twill Overshirt - Mercer+Mettle MM2021 $49.66 | Women's Long Sleeve Carefree Poplin Shirt - Port Authority LW100 $23.23 | Women's Short Sleeve Easy Care Shirt - Port Authority L508 $22.34 | Short Sleeve Performance Staff Shirt - Port Authority W400 $28.06 | Long Sleeve Easy Care Shirt - Port Authority S608 $24.13"
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, size, film, builder button 1440",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Reviews: pagination, no totals, badges or summary",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "content",
+      "test": "Structured data has no rating",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, size, film, builder button 1366",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "recommendations",
+      "test": "No broken images or product section links",
+      "status": "PASS",
+      "detail": "47 images, 23 links"
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, recommendations, reviews by touch 1440",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, size, film, builder button 1280",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, recommendations, reviews by touch 1366",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, size, film, builder button 768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, size, film, builder button 390",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, recommendations, reviews by touch 1280",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, size, film, builder button 375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, recommendations, reviews by touch 768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, recommendations, reviews by touch 390",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, recommendations, reviews by touch 375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Layout, size, film, builder button 360",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Gallery, accordions, recommendations, reviews by touch 360",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "console",
+      "test": "No theme script errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "externalErrors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "Access to script at 'http://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8baa24b.js' from origin 'http://127.0.0.1:9292' has been bl",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "network": []
+}

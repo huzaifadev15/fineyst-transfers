@@ -218,13 +218,13 @@
     },
     {
       "group": "responsive",
-      "test": "Accordion, guide and cart drawer 1440",
+      "test": "Page overflow and layout 1366",
       "status": "PASS",
       "detail": ""
     },
     {
       "group": "responsive",
-      "test": "Page overflow and layout 1366",
+      "test": "Accordion, guide and cart drawer 1440",
       "status": "PASS",
       "detail": ""
     },
@@ -242,15 +242,15 @@
     },
     {
       "group": "responsive",
-      "test": "Touch upload, sizing and totals 768",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "group": "responsive",
       "test": "Header spacing survives hide, resize and load 1366",
       "status": "PASS",
       "detail": "153px"
+    },
+    {
+      "group": "responsive",
+      "test": "Touch upload, sizing and totals 768",
+      "status": "PASS",
+      "detail": ""
     },
     {
       "group": "responsive",
@@ -272,19 +272,13 @@
     },
     {
       "group": "responsive",
-      "test": "Accordion, guide and cart drawer 768",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "group": "responsive",
-      "test": "Page overflow and layout 375",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "group": "responsive",
       "test": "Touch upload, sizing and totals 1280",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "test": "Accordion, guide and cart drawer 768",
       "status": "PASS",
       "detail": ""
     },
@@ -296,19 +290,19 @@
     },
     {
       "group": "responsive",
-      "test": "Touch upload, sizing and totals 375",
+      "test": "Page overflow and layout 375",
       "status": "PASS",
       "detail": ""
     },
     {
       "group": "responsive",
-      "test": "Header spacing survives hide, resize and load 375",
+      "test": "Accordion, guide and cart drawer 1280",
       "status": "PASS",
-      "detail": "172px"
+      "detail": ""
     },
     {
       "group": "responsive",
-      "test": "Accordion, guide and cart drawer 1280",
+      "test": "Touch upload, sizing and totals 375",
       "status": "PASS",
       "detail": ""
     },
@@ -320,13 +314,13 @@
     },
     {
       "group": "responsive",
-      "test": "Accordion, guide and cart drawer 375",
+      "test": "Header spacing survives hide, resize and load 375",
       "status": "PASS",
-      "detail": ""
+      "detail": "172px"
     },
     {
       "group": "responsive",
-      "test": "Page overflow and layout 360",
+      "test": "Accordion, guide and cart drawer 375",
       "status": "PASS",
       "detail": ""
     },
@@ -338,7 +332,7 @@
     },
     {
       "group": "responsive",
-      "test": "Touch upload, sizing and totals 360",
+      "test": "Page overflow and layout 360",
       "status": "PASS",
       "detail": ""
     },
@@ -350,19 +344,25 @@
     },
     {
       "group": "responsive",
+      "test": "Touch upload, sizing and totals 360",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "responsive",
       "test": "Header spacing survives hide, resize and load 360",
       "status": "PASS",
       "detail": "172px"
     },
     {
       "group": "responsive",
-      "test": "Accordion, guide and cart drawer 360",
+      "test": "Accordion, guide and cart drawer 390",
       "status": "PASS",
       "detail": ""
     },
     {
       "group": "responsive",
-      "test": "Accordion, guide and cart drawer 390",
+      "test": "Accordion, guide and cart drawer 360",
       "status": "PASS",
       "detail": ""
     },
