@@ -24,7 +24,7 @@
       {% elsif section.settings.image %}
         {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', alt: section.settings.heading }}
       {% elsif section.settings.static_video != blank %}
-        <video src="{{ section.settings.static_video | asset_url }}" autoplay loop muted playsinline></video>
+        <video src="{{ section.settings.static_video | asset_url }}" preload="none" loop muted playsinline data-inview-video aria-hidden="true"></video>
       {% elsif section.settings.static_image != blank %}
         <img src="{{ section.settings.static_image | asset_url }}"{% render 'asset-size', file: section.settings.static_image %} width="1200" height="800" alt="{{ section.settings.heading | escape }}" loading="lazy">
       {% else %}

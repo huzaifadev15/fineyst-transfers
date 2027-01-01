@@ -1,0 +1,87 @@
+[
+ [
+  "1440px at 1x: right images, sharp, no oversized download",
+  "pass",
+  "540 540 540 540 540 full"
+ ],
+ [
+  "1440px at 2x: right images, sharp, no oversized download",
+  "pass",
+  "full full full full full full"
+ ],
+ [
+  "768px at 2x: right images, sharp, no oversized download",
+  "pass",
+  "full full full full full full"
+ ],
+ [
+  "390px at 3x: right images, sharp, no oversized download",
+  "pass",
+  "720 720 720 720 720 full"
+ ],
+ [
+  "320px at 2x: right images, sharp, no oversized download",
+  "pass",
+  "540 540 540 540 540 360"
+ ],
+ [
+  "/: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/products/dtf-transfers: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/products/puff-transfers: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/pages/faqs: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/pages/about-us: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/pages/free-samples: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/products/glitter-transfers: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/products/gold-foil-dtf: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/products/ultraclub-uc500: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "/collections/t-shirts: no unverified claims; 24 hours only for gang sheets",
+  "pass",
+  ""
+ ],
+ [
+  "Customer reviews still shown, without totals or badges",
+  "pass",
+  ""
+ ],
+ [
+  "FAQ answers open; free samples form intact (not sent)",
+  "pass",
+  ""
+ ]
+]

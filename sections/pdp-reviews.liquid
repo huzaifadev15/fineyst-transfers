@@ -81,7 +81,7 @@
       endcase
     endfor
   else
-    assign fb = section.settings.breakdown | default: '21792,752,139,72,106' | split: ','
+    assign fb = section.settings.breakdown | default: '' | split: ','
     assign c5 = fb[0] | plus: 0
     assign c4 = fb[1] | plus: 0
     assign c3 = fb[2] | plus: 0
@@ -95,9 +95,11 @@
   if rj.total != blank
     assign total = rj.total | plus: 0
   elsif rv_items == blank and rj == blank
-    assign total = section.settings.total_reviews | default: 22860 | plus: 0
+    assign total = section.settings.total_reviews | default: 0 | plus: 0
   endif
+  assign has_totals = true
   if total == 0
+    assign has_totals = false
     assign total = 1
   endif
 
@@ -129,7 +131,7 @@
         echo avg_dec
       endcapture
     else
-      assign average = section.settings.average | default: '4.9'
+      assign average = section.settings.average | default: ''
     endif
   endif
 
@@ -166,6 +168,7 @@
 
     {%- unless reviews_only -%}
     <!-- Summary -->
+    {%- if has_totals -%}
     <div class="rv-summary">
       <div class="rv-score">
         <div class="rv-score-num">{{ average }}</div>
@@ -191,6 +194,8 @@
         {%- endfor -%}
       </div>
     </div>
+
+    {%- endif -%}
 
     <!-- AI summary -->
     {%- if summary != blank or topics.size > 0 -%}
@@ -366,9 +371,9 @@
     { "type": "checkbox", "id": "reviews_only", "label": "Show reviews only", "info": "Hides the average, totals, summary, topics and Verified Buyer badges. Use until a verified review source is connected.", "default": false },
     { "type": "text", "id": "note", "label": "Note under the heading" },
     { "type": "range", "id": "per_page", "label": "Reviews per page", "min": 3, "max": 20, "step": 1, "default": 5 },
-    { "type": "text", "id": "average", "label": "Average rating (fallback)", "default": "4.9" },
-    { "type": "text", "id": "total_reviews", "label": "Total reviews (fallback)", "default": "22860" },
-    { "type": "text", "id": "breakdown", "label": "Star breakdown (fallback)", "info": "Counts for 5,4,3,2,1 stars.", "default": "21792,752,139,72,106" },
+    { "type": "text", "id": "average", "label": "Average rating (fallback)", "info": "Use only a figure from a verified review source." },
+    { "type": "text", "id": "total_reviews", "label": "Total reviews (fallback)", "info": "Use only a figure from a verified review source." },
+    { "type": "text", "id": "breakdown", "label": "Star breakdown (fallback)", "info": "Counts for 5,4,3,2,1 stars, from a verified review source." },
     { "type": "textarea", "id": "summary", "label": "AI summary (fallback)" },
     { "type": "text", "id": "topics", "label": "Popular topics (fallback)", "info": "Comma separated.", "default": "quality,colors,look,transfers,design,size,results,service" }
   ],

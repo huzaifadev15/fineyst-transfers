@@ -252,7 +252,7 @@
       <div class="coll-toolbar">
         <span class="coll-toolbar-note">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11l3 4h4v6h-2M3 7v10h2m0 0a2 2 0 1 0 4 0m-4 0h10m0 0a2 2 0 1 0 4 0m-4 0h2"/></svg>
-          {{ section.settings.delivery_note | default: 'Ships in 24 Hours — Order by 5PM EST' }}
+          {{ section.settings.delivery_note | default: 'Delivery Options at Checkout' }}
         </span>
         <span class="coll-count">Showing {{ collection.products_count }} product{% if collection.products_count != 1 %}s{% endif %}</span>
         <form id="collSortForm">
@@ -431,7 +431,7 @@
   "settings": [
     { "type": "checkbox", "id": "show_quick_nav", "label": "Show quick category nav", "default": true },
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 },
-    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Ships in 24 Hours — Order by 5PM EST" }
+    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Delivery Options at Checkout" }
   ],
   "blocks": [
     {
@@ -455,7 +455,7 @@
     {
       "name": "Hat Collection",
       "blocks": [
-        { "type": "badge", "settings": { "text": "Ships in 24 Hours" } },
+        { "type": "badge", "settings": { "text": "Delivery Options at Checkout" } },
         { "type": "badge", "settings": { "text": "Free local delivery on $75+" } },
         { "type": "badge", "settings": { "text": "No Minimums" } },
         { "type": "badge", "settings": { "text": "Bulk Discounts" } },

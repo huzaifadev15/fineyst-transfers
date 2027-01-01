@@ -3,7 +3,7 @@
 {%- assign column_three_blocks = section.blocks | where: 'type', 'column_3' -%}
 {%- assign mobile_images = column_one_blocks | concat: column_two_blocks | concat: column_three_blocks -%}
 {%- assign title_words = section.settings.title | split: ' ' -%}
-{%- assign hero_sub = section.settings.subtitle | default: '9-color prints with bright whites, no minimums and no setup fees. Printed and shipped in 24 hours.' -%}
+{%- assign hero_sub = section.settings.subtitle | default: '9-color prints with bright whites, no minimums and no setup fees.' -%}
 {%- assign hero_hl = section.settings.highlight_word | strip -%}
 {%- assign hero_title_accent = section.settings.title_accent_word | downcase -%}
 
@@ -23,7 +23,7 @@
               <span class="hero-title-line hero-title-line--main">
                 {%- for word in title_words -%}
                   {%- assign title_word_lower = word | downcase -%}
-                  <span{% if title_word_lower == hero_title_accent %} class="hero-title-accent"{% endif %}>{{- word | escape -}}</span>{%- unless forloop.last -%}&nbsp;{% endunless %}
+                  <span{% if title_word_lower == hero_title_accent %} class="hero-title-accent"{% endif %}>{{- word | escape -}}</span>{%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
                 {%- endfor -%}
               </span>
               {%- if section.settings.title_line_2 != blank -%}
@@ -346,7 +346,6 @@
     white-space: normal;
     overflow-wrap: normal;
   }
-  #shopify-section-{{ section.id }} .hero-title-line--main > span:not(:last-child) { margin-right: -0.1em; }
   #shopify-section-{{ section.id }} .hero-title-line--main .hero-title-accent {
     color: var(--hero-title-color) !important;
     -webkit-text-fill-color: var(--hero-title-color) !important;
@@ -539,6 +538,20 @@
     #shopify-section-{{ section.id }} .hero-inner-wrap { gap: 40px; }
     #shopify-section-{{ section.id }} .hero-cols-inner { height: 520px; gap: 12px; padding-left: 12px; }
   }
+  @media (min-width: 750px) and (max-width: 1199px) {
+    #shopify-section-{{ section.id }} .hero-inner-wrap { padding-bottom: 32px; }
+  }
+  @media (min-width: 750px) and (max-width: 990px) {
+    #shopify-section-{{ section.id }} .hero-inner-wrap { gap: 28px; padding-bottom: 32px; }
+    #shopify-section-{{ section.id }} .hero-inner { padding-left: 8px; text-align: left; }
+    #shopify-section-{{ section.id }} .hero-heading,
+    #shopify-section-{{ section.id }} .hero-desc { text-align: left; }
+    #shopify-section-{{ section.id }} .hero-title-main { font-size: 28px; }
+    #shopify-section-{{ section.id }} .hero-subtitle { font-size: 18px; }
+    #shopify-section-{{ section.id }} .hero-btns { align-items: flex-start; justify-content: flex-start; }
+    #shopify-section-{{ section.id }} .hero-btn { width: 100%; max-width: 300px; }
+    #shopify-section-{{ section.id }} .hero-btn { padding: 14px 22px; font-size: 15px; }
+  }
   @media (max-width: 749px) {
     #shopify-section-{{ section.id }} .hero-inner-wrap {
       grid-template-columns: 1fr;
@@ -560,7 +573,7 @@
       gap: 10px;
       max-width: none;
     }
-    #shopify-section-{{ section.id }} .badge { gap: 6px; font-size: 11.5px; }
+    #shopify-section-{{ section.id }} .badge { gap: 6px; font-size: 12px; white-space: normal; }
     #shopify-section-{{ section.id }} .badge-icon { flex-basis: 26px; width: 26px; height: 26px; }
     #shopify-section-{{ section.id }} .badge-icon svg { width: 15px; height: 15px; }
     #shopify-section-{{ section.id }} .hero-mobile-media {
@@ -636,9 +649,9 @@
     { "type": "text", "id": "title_line_3", "label": "Title line 3", "info": "Third line of the heading, shown in the accent color.", "default": "Pressed for You" },
     { "type": "text", "id": "trust_line_prefix", "label": "Rotating headline prefix (no longer used)", "default": "Trusted by" },
     { "type": "text", "id": "rotating_words", "label": "Rotating headline words (no longer used)", "default": "Businesses, Brands, Customers, Creators" },
-    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Vibrant 9-color DTF prints with no minimums and no setup fees. Printed and shipped in 24 hours." },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Premium full-color DTF transfers with no minimums and no setup fees. Gang sheets ship within 24 hours." },
     { "type": "text", "id": "highlight_word", "label": "Subtitle highlight word", "info": "Subtitle ka exact matching text lime highlight hoga.", "default": "24 hours" },
-    { "type": "text", "id": "rating_text", "label": "Rating line", "default": "★★★★★ 4.9 from 1,582 reviews" },
+    { "type": "text", "id": "rating_text", "label": "Rating line", "info": "Leave blank until the rating comes from a verified review source." },
     { "type": "url", "id": "rating_link", "label": "Rating line link" },
     { "type": "textarea", "id": "description", "label": "Description", "default": "Order custom DTF transfers by size or build your own gang sheet\nfor t-shirts, hoodies, and more." },
     { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Order Transfers by Size" },

@@ -24,7 +24,7 @@
     endif
     assign p_variant = product.selected_or_first_available_variant
 
-    assign p_description = description_override | default: product.description | strip_html | strip | truncate: 5000
+    assign p_description = description_override | default: product.description | strip_html | strip | replace: 'and transfers ship in 24 hours', 'and gang sheets ship within 24 hours' | replace: 'Transfers ship in 24 hours', 'Gang sheets ship within 24 hours' | truncate: 5000
 
     assign p_images = ''
     for img in product.images limit: 5

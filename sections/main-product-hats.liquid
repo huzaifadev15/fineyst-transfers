@@ -232,7 +232,7 @@ rather than hard-coded. {%- endcomment -%}
       <div class="container pdp-topstrip-inner">
         <span class="pdp-topstrip-item pdp-topstrip-item--accent">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          {{ section.settings.strip_1 | default: 'Ships in 24 Hours — Order by 5PM EST' }}
+          {{ section.settings.strip_1 | default: 'Delivery Options at Checkout' }}
         </span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_2 | default: 'Free Local Delivery on $75+' }}</span>
         <span class="pdp-topstrip-item">{{ section.settings.strip_3 | default: 'Free Reprint Guarantee' }}</span>
@@ -526,7 +526,7 @@ rather than hard-coded. {%- endcomment -%}
         {%- if product.description != blank -%}
           <p class="pdp-section-hd">Description</p>
           <h2 class="product-desc-heading">About the {{ product.title | escape }}</h2>
-          <div class="pdp-description rte">{{ product.description }}</div>
+          {%- comment -%} Only gang sheets have the 24-hour promise, so older description text is corrected here. {%- endcomment -%}<div class="pdp-description rte">{{ product.description | replace: 'and transfers ship in 24 hours', 'and gang sheets ship within 24 hours' | replace: 'Transfers ship in 24 hours', 'Gang sheets ship within 24 hours' }}</div>
         {%- endif -%}
       </div>
 
@@ -911,7 +911,7 @@ rather than hard-coded. {%- endcomment -%}
   "settings": [
     { "type": "header", "content": "Top strip" },
     { "type": "checkbox", "id": "show_info_strip", "label": "Show info strip", "default": true },
-    { "type": "text", "id": "strip_1", "label": "Item 1", "default": "Ships in 24 Hours — Order by 5PM EST" },
+    { "type": "text", "id": "strip_1", "label": "Item 1", "default": "Delivery Options at Checkout" },
     { "type": "text", "id": "strip_2", "label": "Item 2", "default": "Free Local Delivery on $75+" },
     { "type": "text", "id": "strip_3", "label": "Item 3", "default": "Free Reprint Guarantee" },
     { "type": "text", "id": "strip_4", "label": "Item 4", "default": "No Minimums" },
@@ -943,7 +943,7 @@ rather than hard-coded. {%- endcomment -%}
     { "type": "text", "id": "promo_eyebrow", "label": "Eyebrow label" },
     { "type": "text", "id": "promo_heading", "label": "Heading" },
     { "type": "text", "id": "promo_text", "label": "Text" },
-    { "type": "text", "id": "promo_badges", "label": "Badges (comma separated)", "default": "No Minimums, Wholesale Prices, Ships in 24 Hours" },
+    { "type": "text", "id": "promo_badges", "label": "Badges (comma separated)", "default": "No Minimums, Wholesale Prices" },
     { "type": "text", "id": "promo_button", "label": "Button label", "default": "Print My Blanks" },
     { "type": "url", "id": "promo_link", "label": "Button link" },
     { "type": "image_picker", "id": "promo_image", "label": "Banner image" }

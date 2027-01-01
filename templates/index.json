@@ -22,7 +22,7 @@
         "badge_2": {
           "type": "badge",
           "settings": {
-            "text": "Ships in 24 Hours",
+            "text": "24-Hour Gang Sheets",
             "icon": "check"
           }
         },
@@ -128,11 +128,11 @@
         "title_line_3": "",
         "trust_line_prefix": "Trusted by",
         "rotating_words": "Businesses, Brands, Customers, Creators",
-        "subtitle": "Vibrant 9-color DTF prints with no minimums and no setup fees. Printed and shipped in 24 hours.",
+        "subtitle": "Premium full-color DTF transfers with no minimums and no setup fees. Gang sheets ship within 24 hours.",
         "highlight_word": "24 hours",
-        "rating_text": "★★★★★ 4.9 from 1,582 reviews",
+        "rating_text": "",
         "rating_link": "/pages/reviews",
-        "description": "Order custom DTF transfers by size or build your own gang sheet\nfor t-shirts, hoodies, and more.",
+        "description": "Order custom DTF transfers by size or build your own gang sheet for t-shirts, hoodies, and more.",
         "primary_label": "Order Transfers by Size",
         "primary_link": "/products/dtf-transfers",
         "show_secondary_button": true,
@@ -141,11 +141,11 @@
         "show_tertiary_button": false,
         "tertiary_label": "No Heat Press? We'll Press It",
         "tertiary_link": "/pages/pressing-instructions",
-        "press_link_text": "No heat press? We'll press it for you →",
-        "press_link": "/pages/pressing-instructions",
+        "press_link_text": "No heat press? Ask about our pressing service →",
+        "press_link": "/pages/contact-us",
         "show_badges": true,
         "show_scroll_images": true,
-        "lime_color": "#82c341",
+        "lime_color": "#4e9b22",
         "title_color": "#104241",
         "subtitle_color": "#1f2937",
         "highlight_bg_color": "#b8f23c",
@@ -178,93 +178,63 @@
           "type": "feature_card",
           "settings": {
             "icon": "lightning",
-            "icon_color": "#0f766e",
-            "title": "Fast Turnaround",
-            "text": "Quick production and reliable shipping options."
+            "icon_color": "#15803d",
+            "title": "24-Hour Gang Sheets",
+            "text": "Gang sheets ship within 24 hours."
           }
         },
         "no-minimums": {
           "type": "feature_card",
           "settings": {
             "icon": "box",
-            "icon_color": "#14b8a6",
+            "icon_color": "#15803d",
             "title": "No Minimums",
-            "text": "Order exactly what you need, from one design to bulk orders."
+            "text": "Order one design or thousands."
           }
         },
         "premium-quality": {
           "type": "feature_card",
           "settings": {
             "icon": "award",
-            "icon_color": "#22c55e",
+            "icon_color": "#15803d",
             "title": "Premium Quality",
-            "text": "Vibrant colors, sharp details, and professional-quality prints."
+            "text": "Rich color, sharp detail and crisp whites."
           }
         },
         "free-shipping": {
           "type": "feature_card",
           "settings": {
             "icon": "truck",
-            "icon_color": "#84cc16",
-            "title": "Fast Shipping",
-            "text": "Printed and shipped in 24 hours. Free local delivery on orders $75+ within 10 miles."
+            "icon_color": "#15803d",
+            "title": "Free Local Delivery",
+            "text": "On eligible orders of $75+ within 10 miles."
           }
         },
         "lab-tested-durability": {
           "type": "feature_card",
           "settings": {
             "icon": "shield",
-            "icon_color": "#12a150",
-            "title": "Lab-Tested Durability",
-            "text": "Tested for 100+ washes."
+            "icon_color": "#15803d",
+            "title": "Free Reprint Guarantee",
+            "text": "If a print arrives with a defect, we reprint it free."
           }
         },
         "free-art-review": {
           "type": "feature_card",
           "settings": {
             "icon": "star",
-            "icon_color": "#16a34a",
+            "icon_color": "#15803d",
             "title": "Free Art Review",
             "text": "Our team reviews your artwork before printing."
-          }
-        },
-        "transfer-by-size": {
-          "type": "transfer_type",
-          "settings": {
-            "fallback_asset": "dtf-transfer-by-size.webp",
-            "title": "DTF TRANSFERS BY SIZE",
-            "product_handle": "dtf-transfers",
-            "price_note": "$0.02 per sq. in.",
-            "text": "Press any design on any garment or color."
-          }
-        },
-        "transfer-gang-sheets": {
-          "type": "transfer_type",
-          "settings": {
-            "fallback_asset": "spt 1.webp",
-            "title": "DTF GANG SHEETS",
-            "product_handle": "premium-dtf-gang-sheets",
-            "price_note": "$0.02 per sq. in.",
-            "text": "Fit more designs per sheet and save."
-          }
-        },
-        "transfer-uv-dtf": {
-          "type": "transfer_type",
-          "settings": {
-            "fallback_asset": "uv-dtf-transfers.webp",
-            "title": "UV DTF TRANSFERS",
-            "product_handle": "uv-dtf-perma-stickers",
-            "price_note": "$0.06 per sq. in.",
-            "text": "For mugs and hard surfaces - no heat needed."
           }
         },
         "transfer-puff": {
           "type": "transfer_type",
           "settings": {
             "fallback_asset": "puff-print.webp",
-            "title": "PUFF TRANSFERS",
+            "title": "Puff Transfers",
             "product_handle": "puff-transfers",
-            "price_note": "$0.09 per sq. in.",
+            "price_note": "",
             "text": "Raised 3D texture with a premium finish."
           }
         },
@@ -272,19 +242,19 @@
           "type": "transfer_type",
           "settings": {
             "fallback_asset": "glitter DTF.webp",
-            "title": "GLITTER TRANSFERS",
+            "title": "Glitter Transfers",
             "product_handle": "glitter-transfers",
-            "price_note": "$0.07 per sq. in.",
-            "text": "Sparkle finish that survives the wash."
+            "price_note": "",
+            "text": "Sparkle finish for eye-catching designs."
           }
         },
         "transfer-reflective": {
           "type": "transfer_type",
           "settings": {
             "fallback_asset": "reflactive transfers.webp",
-            "title": "REFLECTIVE TRANSFERS",
+            "title": "Reflective Transfers",
             "product_handle": "reflective-transfers",
-            "price_note": "$0.11 per sq. in.",
+            "price_note": "",
             "text": "High-visibility shine under direct light."
           }
         },
@@ -292,9 +262,9 @@
           "type": "transfer_type",
           "settings": {
             "fallback_asset": "foil-transfers.webp",
-            "title": "METALLIC FOIL TRANSFERS",
+            "title": "Metallic Foil Transfers",
             "product_handle": "metallic-foil-transfers",
-            "price_note": "$0.10 per sq. in.",
+            "price_note": "",
             "text": "Mirror-bright gold and silver accents."
           }
         },
@@ -302,10 +272,20 @@
           "type": "transfer_type",
           "settings": {
             "fallback_asset": "sublimation-transfer.webp",
-            "title": "SUBLIMATION TRANSFERS",
+            "title": "Sublimation Transfers",
             "product_handle": "sublimation-transfers",
-            "price_note": "$0.05 per sq. in.",
+            "price_note": "",
             "text": "Soft hand feel that dyes into the fabric."
+          }
+        },
+        "transfer-names-numbers": {
+          "type": "transfer_type",
+          "settings": {
+            "fallback_asset": "",
+            "title": "Names & Numbers Gang Sheets",
+            "product_handle": "names-numbers-gang-sheet",
+            "price_note": "",
+            "text": "Player names and numbers for team apparel."
           }
         }
       },
@@ -316,24 +296,22 @@
         "free-shipping",
         "lab-tested-durability",
         "free-art-review",
-        "transfer-by-size",
-        "transfer-gang-sheets",
-        "transfer-uv-dtf",
         "transfer-puff",
         "transfer-glitter",
         "transfer-reflective",
         "transfer-metallic-foil",
-        "transfer-sublimation"
+        "transfer-sublimation",
+        "transfer-names-numbers"
       ],
       "settings": {
         "show_badge": true,
         "badge_text": "WHY CHOOSE US",
         "heading": "Why Choose Fineyst Transfers?",
-        "subheading": "High-quality, ready-to-press DTF transfers with no minimum orders, vibrant colors, and fast turnaround.",
+        "subheading": "Ready-to-press transfers with no minimums, no setup fees and rich, full-color prints.",
         "show_divider": true,
         "columns_desktop": "3",
         "columns_tablet": "2",
-        "columns_mobile": "1",
+        "columns_mobile": "2",
         "card_layout": "side",
         "card_alignment": "left",
         "section_bg": "#ffffff",
@@ -349,8 +327,8 @@
         "icon_tile_bg": "#ffffff",
         "feature_title_color": "#104241",
         "feature_text_color": "#6b7280",
-        "heading_size_desktop": 40,
-        "heading_size_mobile": 30,
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 26,
         "feature_title_size": 18,
         "feature_text_size": 14,
         "feature_card_radius": 14,
@@ -362,10 +340,10 @@
         "show_seo_content": true,
         "open_seo_by_default": false,
         "seo_toggle_label": "More about our custom transfers",
-        "seo_content": "<p>Looking for the best place to order custom DTF transfers that are vibrant, durable, and delivered fast? You have found it. At Fineyst Transfers, we are your go-to source for press-ready transfers with no order minimums, expert support, and no setup fees.</p><p><strong>HERE'S WHAT YOU SHOULD KNOW RIGHT AWAY:</strong></p><ul><li><strong>TURNAROUND TIME:</strong> Most orders are printed and shipped within 24 hours. Order by 5PM EST.</li><li><strong>TRANSFER TYPES WE PRINT:</strong> Choose from <a href=\"/products/dtf-transfers\">DTF by size</a>, <a href=\"/products/build-your-own-gang-sheet\">gang sheets</a>, <a href=\"/products/uv-dtf-perma-stickers\">UV DTF</a>, <a href=\"/products/puff-transfers\" title=\"Puff Transfers\">puff</a>, <a href=\"/products/glitter-transfers\" title=\"Glitter Transfers\">glitter</a>, and <a href=\"/products/reflective-transfers\" title=\"REFLECTIVE TRANSFERS\">reflective transfers</a> - all press-ready.</li><li><strong>COMMON USES:</strong> Perfect for t-shirts, hoodies, hats, tote bags, team merch, uniforms, event apparel, and more.</li><li><strong>WHAT FABRICS WORK?</strong> Cotton, polyester, blends, canvas, denim, nylon, and more - light or dark, no special prep needed.</li><li><strong>DESIGN HELP & FILE PREP:</strong> Send a PNG, single-page PDF, or PDF-compatible AI file and we will handle the rest. Not print-ready? Our team will clean it up free.</li><li><strong>ARE DTF TRANSFERS EXPENSIVE? NOT HERE.</strong> You get wholesale pricing, volume discounts, no hidden fees, and fast shipping: printed and shipped in 24 hours.</li></ul><p><strong>Ready to Get Started?</strong></p><p>Upload your artwork today - it is fast, free to quote, and fully supported by real humans who care about print quality.</p>",
-        "grid_heading": "Shop Custom DTF Transfers by Type",
-        "badge": "No minimum",
-        "cta_label": "Get a Quote"
+        "seo_content": "<p>Fineyst Transfers prints custom, press-ready DTF transfers with no order minimums and no setup fees.</p><p><strong>HERE'S WHAT YOU SHOULD KNOW RIGHT AWAY:</strong></p><ul><li><strong>TURNAROUND TIME:</strong> Gang sheets ship within 24 hours. Timing for other products depends on the product, quantity and artwork.</li><li><strong>TRANSFER TYPES WE PRINT:</strong> Choose from <a href=\"/products/dtf-transfers\">DTF by size</a>, <a href=\"/products/build-your-own-gang-sheet\">gang sheets</a>, <a href=\"/products/uv-dtf-perma-stickers\">UV DTF</a>, <a href=\"/products/puff-transfers\" title=\"Puff Transfers\">puff</a>, <a href=\"/products/glitter-transfers\" title=\"Glitter Transfers\">glitter</a>, and <a href=\"/products/reflective-transfers\" title=\"REFLECTIVE TRANSFERS\">reflective transfers</a> - all press-ready.</li><li><strong>COMMON USES:</strong> Perfect for t-shirts, hoodies, hats, tote bags, team merch, uniforms, event apparel, and more.</li><li><strong>WHAT FABRICS WORK?</strong> Cotton, polyester, blends and many other compatible fabrics, light or dark. Always do a small test press first.</li><li><strong>DESIGN HELP & FILE PREP:</strong> Send a PNG, single-page PDF, or PDF-compatible AI file at 300 DPI. Our team can review your artwork before printing.</li><li><strong>ARE DTF TRANSFERS EXPENSIVE? NOT HERE.</strong> By-size transfers have quantity discounts, and there are no setup fees. Shipping is calculated at checkout, with free local delivery on eligible orders of $75+ within 10 miles.</li></ul><p><strong>Ready to Get Started?</strong></p><p>Upload your artwork, choose your size and quantity, and see your price before you order.</p>",
+        "grid_heading": "Specialty Transfer Types",
+        "badge": "",
+        "cta_label": "Shop Now"
       }
     },
     "features": {
@@ -477,11 +455,12 @@
       "type": "bulk-orders",
       "settings": {
         "heading": "Wholesale DTF Transfers for Businesses & Clothing Brands",
-        "description": "From independent clothing brands to established print shops, Fineyst Transfers provides custom DTF printing for businesses of all sizes. Order bulk DTF transfers, create custom gang sheets and produce professional-quality apparel without investing in expensive printing equipment. Every order is printed in-house with no minimum quantities, flexible sizing and volume pricing options.",
+        "description": "Custom DTF printing for clothing brands, print shops and businesses of every size. Order transfers in bulk by size or fill gang sheets with your designs, with no minimum quantities and quantity discounts on by-size transfers.",
         "trust_text": "Wholesale DTF Printing",
-        "cta_text": "Explore DTF Gang Sheets",
+        "cta_text": "Build a DTF Gang Sheet",
         "cta_url": "/products/build-your-own-gang-sheet",
-        "static_image": "quality-check.webp"
+        "static_image": "quality-check.webp",
+        "badge_text": "Free Reprint Guarantee"
       }
     },
     "process": {
@@ -501,8 +480,8 @@
           "settings": {
             "static_image": "spt 1.webp",
             "static_video": "",
-            "title": "Printed & Shipped in 24–48 Hours",
-            "text": "Your custom DTF transfers are produced with sharp details, vibrant colors, and consistent print quality. Once ready, your order is carefully packed and shipped to you."
+            "title": "We Print & Pack Your Order",
+            "text": "Your transfers are printed with sharp detail and vibrant color, then carefully packed and shipped. Gang sheets ship within 24 hours."
           }
         },
         "s3": {
@@ -510,8 +489,8 @@
           "settings": {
             "static_image": "heat-press-real.webp",
             "static_video": "",
-            "title": "Heat Press or Iron when Ready",
-            "text": "Press at 310°F / 155°C with medium pressure for 12–15 seconds. Repress for 5 seconds for maximum durability. Unused transfers store long-term without loss of quality."
+            "title": "Heat Press When Ready",
+            "text": "Press at 300–320°F with medium pressure for 10–15 seconds. Settings vary by fabric, so check our pressing instructions first."
           }
         }
       },
@@ -529,11 +508,11 @@
       "type": "media-split",
       "settings": {
         "heading": "Pressing DTF Transfers Has Never Been Easier",
-        "text": "<p>Apply your<a href=\"/products/dtf-transfers\" title=\"DTF transfers\"> ready-to-press DTF transfers</a> in a few simple steps. Enjoy vibrant colors, sharp details, and durable prints on your favorite apparel. Follow our pressing guide for professional results every time.</p>",
+        "text": "<p>Apply your<a href=\"/products/dtf-transfers\" title=\"DTF transfers\"> ready-to-press DTF transfers</a> in a few simple steps. Enjoy vibrant colors and sharp details on your favorite apparel. Follow our pressing guide for professional results every time.</p>",
         "cta_label": "See Pressing Instructions",
         "cta_link": "/pages/pressing-instructions",
         "static_image": "",
-        "static_video": "dtf-video-6.mp4",
+        "static_video": "dtf-video-10.mp4",
         "media_position": "right"
       }
     },
@@ -543,50 +522,103 @@
         "o1": {
           "type": "option",
           "settings": {
-            "static_image": "t1.webp",
+            "static_image": "custom-dtf-transfers-by-size.webp",
             "static_video": "",
             "badge": "Most Popular",
-            "title": "DTF Transfers By Size",
-            "price_note": "As low as $0.02 per sq. inch",
-            "text": "Order custom DTF transfers by size for t-shirts, hoodies, and other compatible fabrics. Simply upload your artwork, choose your size, and order.",
+            "title": "DTF Transfers by Size",
+            "price_note": "As low as $0.02 per sq. in.",
+            "text": "Upload your artwork, choose your size and quantity, and order. For t-shirts, hoodies and other compatible fabrics.",
             "link": "/products/dtf-transfers",
-            "cta": "Upload Designs"
+            "cta": "Order DTF by Size",
+            "image_alt": "Custom DTF transfer by size with a red car and Redline lettering, held over a black T-shirt above a tape measure"
           }
         },
         "o2": {
           "type": "option",
           "settings": {
-            "static_image": "t2.webp",
+            "static_image": "dtf-gang-sheet-builder.webp",
+            "mobile_focus": "16%",
             "static_video": "",
-            "badge": "Easily Design & Build Online",
-            "title": "Build a DTF Gang Sheet",
-            "price_note": "As low as $0.02 per sq. inch",
-            "text": "Create custom DTF gang sheets with our easy-to-use online builder. Arrange multiple designs on one sheet to make the most of your print space.",
-            "link": "shopify://products/build-your-own-gang-sheet",
-            "cta": "Build a DTF Gang Sheet"
+            "badge": "Design Online",
+            "title": "Build Your Own Gang Sheet",
+            "price_note": "As low as $0.02 per sq. in.",
+            "text": "Arrange multiple designs on one 22-inch sheet with our online builder.",
+            "link": "/products/build-your-own-gang-sheet",
+            "cta": "Build a Gang Sheet",
+            "image_alt": "Arranging tiger, wave and poppy designs on a DTF gang sheet in an online builder on a laptop"
           }
         },
         "o3": {
           "type": "option",
           "settings": {
-            "static_image": "t8.webp",
+            "static_image": "dtf-gang-sheet-upload.webp",
+            "mobile_focus": "19%",
             "static_video": "",
-            "badge": "For Pros - Print Ready Files",
+            "badge": "Print-Ready Files",
             "title": "Upload a DTF Gang Sheet",
-            "price_note": "As low as $0.02 per sq. inch",
-            "text": "Already have a print-ready gang sheet? Upload your PNG, single-page PDF, or PDF-compatible AI file and order high-quality DTF gang sheet printing online.",
-            "link": "shopify://products/premium-dtf-gang-sheets",
-            "cta": "Upload DTF Gang Sheet"
+            "price_note": "As low as $0.02 per sq. in.",
+            "text": "Already have a finished sheet? Upload a PNG, single-page PDF or PDF-compatible AI file.",
+            "link": "/products/premium-dtf-gang-sheets",
+            "cta": "Upload a Gang Sheet",
+            "image_alt": "Roll of DTF gang sheet film printed with Wild Camp bear, mountain and campfire designs"
+          }
+        },
+        "o4": {
+          "type": "option",
+          "settings": {
+            "static_image": "uv-dtf-perma-stickers.webp",
+            "mobile_focus": "66%",
+            "static_video": "",
+            "badge": "For Hard Surfaces",
+            "title": "UV DTF Perma Stickers",
+            "price_note": "As low as $0.03 per sq. in.",
+            "text": "Peel-and-stick decals by size for mugs, tumblers and other smooth hard surfaces. No heat press needed.",
+            "link": "/products/uv-dtf-perma-stickers",
+            "cta": "Order UV Stickers",
+            "image_alt": "Tiger UV DTF sticker on a white tumbler beside wave and poppy stickers on clear film"
+          }
+        },
+        "o5": {
+          "type": "option",
+          "settings": {
+            "static_image": "uv-dtf-gang-sheet-builder.webp",
+            "mobile_focus": "12%",
+            "static_video": "",
+            "badge": "Design Online",
+            "title": "Build a UV DTF Gang Sheet",
+            "price_note": "As low as $0.03 per sq. in.",
+            "text": "Arrange multiple UV DTF decals on one 22-inch sheet with our online builder.",
+            "link": "/products/uv-dtf-gang-sheet-builder",
+            "cta": "Build a UV Gang Sheet",
+            "image_alt": "Poppy, butterfly and wave stickers laid out on a UV DTF gang sheet on a laptop, next to a green tumbler"
+          }
+        },
+        "o6": {
+          "type": "option",
+          "settings": {
+            "static_image": "uv-dtf-transfers.webp",
+            "static_video": "",
+            "badge": "Print-Ready Files",
+            "title": "Upload a UV DTF Gang Sheet",
+            "price_note": "As low as $0.03 per sq. in.",
+            "text": "Upload your finished UV DTF sheet and choose your length.",
+            "link": "/products/uv-dtf-gang-sheet-upload",
+            "cta": "Upload a UV Gang Sheet",
+            "image_alt": "Lion UV DTF sticker on a white mug and a sunset beach design on a blue mug"
           }
         }
       },
       "block_order": [
         "o1",
         "o2",
-        "o3"
+        "o3",
+        "o4",
+        "o5",
+        "o6"
       ],
       "settings": {
-        "heading": "Choose How to Order Your DTF Transfers"
+        "heading": "Choose How to Order Your Transfers",
+        "subheading": "Order single designs by size, build a gang sheet online, or upload one that is ready to print."
       }
     },
     "feature-tiles": {
@@ -596,8 +628,8 @@
           "type": "tile",
           "settings": {
             "static_image": "",
-            "static_video": "fineyst transfers.mp4",
-            "caption": "Incredible Image Quality",
+            "static_video": "dtf-video-2.mp4",
+            "caption": "Sharp Image Quality",
             "link": ""
           }
         },
@@ -614,8 +646,8 @@
           "type": "tile",
           "settings": {
             "static_image": "",
-            "static_video": "fineyst transfers 2.mp4",
-            "caption": "Works on All Fabrics",
+            "static_video": "dtf-video3.mp4",
+            "caption": "Cotton, Polyester & Blends",
             "link": ""
           }
         },
@@ -624,7 +656,7 @@
           "settings": {
             "static_image": "true-to-color.webp",
             "static_video": "",
-            "caption": "Any Design on Any Color",
+            "caption": "Full-Color Artwork",
             "link": ""
           }
         },
@@ -651,16 +683,16 @@
           "settings": {
             "static_image": "",
             "static_video": "fineyst transfers 4.mp4",
-            "caption": "100+ Wash Durability",
+            "caption": "Light and Dark Garments",
             "link": ""
           }
         },
         "t8": {
           "type": "tile",
           "settings": {
-            "static_image": "t2.webp",
+            "static_image": "dtf-transfer-by-size.webp",
             "static_video": "",
-            "caption": "9 Color Printing",
+            "caption": "9-Color Printing",
             "link": ""
           }
         }
@@ -677,7 +709,7 @@
       ],
       "settings": {
         "heading": "DTF Transfer Features",
-        "subheading": "Discover vibrant, ready-to-press DTF transfers with sharp details, flexible prints, and lasting color. Perfect for custom t-shirts, hoodies, and other compatible apparel."
+        "subheading": "Vibrant, ready-to-press prints with sharp detail and a flexible feel, for custom t-shirts, hoodies and other compatible apparel."
       }
     },
     "fleet-banner": {
@@ -735,7 +767,7 @@
           "settings": {
             "label": "Pressing",
             "question": "What settings should I press at?",
-            "answer": "DTF pressing temperature, time, and pressure depend on the transfer and fabric. Use a heat press and follow the instructions provided with your order for accurate application and long-lasting results."
+            "answer": "DTF pressing temperature, time, and pressure depend on the transfer and fabric. Use a heat press and follow the instructions provided with your order for the best result."
           }
         }
       },
@@ -767,7 +799,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Is there a minimum order?",
-            "answer": "<p>No minimums! Order a single DTF transfer or buy in bulk. Our pricing adjusts automatically based on size and quantity.</p>"
+            "answer": "<p>No. Order a single DTF transfer or buy in bulk. By-size pricing adjusts automatically with size and quantity.</p>"
           }
         },
         "q3": {
@@ -781,7 +813,7 @@
           "type": "faq_item",
           "settings": {
             "question": "How long do transfers last?",
-            "answer": "<p>Our DTF transfers are designed for durable, long-lasting prints. Proper heat pressing, washing, and garment care help maintain their appearance.</p>"
+            "answer": "<p>How long a print lasts depends on proper heat pressing, washing and garment care. Follow our <a href=\"/pages/pressing-instructions\">pressing instructions</a> and wash garments inside out in cold water.</p>"
           }
         },
         "q5": {
@@ -795,7 +827,7 @@
           "type": "faq_item",
           "settings": {
             "question": "How fast is production?",
-            "answer": "<p>Most orders are printed and shipped within 24 hours when placed before our daily cutoff. Production times may vary depending on order size and artwork requirements.</p>"
+            "answer": "<p>Gang sheets ship within 24 hours. Timing for other products depends on the product, order size and artwork. Transit time depends on the shipping option you choose at checkout.</p>"
           }
         },
         "q7": {
@@ -809,7 +841,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Do you ship internationally?",
-            "answer": "<p>Yes, we offer international shipping. Rates and estimated delivery times depend on your destination and are calculated at checkout.</p>"
+            "answer": "<p>International availability depends on your destination. Any available services and rates are shown at checkout, and import duties or taxes may apply.</p>"
           }
         },
         "q9": {
@@ -1035,11 +1067,13 @@
         "heading": "DTF Transfer Reviews from Our Customers",
         "subheading": "See what customers are saying about Fineyst DTF transfers, print quality, and their ordering experience.",
         "speed": 120
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
     "hero",
+    "product-options",
     "affordable-transfers",
     "features",
     "what-is-dtf",
@@ -1047,7 +1081,6 @@
     "bulk-orders",
     "process",
     "pressing",
-    "product-options",
     "feature-tiles",
     "fleet-banner",
     "things-to-know",

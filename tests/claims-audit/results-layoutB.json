@@ -1,0 +1,17 @@
+[
+ [
+  "430px: six pages fit, no script errors",
+  "pass",
+  ""
+ ],
+ [
+  "390px: six pages fit, no script errors",
+  "pass",
+  ""
+ ],
+ [
+  "375px: six pages fit, no script errors",
+  "pass",
+  ""
+ ]
+]

@@ -656,10 +656,7 @@
           Gang sheets ship within 24 hours
         </span>
         {%- else -%}
-        <span class="pdp-strip-item pdp-delivery" data-delivery data-cutoff-hour="{{ section.settings.cutoff_hour }}">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 21.5v-9"/></svg>
-          Fastest Delivery <strong data-delivery-date>—</strong> order in <strong data-delivery-countdown>—</strong>
-        </span>
+        <span class="pdp-strip-item">Delivery options at checkout</span>
         {%- endif -%}
         <span class="pdp-strip-item">No Minimums, Setup or Art Fees</span>
       </div>
@@ -1068,8 +1065,8 @@
     { "type": "text", "id": "badge_text", "label": "Title badge", "default": "Fineyst ULTRA" },
     { "type": "text", "id": "unit_price", "label": "\"As low as\" price", "default": "$0.02/sq in" },
     { "type": "text", "id": "fulfillment_note", "label": "Fulfillment note", "default": "Ships from us" },
-    { "type": "text", "id": "rating_value", "label": "Fallback rating", "default": "4.9" },
-    { "type": "text", "id": "rating_count", "label": "Fallback review count", "default": "1,582" },
+    { "type": "text", "id": "rating_value", "label": "Fallback rating" },
+    { "type": "text", "id": "rating_count", "label": "Fallback review count", "info": "Use only a figure from a verified review source." },
     { "type": "text", "id": "wash_count", "label": "Certified wash count", "default": "100" },
     { "type": "header", "content": "Product feature highlights" },
     {"type": "text", "id": "feature_1", "label": "Feature 1 text", "default": "Sticks to Glass, Metal & Smooth Surfaces"},

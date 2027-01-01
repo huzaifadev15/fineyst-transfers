@@ -16,7 +16,7 @@
             {% elsif block.settings.image %}
               {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 400, 600, 800', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: block.settings.title }}
             {% elsif block.settings.static_video != blank %}
-              <video src="{{ block.settings.static_video | asset_url }}" autoplay loop muted playsinline></video>
+              <video src="{{ block.settings.static_video | asset_url }}" preload="none" loop muted playsinline data-inview-video aria-hidden="true"></video>
             {% elsif block.settings.static_image != blank %}
               <img src="{{ block.settings.static_image | asset_url }}"{% render 'asset-size', file: block.settings.static_image %} width="{% if block.settings.static_image == 'spt 1.webp' %}1024{% elsif block.settings.static_image == 't8.webp' %}1199{% elsif block.settings.static_image == 'sharp-fine-print.webp' %}940{% elsif block.settings.static_image == 'heat-press-real.webp' %}487{% elsif block.settings.static_image == 'true-to-color.webp' %}940{% elsif block.settings.static_image == 'upload-design.webp' %}960{% elsif block.settings.static_image == 't1.webp' or block.settings.static_image == 't2.webp' or block.settings.static_image == 't3.webp' %}1254{% else %}1254{% endif %}" height="{% if block.settings.static_image == 'spt 1.webp' %}691{% elsif block.settings.static_image == 't8.webp' %}1312{% elsif block.settings.static_image == 'sharp-fine-print.webp' %}752{% elsif block.settings.static_image == 'heat-press-real.webp' %}257{% elsif block.settings.static_image == 'true-to-color.webp' %}627{% elsif block.settings.static_image == 'upload-design.webp' %}648{% elsif block.settings.static_image == 't1.webp' or block.settings.static_image == 't2.webp' or block.settings.static_image == 't3.webp' %}1254{% else %}1254{% endif %}" alt="{{ block.settings.title | escape }}" loading="lazy">
             {% else %}
@@ -35,7 +35,7 @@
 
 {%- if forloop.last -%}
   {%- assign process_text = process_text
-    | replace: 'Press at 310°F', '<a href="/pages/pressing-instructions">Press at 310°F</a>'
+    | replace: 'pressing instructions', '<a href="/pages/pressing-instructions">pressing instructions</a>'
   -%}
 {%- endif -%}
 

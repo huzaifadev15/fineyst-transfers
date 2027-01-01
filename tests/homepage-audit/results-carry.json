@@ -1,0 +1,67 @@
+[
+ [
+  "build-your-own-gang-sheet opens at 12 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "uv-dtf-gang-sheet-upload opens at 6 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "uv-dtf-gang-sheet-builder opens at 6 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "premium-dtf-gang-sheets opens at 360 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "build-your-own-gang-sheet opens at 360 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "uv-dtf-gang-sheet-builder opens at 480 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "uv-dtf-gang-sheet-upload opens at 360 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "premium-dtf-gang-sheets opens at 480 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "build-your-own-gang-sheet opens at 480 in, quantity 3",
+  "pass",
+  ""
+ ],
+ [
+  "dtf-transfers applies 8 x 6, quantity 4 when artwork is added",
+  "pass",
+  ""
+ ],
+ [
+  "uv-dtf-perma-stickers applies 8 x 6, quantity 4 when artwork is added",
+  "pass",
+  ""
+ ],
+ [
+  "Print on Blank link lands on the pressing service",
+  "pass",
+  "top 150"
+ ],
+ [
+  "No write requests reached the store",
+  "pass",
+  "197 blocked"
+ ]
+]
