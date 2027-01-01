@@ -229,36 +229,54 @@
 
   function renderFiles() {
     const nav = $('[data-designs]'), list = $('[data-upload-file-list]');
+    const held=document.activeElement;
+    const focus=list.contains(held) && {name:held.dataset.fileAction,at:Array.from(list.children).indexOf(held.closest('li'))};
     nav.replaceChildren();
     list.replaceChildren();
     nav.hidden = designs.length<2;
     designs.forEach((d,i) => {
+      const action=(name,text,label,run)=>{
+        const el=document.createElement('button');
+        el.type='button';
+        el.className='upload-file-action';
+        el.dataset.fileAction=name;
+        el.textContent=text;
+        if (label) el.setAttribute('aria-label',label+' '+d.name);
+        el.onclick=run;
+        return el;
+      };
       const select = document.createElement('button');
       select.type='button';
       select.textContent = (i+1)+'. '+d.name;
+      select.title=d.name;
       select.setAttribute('aria-pressed',String(d===active));
+      select.disabled=!d.preview && !!active?.preview;
       select.onclick=()=>activate(d);
       nav.append(select);
       const li = document.createElement('li');
-      li.className = 'upload-file-item'+(d.error?' is-error':'');
+      li.className = 'upload-file-item'+(d.error?' is-error':'')+(d===active?' is-current':'');
+      const thumb=document.createElement('span');
+      thumb.className='upload-file-thumb';
+      if (d.preview) {
+        const img=new Image(40,40);
+        img.alt='';
+        img.src=d.preview;
+        thumb.append(img);
+      }
       const name = select.cloneNode(true);
       name.className='upload-file-name';
+      name.dataset.fileAction='select';
       name.onclick=select.onclick;
       const state = document.createElement('span');
       state.className=d.error?'upload-file-err':d.pending?'upload-file-progress-msg':'upload-file-ok';
       state.textContent=d.error || (d.pending?'Processing…':'Uploaded');
-      const remove = document.createElement('button');
-      remove.type='button';
-      remove.className='upload-file-remove';
-      remove.textContent='×';
-      remove.setAttribute('aria-label','Remove '+d.name);
-      remove.onclick=()=>removeDesign(d);
-      const replaceButton=document.createElement('button');
-      replaceButton.type='button';
-      replaceButton.className='upload-file-name';
-      replaceButton.textContent='Replace';
-      replaceButton.setAttribute('aria-label','Replace '+d.name);
-      replaceButton.onclick=()=>{
+      li.append(thumb,name,state);
+      if (d.error && d.retry) li.append(action('retry','Retry','Retry',()=>{
+        if (!submitting && !processing) load(d,d.file,true);
+      }));
+      const remove=action('remove','×','Remove',()=>removeDesign(d));
+      remove.classList.add('upload-file-remove');
+      li.append(action('replace','Replace','Replace',()=>{
         const picker=document.createElement('input');
         picker.type='file';
         picker.accept=input.accept;
@@ -269,15 +287,23 @@
           replace(file,d);
         };
         picker.click();
-      };
-      li.append(name,state,replaceButton,remove);
+      }),remove);
       list.append(li);
     });
+    // Rows are rebuilt, so hand keyboard focus to the same control, or to the nearest row after a removal.
+    if (focus) {
+      const li=list.children[Math.min(focus.at,designs.length-1)];
+      li?.classList.add('is-held'); // stays visible in a shortened list while it has focus
+      (li?.querySelector('[data-file-action="'+focus.name+'"]') || li?.querySelector('[data-file-action="replace"]') ||
+        $('[data-upload-browse]')).focus({preventScroll:true});
+    }
     refresh();
   }
 
   function activate(d) {
     if (submitting || processing) return;
+    // A file without a preview cannot be edited, so keep the open design on screen.
+    if (d && !d.preview && active?.preview) return;
     readCurrent();
     active=d;
     root.classList.toggle('is-editing',!!d?.preview);
@@ -407,11 +433,13 @@
     const controller=d.abort=new AbortController();
     const {signal}=controller;
     d.url=d.previewUrl=d.error='';
+    d.retry=false;
     d.pending=true;
     renderFiles();
-    let timer;
+    let timer, readable=false;
     try {
       const image=await decode(file);
+      readable=true;
       if (signal.aborted) { URL.revokeObjectURL(image.url); return; }
       if (active===d) readCurrent();
       if (d.preview) URL.revokeObjectURL(d.preview);
@@ -425,7 +453,9 @@
           fitRow(row,row.w,row.h,d.ratio,'Artwork proportions changed.');
         }
       }
-      if (d===active || !active || (!active.preview && active.error)) {
+      const opens=d===active || !active || (!active.preview && active.error) || d.openFrom===active;
+      d.openFrom=undefined;
+      if (opens) {
         if (d===active) active=null; // Already captured the old fields before changing geometry.
         activate(d);
         if (!edit) editor.scrollIntoView({block:'nearest'});
@@ -440,8 +470,11 @@
       }
       d.url=artwork;
     } catch (e) {
-      if (d.abort===controller) d.error=signal.aborted?'Upload timed out.':
-        e instanceof TypeError?'Upload failed. Check your connection.':e.message;
+      if (d.abort===controller) {
+        d.error=signal.aborted?'Upload timed out.':
+          e instanceof TypeError?'Upload failed. Check your connection.':e.message;
+        d.retry=readable; // the file itself is fine, so sending it again can work
+      }
     } finally {
       clearTimeout(timer);
       if (d.abort===controller && designs.includes(d)) {
@@ -463,7 +496,7 @@
       const d={name:file.name, rows:[], index:0, initial:requested};
       requested=null;
       designs.push(d);
-      first ||= d;
+      if (!first) { first=d; d.openFrom=active || undefined; } // opens once readable, unless the customer moves on
       load(d,file);
     }
     if (first) activate(first);
@@ -595,6 +628,7 @@
     const same=active.rows.findIndex((row,i)=>i!==active.index && row.w===size.w && row.h===size.h);
     if (same>=0) {
       active.index=same;
+      active.rows[same].message='This size is already in this design, so it is now selected. Your other sizes are unchanged.';
       selectTab('custom');
       refresh();
       return {...size,duplicate:true};
@@ -612,7 +646,8 @@
     const row=active?.rows[active.index];
     const {total,error}=summary();
     return {
-      designs:designs.map(d=>({name:d.name,preview:d.preview,active:d===active})),
+      designs:designs.map(d=>({name:d.name,preview:d.preview,active:d===active,pending:!!d.pending,failed:!!d.error})),
+      limit:Number(root.dataset.maxFiles)||5,
       ratio:active?.ratio, row:row && {...row}, price:row && checkRow(active,row),
       tiers:tiers.map(({min,pct})=>({min,pct})),
       quantity:designs.flatMap(d=>d.rows).reduce((n,r)=>n+(Number.isSafeInteger(r.q)&&r.q>0?r.q:0),0),

@@ -1,0 +1,16 @@
+{%- comment -%} Shown under the file list while editing. Uses the same file input and drop zone as the first upload. {%- endcomment -%}
+<button type="button" class="ed-list-toggle" data-ed-list-toggle aria-expanded="false" hidden></button>
+<div class="ed-add">
+  <button type="button" class="ed-add-btn" data-ed-add>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    Add another design
+  </button>
+  <span class="ed-add-hint" data-ed-add-hint>or drop files here</span>
+  <span class="ed-add-count"><span data-ed-file-count>0</span> / {{ max_files }}<span class="ed-add-max"> · 20 MB per file</span></span>
+  <button type="button" class="ed-add-details" data-ed-details aria-expanded="false" aria-controls="ed-file-details">
+    File details
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+</div>
+<p class="ed-file-details" id="ed-file-details" hidden>PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI. Up to 20 MB each and {{ max_files }} designs per order.</p>
+<p class="visually-hidden" data-ed-upload-status role="status"></p>

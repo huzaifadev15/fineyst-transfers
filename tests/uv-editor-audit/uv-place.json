@@ -1,0 +1,80 @@
+[
+ {
+  "name": "Artwork area sits on the item, clear of its edges",
+  "status": "PASS",
+  "detail": [
+   {
+    "item": "Tumbler Logo",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Tumbler Large Design",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Mug Logo",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Glass Logo",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Water Bottle Label",
+    "solid": 1,
+    "box": 1.67,
+    "want": 1.67
+   },
+   {
+    "item": "Laptop Lid",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Phone Case Back",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Packaging Seal",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Name Label",
+    "solid": 1,
+    "box": 2,
+    "want": 2
+   },
+   {
+    "item": "Box Decal",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Vehicle Decal",
+    "solid": 1,
+    "box": 1,
+    "want": 1
+   },
+   {
+    "item": "Vehicle Banner",
+    "solid": 1,
+    "box": 2.2,
+    "want": 2.2
+   }
+  ]
+ }
+]

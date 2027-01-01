@@ -1,6 +1,7 @@
 // Shared helpers for the DTF editor checks. Uploads are mocked and every other write request is blocked.
 const {chromium}=require('playwright-core');
 const url='http://127.0.0.1:9292/products/dtf-transfers?country=US';
+const uvUrl='http://127.0.0.1:9292/products/uv-dtf-perma-stickers?country=US';
 const TRACKERS=/google|facebook|tiktok|clarity|web-pixels|monorail|doubleclick|shop\.app/;
 async function open(browser,{width=1440,height=900,touch=width<1100,page:path=url}={}) {
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch&&width<768,deviceScaleFactor:1});
@@ -37,4 +38,4 @@ async function upload(p,...files) {
   await p.waitForFunction(()=>!document.querySelector('.upload-file-progress-msg'));
   await p.waitForTimeout(500);
 }
-module.exports={chromium,url,open,art,upload};
+module.exports={chromium,url,uvUrl,open,art,upload};

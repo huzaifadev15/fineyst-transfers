@@ -1,7 +1,7 @@
-/* DTF Transfers by Size: the editor shown after artwork is added.
-   Everything is scoped to .dtf-ed, which only main-product-dtf-transfer.liquid uses. */
+/* DTF and UV DTF by Size: the editor shown after artwork is added.
+   Everything is scoped to .dtf-ed, which only the two sections that render by-size-editor.liquid use. */
 .dtf-ed { --ed-green: #0B3D2E; --ed-line: #DDE5E0; --ed-gap: 16px; }
-.dtf-ed:not(.is-editing) :is(.discount-card, .ed-bar),
+.dtf-ed:not(.is-editing) :is(.discount-card, .ed-bar, .ed-add, .ed-list-toggle, .ed-file-details, .upload-file-thumb),
 .dtf-ed [hidden] { display: none !important; }
 .ed-tabs { display: none; }
 
@@ -10,7 +10,7 @@
 .dtf-ed.is-editing .pdp-info {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   column-gap: var(--ed-gap);
   row-gap: 0;
   align-items: start;
@@ -18,12 +18,11 @@
 .dtf-ed.is-editing :is(.editor, .editor-grid) { display: contents; }
 .dtf-ed.is-editing .dtf-designs { grid-column: 2; grid-row: 1; }
 .dtf-ed.is-editing .editor-mid { grid-column: 2; grid-row: 2; gap: var(--ed-gap); }
-.dtf-ed.is-editing .editor-checkout-heading { grid-column: 2; grid-row: 3; margin: 28px 0 12px; }
-.dtf-ed.is-editing .upload-card { grid-column: 2; grid-row: 4; padding: 16px; }
+.dtf-ed.is-editing .upload-card { grid-column: 2; grid-row: 3; margin-top: var(--ed-gap); padding: 0; border: 0; background: none; box-shadow: none; }
 .dtf-ed.is-editing :is(.size-guide, .ed-order) {
   position: sticky;
   align-self: start;
-  grid-row: 1 / 6;
+  grid-row: 1 / 5;
   /* dtf-editor.js lowers this for a panel taller than the window, so its end stays reachable */
   top: var(--ed-stick, calc(var(--header-offset) + 8px));
 }
@@ -128,10 +127,55 @@
 .ed-note { margin: 10px 0 0; font-size: .8rem; color: #55605A; }
 
 /* ---------- Designs ---------- */
-.dtf-ed .dtf-designs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 220px; padding: 4px 12px 4px 4px; background: #fff; }
+.dtf-ed.is-editing .dtf-designs:not([hidden]) { position: relative; flex-wrap: nowrap; overflow-x: auto; margin: 0 0 12px; padding: 2px; scrollbar-width: thin; }
+.dtf-ed .dtf-designs button { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 220px; padding: 4px 12px 4px 4px; background: #fff; }
 .dtf-ed .dtf-designs button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dtf-ed .dtf-designs img { width: 36px; height: 36px; border-radius: 6px; object-fit: contain; background: #F4F6F5; flex: none; }
 .dtf-ed .dtf-designs [aria-pressed="true"] { border-color: var(--ed-green); box-shadow: inset 0 0 0 1px var(--ed-green); }
+
+/* ---------- Compact uploader ---------- */
+.dtf-ed.is-editing .upload-card :is(.upload-dz-main, .upload-types) { display: none; }
+.dtf-ed.is-editing .upload-card-body { padding: 0; }
+.dtf-ed.is-editing .upload-dropzone { padding: 0; border: 0; border-radius: 14px; background: none; }
+.dtf-ed.is-editing .upload-dropzone.is-dragging { outline: 2px dashed var(--ed-green); outline-offset: 6px; background: #E8F5E9; }
+.dtf-ed.is-editing .upload-file-list { margin: 0; gap: 8px; }
+.dtf-ed.is-editing .upload-file-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto 40px; align-items: center; gap: 4px 10px; margin: 0; padding: 8px 10px; border: 1px solid var(--ed-line); border-radius: 12px; font-size: .9rem; }
+.dtf-ed.is-editing .upload-file-item.is-error { border-color: #E5A3A3; }
+.dtf-ed.is-editing .upload-file-list:not(.is-collapsed) .is-current:not(:only-child) { border-color: var(--ed-green); }
+.dtf-ed.is-editing .upload-file-list.is-collapsed .upload-file-item:not(.is-current, .is-error, .is-held) { display: none; }
+.upload-file-thumb { width: 40px; height: 40px; overflow: hidden; border-radius: 8px; background: #E8F5E9; }
+.upload-file-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.dtf-ed :is(.upload-file-name, .upload-file-action):is(:hover, :active) { transform: none; box-shadow: none; }
+.dtf-ed .upload-file-name:hover { background: none; text-decoration: underline; }
+.dtf-ed .upload-file-name:disabled { text-decoration: none; cursor: default; }
+.dtf-ed .upload-file-name { padding: 0; text-align: left; color: var(--ed-green); }
+.dtf-ed.is-editing :is(.upload-file-ok, .upload-file-err, .upload-file-progress-msg) { margin: 0; font-size: .82rem; font-weight: 700; }
+.dtf-ed.is-editing .upload-file-ok { color: #146C43; }
+.dtf-ed.is-editing .upload-file-ok::before { content: "✓ "; }
+.dtf-ed .upload-file-action { min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--ed-green); font: inherit; font-weight: 700; cursor: pointer; }
+.dtf-ed .upload-file-action:hover { background: #E8F5E9; }
+.dtf-ed .upload-file-remove { padding: 0; font-size: 1.4rem; font-weight: 400; }
+/* A failure explains itself on its own line, next to Retry. */
+.dtf-ed.is-editing .is-error .upload-file-name { grid-area: 1 / 2 / 2 / 4; }
+.dtf-ed.is-editing .is-error [data-file-action="replace"] { grid-area: 1 / 4; }
+.dtf-ed.is-editing .is-error .upload-file-remove { grid-area: 1 / 5; }
+.dtf-ed.is-editing .is-error .upload-file-err { grid-area: 2 / 1 / 3 / 4; }
+.dtf-ed.is-editing .is-error [data-file-action="retry"] { grid-area: 2 / 4 / 3 / 6; border: 1px solid var(--ed-green); }
+.ed-list-toggle { display: block; width: 100%; min-height: 40px; margin-top: 4px; border: 0; background: none; color: var(--ed-green); font-size: .88rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.ed-add { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; font-size: .86rem; }
+.ed-add-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 22px; border: 1px solid #7FB59B; border-radius: 12px; background: #EDF7F0; color: var(--ed-green); font-size: .95rem; font-weight: 700; cursor: pointer; }
+.ed-add-btn:hover { border-color: var(--ed-green); background: #E1F1E6; }
+.ed-add-btn:disabled { border-color: #CBD3CE; background: #F1F4F2; color: #55605A; cursor: not-allowed; }
+.ed-add-hint { color: #55605A; }
+.ed-add-count { margin-left: auto; font-weight: 700; color: var(--ed-green); }
+.ed-add-max { display: none; }
+.ed-add-details { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--ed-green); font-weight: 700; cursor: pointer; }
+.ed-add-details[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ed-file-details { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: #F1F4F2; font-size: .84rem; line-height: 1.45; color: #344054; }
+
+.ed-item-note { margin: 8px 0 0; font-size: .76rem; line-height: 1.4; color: #55605A; }
+.ed-item-note--dialog { margin: 12px 20px 0; }
+.dtf-ed [data-size-row]:focus { outline: 2px solid var(--ed-green); outline-offset: -2px; }
 
 /* ---------- Pricing and cart ---------- */
 .dtf-ed.is-editing .ed-order { padding: 16px; border: 1px solid var(--ed-line); border-radius: 14px; background: #fff; box-shadow: 0 2px 10px rgba(16,24,40,.05); }
@@ -188,6 +232,11 @@
 .ed-bar-total strong { font-size: 1.15rem; color: var(--ed-green); }
 .ed-bar .ed-btn { width: auto; flex: 0 1 200px; font-size: 1rem; }
 
+/* Why Add to Cart is off, with a way to the file */
+.ed-bar { flex-wrap: wrap; }
+.ed-bar-alert { display: flex; flex: 1 0 100%; align-items: center; justify-content: space-between; gap: 12px; margin: 0; font-size: .86rem; font-weight: 600; line-height: 1.3; color: #A61B1B; }
+.ed-bar-alert[hidden] { display: none; }
+.ed-bar-alert button { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ed-green); font-size: .9rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
 @media (min-width: 1100px) { .ed-bar { display: none; } }
 
 /* Small desktops: keep three columns, give the artwork room by moving the tools above it. */
@@ -200,9 +249,14 @@
   .dtf-ed :is(.size-head, .size-row) { gap: 8px; }
 }
 /* Short windows: trim the pinned panels so they fit under the header. */
-@media (min-width: 1100px) and (max-height: 840px) {
-  .dtf-ed .discount-sub, .dtf-ed .ed-line { display: none; }
+@media (min-width: 1100px) and (max-height: 740px) {
+  .dtf-ed .ed-line { display: none; }
   .dtf-ed .tier-row { padding-block: 6px; }
+  .dtf-ed .size-guide.editor-panel { padding-block: 10px; }
+  .dtf-ed .size-guide-sub { margin-bottom: 6px; }
+  .dtf-ed .size-guide-grid { gap: 6px 8px; }
+  .dtf-ed [data-sizes-open] { margin-top: 8px; }
+  .ed-item-note { margin-top: 4px; }
 }
 
 /* ---------- Tablet and phone ---------- */
@@ -213,10 +267,9 @@
   .dtf-ed.is-editing .ed-tabs { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #E8F0EB; }
   .ed-tabs button { min-height: 44px; border: 0; border-radius: 9px; background: none; font-size: .95rem; font-weight: 700; color: #344054; cursor: pointer; }
   .ed-tabs [aria-selected="true"] { background: var(--ed-green); color: #fff; }
-  .dtf-ed.is-editing .size-guide { order: 2; }
+  .dtf-ed.is-editing .size-guide { order: 2; width: 100%; max-width: none; }
   .dtf-ed.is-editing .editor-mid { order: 3; }
-  .dtf-ed.is-editing .editor-checkout-heading { order: 4; margin: 8px 0 -4px; }
-  .dtf-ed.is-editing .upload-card { order: 5; }
+  .dtf-ed.is-editing .upload-card { order: 5; margin: 0; }
   .dtf-ed.is-editing .ed-order { order: 6; }
   .dtf-ed[data-ed-tab="image"] .size-guide,
   .dtf-ed[data-ed-tab="guide"] .editor-stage { display: none; }
@@ -232,7 +285,7 @@
   .dtf-ed .tier-viewall, .dtf-ed .size-add { min-height: 44px; }
   .dtf-ed .precut-label { min-height: 44px; display: inline-flex; align-items: center; }
   .dtf-ed .design-notes-toggle { min-height: 44px; }
-  .dtf-ed :is(.upload-file-name, .upload-file-remove) { min-height: 44px; min-width: 44px; }
+  .dtf-ed :is(.upload-file-name, .upload-file-action, .ed-list-toggle, .ed-add-details) { min-height: 44px; min-width: 44px; }
   .dtf-ed .edit-tools .et-row, .dtf-ed .edit-tools .rail-tool-head { min-height: 44px; }
 
   /* iOS zooms the page when a focused field is smaller than 16px */
@@ -271,6 +324,22 @@
   .dtf-ed .size-remove { position: absolute; top: auto; bottom: 4px; right: 0; }
   .dtf-ed .size-off { margin-right: 40px; align-self: end; }
 
+  /* Name over status, with the actions beside them */
+  .dtf-ed.is-editing .upload-file-item { grid-template-columns: 40px minmax(0, 1fr) auto 44px; gap: 0 8px; }
+  .dtf-ed.is-editing .upload-file-name { grid-area: 1 / 2; min-height: 46px; padding-bottom: 20px; }
+  .dtf-ed.is-editing :is(.upload-file-ok, .upload-file-progress-msg) { grid-area: 1 / 2; align-self: end; padding-bottom: 2px; pointer-events: none; }
+  .dtf-ed.is-editing .is-error .upload-file-thumb { grid-area: 1 / 1; }
+  .dtf-ed.is-editing .is-error .upload-file-name { grid-area: 1 / 2; padding-bottom: 0; }
+  .dtf-ed.is-editing .is-error [data-file-action="replace"] { grid-area: 1 / 3; }
+  .dtf-ed.is-editing .is-error .upload-file-remove { grid-area: 1 / 4; }
+  .dtf-ed.is-editing .is-error .upload-file-err { grid-area: 2 / 1 / 3 / 3; }
+  .dtf-ed.is-editing .is-error [data-file-action="retry"] { grid-area: 2 / 3 / 3 / 5; }
+  .ed-add-btn { flex: 1 0 100%; }
+  .ed-add-hint { display: none; }
+  .is-full .ed-add-hint { display: block; flex: 1 0 100%; }
+  .ed-add-count { margin: 0 auto 0 0; }
+  .ed-add-max { display: inline; font-weight: 400; color: #55605A; }
+
   /* Full-screen size list */
   .ed-dialog:not(.ed-dialog--preview) { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .ed-dialog-head { padding-left: 16px; }
@@ -282,4 +351,37 @@
 @media (prefers-reduced-motion: reduce) { .dtf-ed * { transition: none !important; } }
 @media (max-width: 359px) {
   .dtf-ed .editor-body > .editor-rail.edit-tools > .rail-tool { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) { .dtf-ed.is-editing .pdp-info { max-width: 960px; } }
+
+/* ---------- Phones held sideways ---------- */
+/* The header becomes one slim row that scrolls away, so the artwork and steps get the screen.
+   560px keeps an upright phone with its keyboard open out of this layout. */
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 1099px) and (max-height: 480px) {
+  html.ed-editing { --header-offset: 52px !important; }
+  html.ed-editing .site-header { position: absolute; transform: none; }
+  html.ed-editing :is(.topbar, .capsule-bar) { display: none; }
+  html.ed-editing .navbar-bg { padding-bottom: 0; }
+  html.ed-editing .navbar-inner { height: 44px; }
+  html.ed-editing .logo .navbar-logo { height: 66px; }
+
+  .dtf-ed.is-editing { padding-top: 8px; }
+  .dtf-ed.is-editing .pdp-info { gap: 10px; }
+  .dtf-ed .editor-panel { padding-block: 12px; }
+  .ed-step-head { flex-flow: row nowrap; align-items: center; justify-content: space-between; }
+  .ed-bg { flex: none; flex-wrap: nowrap; }
+  .ed-bg-label { flex: none; }
+  .ed-bg-btn { flex: none; }
+  .dtf-ed .editor-panel .editor-body { grid-template-columns: 200px minmax(0, 1fr); }
+  .dtf-ed .editor-body > .editor-canvas-wrap { order: 0; }
+  .dtf-ed .editor-body > .editor-rail.edit-tools { display: flex; flex-direction: column; width: 200px; }
+  /* The whole artwork fits between the top of the screen and the cart bar. */
+  .dtf-ed .editor-canvas-wrap > .editor-canvas { aspect-ratio: auto; height: clamp(190px, 100vh - 150px, 300px); }
+  .dtf-ed .size-guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .ed-bar { flex-wrap: nowrap; padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .ed-bar-total { display: flex; flex: none; align-items: baseline; gap: 10px; }
+  .ed-bar-alert { flex: 1 1 auto; order: 1; justify-content: flex-end; }
+  .ed-bar .ed-btn { order: 2; }
 }

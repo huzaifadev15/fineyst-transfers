@@ -1,4 +1,4 @@
-// DTF Transfers by Size editor: size guide, size list, preview controls, quantity step, sticky panels and phone order bar.
+// Editor for DTF and UV DTF by Size: size guide, size list, compact uploader, preview controls, quantity step, sticky panels and phone order bar.
 // Prices and sizes always come from dtf-by-size.js (root.dtfOrder). Nothing here changes the artwork or the print file.
 (() => {
   'use strict';
@@ -22,6 +22,13 @@
 
   /* ---------- Sizes ---------- */
   const box = el => [Number(el.dataset.widthIn), Number(el.dataset.heightIn)];
+  // The placement the customer picked for each size row. Display only; the order stores just the size.
+  const chosen = new Map();
+  const placement = el => el === dialogs.preview ? 'tile ' + el.dataset.name : 'list ' + all('[data-preset]').indexOf(el);
+  function isChosen(el, row) {
+    const pick = chosen.get(row?.id);
+    return !!pick && pick.key === placement(el) && pick.w === row.w && pick.h === row.h;
+  }
   // Writes the real print size, price and button state for one guide entry.
   function describe(el, w, h, row) {
     const size = order.previewSize(w, h);
@@ -29,7 +36,7 @@
     $('[data-preset-size]', el).textContent = size.error ? 'Not available for this artwork shape' : inches(size.w, size.h);
     $('[data-preset-price]', el).textContent = size.error ? '' : money(size.unit) + ' each';
     button.disabled = !!size.error;
-    const current = !size.error && row?.w === size.w && row?.h === size.h;
+    const current = !size.error && isChosen(el, row);
     el.classList.toggle('is-current', current);
     button.textContent = current ? 'Selected Size' : 'Use This Size';
   }
@@ -67,7 +74,7 @@
       if (Object.values(dialogs).some(d => d.open)) return;
       page.style.overflow = '';
       document.body.style.paddingRight = '';
-      opener?.focus({preventScroll: true});
+      opener?.focus({preventScroll: !opener.matches('[data-size-row]')});
     });
     dialog.addEventListener('click', event => {
       if (event.target === dialog || event.target.closest('[data-ed-close]')) dialog.close();
@@ -107,9 +114,16 @@
       $('[data-preset-size]', entry).textContent = result.error;
       return;
     }
+    const {row} = order.state();
+    chosen.set(row.id, {key: placement(entry), w: row.w, h: row.h});
     live.textContent = result.duplicate
       ? inches(result.w, result.h) + ' is already in this design, so that size is now selected.'
       : 'Print size set to ' + inches(result.w, result.h) + ' for ' + entry.dataset.name + '.';
+    if (result.duplicate) {
+      // Show the row that already has this size, without opening a phone keyboard.
+      opener = $('[data-size-row][data-current]');
+      opener.tabIndex = -1;
+    }
     use.closest('dialog').close();
   });
 
@@ -243,6 +257,44 @@
     chips.append(chip);
   }
 
+  /* ---------- Compact uploader ---------- */
+  const input = $('[data-upload-input]');
+  const add = $('[data-ed-add]');
+  const details = $('[data-ed-details]');
+  const files = $('[data-upload-file-list]');
+  const toggle = $('[data-ed-list-toggle]');
+  add.onclick = () => input.click();
+  details.onclick = () => {
+    const open = details.getAttribute('aria-expanded') !== 'true';
+    details.setAttribute('aria-expanded', String(open));
+    $('#ed-file-details').hidden = !open;
+  };
+  toggle.onclick = () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    renderFiles(order.state());
+  };
+  function write(el, text) {
+    if (el.textContent !== text) el.textContent = text;
+  }
+  function renderFiles({designs, limit}) {
+    const full = designs.length >= limit;
+    const count = key => designs.filter(d => d[key]).length;
+    const pending = count('pending'), failed = count('failed');
+    write($('[data-ed-file-count]'), String(designs.length));
+    write($('[data-ed-add-hint]'), full ? 'Limit reached. Remove a design to add another.' : 'or drop files here');
+    root.classList.toggle('is-full', full);
+    add.disabled = input.disabled = full;
+    // Long lists show the open design and any failed upload; the rest is one tap away.
+    const long = designs.length > 3;
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.hidden = !long;
+    files.classList.toggle('is-collapsed', long && !open);
+    write(toggle, (open ? 'Show fewer designs' : 'View all designs (' + designs.length + ')') + (pending ? ' · ' + pending + ' processing' : ''));
+    write($('[data-ed-upload-status]'), !designs.length ? '' : pending ? 'Processing ' + pending + ' of ' + designs.length + ' designs.' :
+      failed ? failed + ' of ' + designs.length + ' designs failed. Retry, replace or remove.' :
+      designs.length === 1 ? 'Design uploaded.' : 'All ' + designs.length + ' designs uploaded.');
+  }
+
   /* ---------- Order changes ---------- */
   // Pinned panels may travel to the end of their grid container, so while editing the
   // products and payment blocks sit after that container instead of inside it.
@@ -258,6 +310,7 @@
     const state = order.state();
     const {row, price} = state;
     const now = root.classList.contains('is-editing');
+    renderFiles(state);
     if (now) {
       const active = state.designs.find(d => d.active)?.preview;
       if (active !== shown) {
@@ -281,8 +334,13 @@
         thumb.src = state.designs[i].preview;
         button.prepend(thumb);
       });
+      const nav = $('[data-designs]'), tab = $('[data-designs] [aria-pressed=true]');
+      if (tab && (tab.offsetLeft < nav.scrollLeft || tab.offsetLeft + tab.offsetWidth > nav.scrollLeft + nav.clientWidth)) nav.scrollLeft = tab.offsetLeft - 8;
     }
     if (row) {
+      // Typing another size, or replacing the artwork, ends the picked placement.
+      const pick = chosen.get(row.id);
+      if (pick && (pick.w !== row.w || pick.h !== row.h)) chosen.delete(row.id);
       const valid = price && !price.error;
       if (document.activeElement !== qty || typed() !== row.q) qty.value = Number.isFinite(row.q) ? row.q : '';
       qty.setAttribute('aria-invalid', String(!(Number.isSafeInteger(row.q) && row.q > 0)));
@@ -308,10 +366,16 @@
       $('[data-ed-bar-qty]').textContent = 'Qty ' + state.quantity + ' · Subtotal';
       $('[data-ed-bar-total]').textContent = total.hidden ? '—' : money(state.total);
       $('[data-ed-bar-add]').disabled = button.disabled;
+      const failed = state.designs.flatMap((d, i) => d.failed ? [i + 1] : []);
+      $('[data-ed-bar-alert]').hidden = !failed.length;
+      write($('[data-ed-bar-alert-text]'), !failed.length ? '' : failed.length === 1
+        ? 'Design ' + failed[0] + ' did not upload.' : failed.length + ' designs did not upload.');
     }
     renderDialogs(state);
     if (now !== editing) {
       editing = now;
+      page.classList.toggle('ed-editing', now); // compact header on phones held sideways
+      dispatchEvent(new Event('header:measure')); // theme.js
       if (now) for (const img of sources) img.loading = 'eager';
       for (const {block, home} of below) now ? below.end.before(block) : home.after(block);
       // The page above the editor changes height, so bring the top of the section back into view.
@@ -329,6 +393,7 @@
   // Measured from the header's own top edge because it slides away on phones.
   function headerHeight() {
     if (!header) return 0;
+    if (getComputedStyle(header).position === 'absolute') return 0; // scrolls away with the page
     const box = header.getBoundingClientRect();
     return Math.max(box.bottom, capsule?.getBoundingClientRect().bottom || 0) - box.top;
   }
@@ -354,6 +419,8 @@
     const typing = root.contains(field) && field.matches('input:not([type=checkbox],[type=range],[type=color],[type=file]),textarea') ||
       window.visualViewport && visualViewport.height < innerHeight * .75 && visualViewport.scale === 1;
     bar.hidden = !(editing && small.matches && inView.get(root) && !inView.get(form) && !typing);
+    // Only one Add to Cart can be reached at a time.
+    $('.pdp-buy', form).inert = !bar.hidden;
   }
   const visible = new IntersectionObserver(entries => {
     for (const entry of entries) inView.set(entry.target, entry.isIntersecting);
@@ -363,6 +430,12 @@
   if (form) visible.observe(form);
   for (const type of ['focusin', 'focusout']) root.addEventListener(type, () => setTimeout(updateBar));
   window.visualViewport?.addEventListener('resize', updateBar);
+  $('[data-ed-bar-fix]').onclick = () => {
+    const file = $('.upload-file-item.is-error');
+    if (!file) return;
+    file.scrollIntoView({block: 'center'});
+    (file.querySelector('[data-file-action="retry"]') || file.querySelector('[data-file-action="replace"]')).focus({preventScroll: true});
+  };
   $('[data-ed-bar-add]').onclick = () => $('[data-checkout-btn]')?.click();
 
   setZoom(1);

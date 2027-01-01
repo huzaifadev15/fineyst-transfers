@@ -1,0 +1,30 @@
+[
+ {
+  "name": "landscape: manual, Popular Size and size list agree for every preset at every tier edge",
+  "status": "PASS",
+  "detail": {
+   "cases": 252,
+   "sizes": 13
+  }
+ },
+ {
+  "name": "landscape: decimals and the 22″ limit",
+  "status": "PASS"
+ },
+ {
+  "name": "decimal ratio: manual, Popular Size and size list agree for every preset at every tier edge",
+  "status": "PASS",
+  "detail": {
+   "cases": 252,
+   "sizes": 14
+  }
+ },
+ {
+  "name": "decimal ratio: decimals and the 22″ limit",
+  "status": "PASS"
+ },
+ {
+  "name": "No page errors",
+  "status": "PASS"
+ }
+]

@@ -32,7 +32,7 @@ const [body,schema]=read('sections/'+main.type+'.liquid').split('{% schema %}');
 for(const s of JSON.parse(schema.split('{% endschema %}')[0]).settings)main.settings[s.id]??=s.default;
 main.blocks=main.block_order.map(id=>({...main.blocks[id],id}));
 const product={handle,title:'UV DTF Perma Stickers',available:true,selected_or_first_available_variant:{id:44522159505507,available:true}};
-const pageHtml=engine.parseAndRenderSync(body.replace(/{%-?\s*render\s+'(?!pdp-price-calc|fineyst-uv-bands)[^%]*%}/g,''),{section:main,product})
+const pageHtml=engine.parseAndRenderSync(body.replace(/{%-?\s*render\s+'(?!pdp-price-calc|fineyst-uv-bands|by-size-editor)[^%]*%}/g,''),{section:main,product})
   .replace(/<script src=[^>]*><\/script>/g,'')+engine.parseAndRenderSync("{% render 'dtf-product-copy', label: 'Price Calculator' %}");
 const drawerHtml=engine.parseAndRenderSync(read('snippets/cart-drawer.liquid'),{routes:{}});
 const drawer=read('assets/cart-drawer.js').replace('  window.FineystCartDrawer = {','  window.cartTest={totalCents,prepareCheckout};window.FineystCartDrawer = {');

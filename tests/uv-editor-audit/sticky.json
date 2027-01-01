@@ -1,0 +1,122 @@
+[
+ {
+  "name": "1920x1000 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    340,
+    680,
+    340
+   ],
+   "header": 145,
+   "guide": {
+    "t": 157,
+    "b": 726,
+    "l": 264,
+    "w": 340
+   },
+   "order": {
+    "t": 157,
+    "b": 824,
+    "l": 1316,
+    "w": 340
+   },
+   "orderFits": true,
+   "centerTravel": 102
+  }
+ },
+ {
+  "name": "1920 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ },
+ {
+  "name": "1440x900 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    340,
+    680,
+    340
+   ],
+   "header": 145,
+   "guide": {
+    "t": 157,
+    "b": 726,
+    "l": 24,
+    "w": 340
+   },
+   "order": {
+    "t": 157,
+    "b": 824,
+    "l": 1076,
+    "w": 340
+   },
+   "orderFits": true,
+   "centerTravel": 202
+  }
+ },
+ {
+  "name": "1440 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ },
+ {
+  "name": "1366x768 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    324,
+    647,
+    324
+   ],
+   "header": 145,
+   "guide": {
+    "t": 157,
+    "b": 732,
+    "l": 24,
+    "w": 324
+   },
+   "order": {
+    "t": 93,
+    "b": 752,
+    "l": 1019,
+    "w": 324
+   },
+   "orderFits": false,
+   "centerTravel": 308
+  }
+ },
+ {
+  "name": "1366 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ },
+ {
+  "name": "1280x720 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    302,
+    604,
+    302
+   ],
+   "header": 145,
+   "guide": {
+    "t": 156,
+    "b": 704,
+    "l": 24,
+    "w": 302
+   },
+   "order": {
+    "t": 129,
+    "b": 704,
+    "l": 954,
+    "w": 302
+   },
+   "orderFits": false,
+   "centerTravel": 327
+  }
+ },
+ {
+  "name": "1280 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ }
+]

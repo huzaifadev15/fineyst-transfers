@@ -1,0 +1,91 @@
+[
+ {
+  "name": "First-upload screen looks the same as before this change",
+  "status": "PASS",
+  "detail": 0
+ },
+ {
+  "name": "After the first design the large upload box becomes one compact row",
+  "status": "PASS",
+  "detail": {
+   "height": 166
+  }
+ },
+ {
+  "name": "Row has a full-name tooltip, labelled buttons and readable status",
+  "status": "PASS"
+ },
+ {
+  "name": "File details open and close",
+  "status": "PASS"
+ },
+ {
+  "name": "Cancelling the file picker changes nothing",
+  "status": "PASS"
+ },
+ {
+  "name": "Add opens one picker, sends one request per file, and the same file can be added again",
+  "status": "PASS"
+ },
+ {
+  "name": "Dropping files on the compact area adds them once",
+  "status": "PASS"
+ },
+ {
+  "name": "More than three designs: open design shown, the rest behind \"View all designs\"",
+  "status": "PASS"
+ },
+ {
+  "name": "A failed upload blocks the cart, stays visible in a closed list, and Retry fixes it",
+  "status": "PASS"
+ },
+ {
+  "name": "Cart is blocked and progress announced while a file uploads",
+  "status": "PASS"
+ },
+ {
+  "name": "Replacing during an upload ignores the late first answer",
+  "status": "PASS"
+ },
+ {
+  "name": "Removing during an upload leaves no trace",
+  "status": "PASS"
+ },
+ {
+  "name": "Replace keeps size, quantity and notes, and cancelling it changes nothing",
+  "status": "PASS"
+ },
+ {
+  "name": "Unusable files say why, offer no Retry, and can be replaced",
+  "status": "PASS",
+  "detail": [
+   "PSD files are not accepted right now. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.",
+   "This file type is not supported. Use a PNG, JPG, JPEG, WEBP, SVG, single-page PDF or PDF-compatible AI.",
+   "Choose a non-empty file up to 20 MB.",
+   "This image could not be read. Export it as a PNG or JPG.",
+   "Choose a non-empty file up to 20 MB."
+  ]
+ },
+ {
+  "name": "At 25 files adding stops, Replace and Remove still work",
+  "status": "PASS"
+ },
+ {
+  "name": "One Add to Cart is reachable at every scroll position",
+  "status": "PASS",
+  "detail": {
+   "barShown": [
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "Removing the last design restores the original upload screen and focus",
+  "status": "PASS"
+ },
+ {
+  "name": "No page errors",
+  "status": "PASS"
+ }
+]

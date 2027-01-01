@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Only the picked placement is marked; the same size elsewhere can still be picked",
+  "status": "PASS"
+ },
+ {
+  "name": "Typing a size clears the mark; each design and size row keeps its own; cart lines carry no placement",
+  "status": "PASS"
+ },
+ {
+  "name": "The discount rule is explained once, in the pricing panel, at every height",
+  "status": "PASS"
+ },
+ {
+  "name": "No page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "390x844 a failed upload is explained above the cart button and leads to the file",
+  "status": "PASS"
+ },
+ {
+  "name": "390x844 size list scrolls to its last entry while the page behind stays still",
+  "status": "PASS"
+ },
+ {
+  "name": "390x844 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "320x640 a failed upload is explained above the cart button and leads to the file",
+  "status": "PASS"
+ },
+ {
+  "name": "320x640 size list scrolls to its last entry while the page behind stays still",
+  "status": "PASS"
+ },
+ {
+  "name": "320x640 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "844x390 header is one slim row that scrolls away, and comes back after editing",
+  "status": "PASS",
+  "detail": {
+   "header": 44,
+   "free": 337
+  }
+ },
+ {
+  "name": "844x390 a failed upload is explained above the cart button and leads to the file",
+  "status": "PASS"
+ },
+ {
+  "name": "844x390 size list scrolls to its last entry while the page behind stays still",
+  "status": "PASS"
+ },
+ {
+  "name": "844x390 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "667x375 header is one slim row that scrolls away, and comes back after editing",
+  "status": "PASS",
+  "detail": {
+   "header": 44,
+   "free": 322
+  }
+ },
+ {
+  "name": "667x375 a failed upload is explained above the cart button and leads to the file",
+  "status": "PASS"
+ },
+ {
+  "name": "667x375 size list scrolls to its last entry while the page behind stays still",
+  "status": "PASS"
+ },
+ {
+  "name": "667x375 no page errors",
+  "status": "PASS"
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "name": "square: manual, Popular Size and size list agree for every preset at every tier edge",
+  "status": "PASS",
+  "detail": {
+   "cases": 252,
+   "sizes": 11
+  }
+ },
+ {
+  "name": "square: decimals and the 22″ limit",
+  "status": "PASS"
+ },
+ {
+  "name": "portrait: manual, Popular Size and size list agree for every preset at every tier edge",
+  "status": "PASS",
+  "detail": {
+   "cases": 252,
+   "sizes": 12
+  }
+ },
+ {
+  "name": "portrait: decimals and the 22″ limit",
+  "status": "PASS"
+ },
+ {
+  "name": "No page errors",
+  "status": "PASS"
+ }
+]
