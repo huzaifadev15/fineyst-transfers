@@ -26,7 +26,7 @@ for (const key of ['home',...Object.keys(products)]) {
   const defaults = JSON.parse(schema.split('{% endschema %}')[0]).settings;
   for(const setting of defaults) section.settings[setting.id] ??= setting.default;
   section.blocks = (section.block_order||[]).map(id=>({...section.blocks[id],id}));
-  const source = body.replace(/{%-?\s*render\s+'(?!pdp-price-calc|fineyst-uv-bands|product-scope)[^%]*%}/g,'');
+  const source = body.replace(/{%-?\s*render\s+'(?!pdp-price-calc|fineyst-uv-bands|product-scope|by-size-editor)[^%]*%}/g,'');
   html[key] = engine.parseAndRenderSync(source,{section,product:catalog[handle],all_products:catalog});
 }
 // Feed sample references to the serializer in isolation. No upload success is simulated.
@@ -293,8 +293,10 @@ const quantities = [1,5,10,14,15,25,49,50,99,100,249,250];
         const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><rect width="40" height="40"/></svg>';
         const file=new File([svg],name+'.svg',{type:'image/svg+xml'});
         el('[data-upload-dropzone]').dispatchEvent(new CustomEvent('dtf:artwork-ready',{detail:{file}}));
-        for(let i=0;i<100&&!el('[data-size-row]');i++)await new Promise(resolve=>setTimeout(resolve,10));
-        expect(el('[data-size-row]'),'Artwork not decoded');
+        // The design already open stays on screen until the new one can be shown.
+        const ready=()=>el('[data-size-row]')&&order.state().designs.find(d=>d.active)?.name===name+'.svg';
+        for(let i=0;i<100&&!ready();i++)await new Promise(resolve=>setTimeout(resolve,10));
+        expect(ready(),'Artwork not decoded');
         el('[data-notes-toggle]').checked=true;
         el('[data-notes]').value='Note '+name;
         el('.precut-label input').checked=name==='A';

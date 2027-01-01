@@ -1,9 +1,13 @@
 // DTF Transfers by Size editor checks. Run one group per process to keep memory low:
-//   node tests/dtf-editor-browser.cjs order|dialog|sticky|widths-a|widths-b|widths-c
+//   node tests/dtf-editor-browser.cjs polish|order|dialog|sticky|widths-a|widths-b|widths-c|widths-l
+// Add "uv" for the UV DTF page (every group except order, which tests/uv-editor-browser.cjs covers).
 // Needs NODE_PATH with playwright-core and the theme preview on port 9292. Nothing is uploaded or ordered.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {chromium,open,art,upload}=require('./dtf-editor-lib.cjs');
-const group=process.argv[2],dir=__dirname+'/dtf-editor-audit/after';
+const lib=require('./dtf-editor-lib.cjs'),{chromium,art,upload}=lib;
+const group=process.argv[2],uv=process.argv[3]==='uv',out=__dirname+(uv?'/uv-editor-audit':'/dtf-editor-audit'),dir=out+'/after';
+const open=(b,o={})=>lib.open(b,{...o,page:uv?lib.uvUrl:lib.url});
+const P=uv?{cats:['Drinkware','Laptop & Phone','Packaging','Vehicles'],names:['Tumbler Logo','Mug Logo','Glass Logo','Water Bottle Label','Laptop Lid','Phone Case Back','Packaging Seal','Name Label','Box Decal','Vehicle Decal'],pick:['Drinkware','Mug Logo',3],tile:['Mug',3]}
+ :{cats:['Adult','Youth','Toddler','Hoodies','Accessories'],names:['Full Front','Full Back','Left Chest','Center Chest','Sleeve','Pocket','Cap','Tote Bag','Apron'],pick:['Adult','Left Chest',4],tile:['Cap',2.5]};
 fs.mkdirSync(dir,{recursive:true});
 let bad=0,cleanup=null;const results=[];
 const test=async(name,fn)=>{
@@ -21,6 +25,61 @@ const useSize=async(p,cat,place)=>{
   await p.locator('[data-preset="'+cat+'"]',{has:p.locator('h3',{hasText:new RegExp('^'+place+'$')})}).locator('[data-use-size]').click();
 };
 const groups={
+ async polish(b){
+  // Entries with the same box, so they always share a print size: [category, placement] picked, then [category, placement] that must stay free.
+  const [A,B]=uv?[['Drinkware','Mug Logo'],['Drinkware','Glass Logo']]:[['Adult','Full Front'],['Adult','Full Back']];
+  const entry=(p,[cat,place])=>p.locator('[data-preset="'+cat+'"]',{has:p.locator('h3',{hasText:new RegExp('^'+place+'$')})});
+  const marked=p=>p.evaluate(()=>[...document.querySelectorAll('[data-preset].is-current')].map(e=>e.querySelector('h3').textContent+' | '+e.querySelector('[data-use-size]').textContent));
+  const list=async(p,cat)=>{await p.locator('.size-guide [data-sizes-open]').click();await p.locator('[data-ed-cat="'+cat+'"]').click()};
+  let p=await open(b);await upload(p,await art(p,'square.png',3000,3000));
+  await test('Only the picked placement is marked; the same size elsewhere can still be picked',async()=>{
+   await list(p,A[0]);assert.deepEqual(await marked(p),[],'nothing picked yet');await entry(p,A).locator('[data-use-size]').click();const size=await rows(p),money=await txt(p,'[data-order-total]');
+   await list(p,A[0]);assert.deepEqual(await marked(p),[A[1]+' | Selected Size']);const other=entry(p,B).locator('[data-use-size]');assert.equal(await other.textContent(),'Use This Size');assert(await other.isEnabled());assert.equal(await p.locator('[data-use-size]:text-is("Selected Size")').count(),1);
+   await other.click();assert.deepEqual(await rows(p),size);assert.equal(await txt(p,'[data-order-total]'),money);await list(p,A[0]);assert.deepEqual(await marked(p),[B[1]+' | Selected Size']);await p.keyboard.press('Escape');
+  });
+  await test('Typing a size clears the mark; each design and size row keeps its own; cart lines carry no placement',async()=>{
+   await p.locator('[data-size-add]').click();await row(p,1).locator('[data-size-w]').fill('2');await list(p,A[0]);assert.deepEqual(await marked(p),[]);await p.keyboard.press('Escape');
+   await row(p,0).locator('[data-size-qty]').focus();await list(p,A[0]);assert.deepEqual(await marked(p),[B[1]+' | Selected Size']);await p.keyboard.press('Escape');
+   await row(p,0).locator('[data-size-w]').fill('2.5');await list(p,A[0]);assert.deepEqual(await marked(p),[]);await p.keyboard.press('Escape');
+   const keys=await p.evaluate(()=>Object.keys(document.querySelector('[data-dtf-order]').dtfOrder.lines()[0]).sort().join());assert.equal(keys,'artworkUrls,baseUnitPrice,customPrice,film,imageCount,notes,preCut,previewUrl,printId,productTitle,quantity,size,tierSchedule,unitPrice,variantId');
+  });
+  await test('The discount rule is explained once, in the pricing panel, at every height',async()=>{
+   const n=await p.evaluate(()=>(document.querySelector('[data-dtf-order]').innerText.match(/not combined/g)||[]).length);assert.equal(n,1);assert(await p.locator('.ed-order .discount-sub').isVisible());assert.equal(await p.locator('[data-ed-qty]').getAttribute('aria-describedby'),await p.locator('.discount-sub').getAttribute('id'));
+   await p.setViewportSize({width:1280,height:700});assert(await p.locator('.discount-sub').isVisible());
+  });
+  await test('No page errors',async()=>assert.deepEqual(p.errors,[]));await p.context().close();
+  for(const [width,height] of [[390,844],[320,640],[844,390],[667,375]]){
+   p=await open(b,{width,height});let fail=true;await p.route('**/apps/gang-sheet-builder/upload',r=>fail?r.fulfill({status:500,json:{error:'x'}}):r.fulfill({json:{url:'https://example.invalid/r.png'}}));
+   const side=width>height,name=width+'x'+height+' ';
+   if(side)await test(name+'header is one slim row that scrolls away, and comes back after editing',async()=>{
+    const head=()=>p.evaluate(()=>{const h=document.querySelector('.site-header'),r=h.getBoundingClientRect();return {pos:getComputedStyle(h).position,h:Math.round(r.height),b:Math.round(r.bottom),bar:document.querySelector('.topbar').offsetHeight>0,tabs:document.querySelector('.capsule-tabs-wrap').offsetHeight>0}});
+    const a=await head();assert(a.pos==='fixed'&&a.bar&&a.tabs);fail=false;await upload(p,await art(p,'ok.png',1200,1200));
+    const z=await head();assert.equal(z.pos,'absolute');assert(!z.bar&&!z.tabs&&z.h<=46&&z.b<=0,JSON.stringify(z));
+    const room=await p.evaluate(()=>innerHeight-document.querySelector('[data-ed-bar]').offsetHeight);assert(room>=height*.8,'free height '+room);
+    await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(200);const t=await p.evaluate(()=>[document.querySelector('.site-header').getBoundingClientRect().bottom,document.querySelector('.ed-tabs').getBoundingClientRect().top]);assert(t[1]>=t[0]&&t[1]-t[0]<30,'tabs under header '+t);await p.screenshot({path:dir+'/landscape-top-'+width+'.png'});
+    await p.locator('.editor-canvas-wrap').evaluate(e=>scrollTo({top:e.getBoundingClientRect().top+scrollY-4,behavior:'instant'}));await p.waitForTimeout(200);const c=await p.locator('[data-canvas]').boundingBox();assert(c.y>=0&&c.y+c.height<=room,'whole artwork visible '+JSON.stringify(c)+room);await p.screenshot({path:dir+'/landscape-art-'+width+'.png'});
+    for(const s of ['.edit-tools [data-open-studio]','[data-ed-zoom="1"]','[data-size-w]','[data-ed-qty]','[data-ed-add]'])await p.locator(s).first().click({trial:true});
+    await p.locator('[data-canvas-delete]').click();await p.waitForTimeout(250);const y=await head();assert(y.pos==='fixed'&&y.bar&&y.tabs,'header restored');
+    await upload(p,await art(p,'turn.png',900,900));await p.setViewportSize({width:height,height:width});await p.waitForTimeout(300);assert.equal((await head()).pos,'fixed');await p.setViewportSize({width,height});await p.waitForTimeout(300);assert.equal((await head()).pos,'absolute');await p.locator('[data-canvas-delete]').click();await p.waitForTimeout(300);
+    const off=await p.evaluate(()=>[parseFloat(getComputedStyle(document.querySelector('main')).paddingTop),document.querySelector('.capsule-tabs-wrap').getBoundingClientRect().bottom-document.querySelector('.site-header').getBoundingClientRect().top]);assert(off[0]>=off[1],'page starts below the header after rotating '+off);fail=true;return {header:z.h,free:room};
+   });
+   await test(name+'a failed upload is explained above the cart button and leads to the file',async()=>{
+    fail=false;await upload(p,await art(p,'one.png',900,900));assert(!await p.locator('[data-ed-bar-alert]').isVisible());
+    fail=true;await upload(p,await art(p,'two.png',900,900));await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(250);
+    const alert=p.locator('[data-ed-bar-alert]'),fix=p.locator('[data-ed-bar-fix]');assert(await alert.isVisible());assert.match(await alert.textContent(),/^Design 2 did not upload\./);assert(await p.locator('[data-ed-bar-add]').isDisabled());assert.equal(await p.locator('[data-ed-bar-add]').getAttribute('aria-describedby'),await alert.getAttribute('id'));
+    assert((await fix.boundingBox()).height>=44);assert(await overflow(p)<=0);const t=await alert.boundingBox(),n=await p.locator('[data-ed-bar-add]').boundingBox();assert(t.y+t.height<=n.y+1||t.x+t.width<=n.x+1,'overlap');await p.screenshot({path:dir+'/failed-bar-'+width+'.png'});
+    await fix.focus();await p.keyboard.press('Enter');await p.waitForTimeout(500);assert(await p.evaluate(()=>document.activeElement.matches('.upload-file-item.is-error [data-file-action=retry]')),'focus on Retry');
+    const r=await p.locator('.upload-file-item.is-error').boundingBox(),head=await p.evaluate(()=>Math.max(0,document.querySelector('.site-header').getBoundingClientRect().bottom)),bar=await p.locator('[data-ed-bar]').boundingBox();assert(r.y>=head&&r.y+r.height<=(bar?.y??height),'row in view '+JSON.stringify([r,head,bar]));await p.screenshot({path:dir+'/failed-file-'+width+'.png'});
+    fail=false;await p.keyboard.press('Enter');await p.waitForFunction(()=>!document.querySelector('[data-dtf-order]').dtfOrder.state().designs.some(d=>d.pending||d.failed));await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(250);assert(!await alert.isVisible());assert(!await p.locator('[data-ed-bar-add]').isDisabled());
+   });
+   await test(name+'size list scrolls to its last entry while the page behind stays still',async()=>{
+    await p.locator('[data-ed-tab-btn=guide]').click();await p.locator('.size-guide [data-sizes-open]').click();const y=await p.evaluate(()=>scrollY);const last=p.locator('[data-preset="'+P.cats[0]+'"] [data-use-size]').last();
+    await last.scrollIntoViewIfNeeded();const r=await last.boundingBox();assert(r.y>=0&&r.y+r.height<=height,JSON.stringify(r));const c=await p.locator('[data-sizes-dialog] [data-ed-close]').boundingBox();assert(c.y>=0&&c.y+c.height<=height,'close button stays in view');
+    assert(await p.evaluate(()=>document.querySelector('[data-ed-presets]').scrollTop)>0);assert.equal(await p.evaluate(()=>scrollY),y);await last.click();assert(!await p.locator('[data-sizes-dialog]').isVisible());
+   });
+   await test(name+'no page errors',async()=>assert.deepEqual(p.errors,[]));await p.context().close();
+  }
+ },
  async order(b){
   const p=await open(b);
   await test('Editor parts are hidden before upload',async()=>{
@@ -147,32 +206,32 @@ const groups={
        const y=await p.evaluate(()=>scrollY);
        if(how==='Escape')await p.keyboard.press('Escape');else if(how==='button')await dlg.locator('[data-ed-close]').click();else await p.mouse.click(5,450);
        assert(!await dlg.isVisible(),how);assert(await focused('.size-guide [data-sizes-open]'),'focus restored after '+how);
-       assert.equal(await p.evaluate(()=>scrollY),y);assert.equal(await p.evaluate(()=>document.documentElement.style.overflow),'');
+       await p.waitForFunction(()=>document.documentElement.style.overflow==='',null,{timeout:1000});assert.equal(await p.evaluate(()=>scrollY),y);
      }
    });
    await test(t+'Every category lists its locations with garment, artwork and size',async()=>{
      await opener.click();const out={};
-     for(const cat of ['Adult','Youth','Toddler','Hoodies','Accessories']){
+     for(const cat of P.cats){
        await p.locator('[data-ed-cat="'+cat+'"]').click();await p.waitForFunction(()=>[...document.querySelectorAll('[data-preset]:not([hidden]) img')].every(i=>i.naturalWidth>100),null,{timeout:6000}).catch(()=>{});
        out[cat]=await p.evaluate(()=>[...document.querySelectorAll('[data-preset]')].filter(e=>e.offsetWidth).map(e=>{const [g,a]=e.querySelectorAll('img');return {n:e.querySelector('h3').textContent,s:e.querySelector('[data-preset-size]').textContent,ok:g.naturalWidth>100&&a.naturalWidth>100,over:e.scrollWidth-e.clientWidth}}));
        assert(out[cat].length);for(const e of out[cat]){assert(e.ok,cat+' '+e.n+' image');assert(e.over<=0,e.n);assert.match(e.s,/″ × /)}
      }
      const names=new Set(Object.values(out).flat().map(e=>e.n));
-     for(const n of ['Full Front','Full Back','Left Chest','Center Chest','Sleeve','Pocket','Cap','Tote Bag','Apron'])assert(names.has(n),n);
+     for(const n of P.names)assert(names.has(n),n);
      await p.keyboard.press('Escape');return Object.fromEntries(Object.entries(out).map(([k,v])=>[k,v.length]));
    });
    await test(t+'Category tabs work from the keyboard',async()=>{
-     await opener.click();await p.locator('[data-ed-cat=Accessories]').focus();await p.keyboard.press('ArrowRight');assert(await focused('[data-ed-cat=Adult]'));await p.keyboard.press('End');assert(await focused('[data-ed-cat=Accessories][aria-selected=true]'));await p.keyboard.press('Home');await p.keyboard.press('Escape');
+     const at=c=>'[data-ed-cat="'+c+'"]',last=P.cats.at(-1);await opener.click();await p.locator(at(last)).focus();await p.keyboard.press('ArrowRight');assert(await focused(at(P.cats[0])));await p.keyboard.press('End');assert(await focused(at(last)+'[aria-selected=true]'));await p.keyboard.press('Home');await p.keyboard.press('Escape');
    });
    await test(t+'Use This Size closes the list and returns focus',async()=>{
-     await useSize(p,'Adult','Left Chest');assert(!await dlg.isVisible());assert(await focused('.size-guide [data-sizes-open]'));assert.deepEqual(await rows(p),[[4,4,1]]);assert.match(await txt(p,'[data-ed-live]'),/4″ × 4″/);
+     await useSize(p,P.pick[0],P.pick[1]);assert(!await dlg.isVisible());assert(await focused('.size-guide [data-sizes-open]'));const n=P.pick[2];assert.deepEqual(await rows(p),[[n,n,1]]);assert((await txt(p,'[data-ed-live]')).includes(n+'″ × '+n+'″'));
    });
    await test(t+'Garment tile opens a large preview',async()=>{
-     const tile=p.locator('[data-guide-open]').nth(1);await tile.click();const d=p.locator('[data-preview-dialog]');assert(await d.isVisible());assert.equal(await d.locator('h2').textContent(),'Cap');
+     const tile=p.locator('[data-guide-open]').nth(1);await tile.click();const d=p.locator('[data-preview-dialog]');assert(await d.isVisible());assert.equal(await d.locator('h2').textContent(),P.tile[0]);
      assert((await d.locator('.ed-tile').boundingBox()).width>(await tile.boundingBox()).width*1.5);
      const bx=await d.boundingBox();assert(bx.x>=0&&bx.y>=0&&bx.x+bx.width<=width&&bx.y+bx.height<=height);
      await p.screenshot({path:dir+'/garment-preview-'+width+'.png'});
-     await d.locator('[data-use-size]').click();assert.deepEqual(await rows(p),[[2.5,2.5,1]]);assert(await focused('[data-guide-open]'));
+     await d.locator('[data-use-size]').click();assert.deepEqual(await rows(p),[[P.tile[1],P.tile[1],1]]);assert(await focused('[data-guide-open]'));
      await tile.click();await d.locator('[data-sizes-open]').click();assert(await dlg.isVisible()&&!await d.isVisible());await p.keyboard.press('Escape');assert(await focused('[data-guide-open]'));assert.equal(await p.evaluate(()=>document.documentElement.style.overflow),'');
    });
    if(!phone)await test(t+'Hover enlarges a tile without leaving the window',async()=>{
@@ -186,7 +245,7 @@ const groups={
    await test(t+'Modal screenshots',async()=>{
      await p.locator('[data-swatch][title=Red]').click();await opener.click();await p.waitForTimeout(400);await p.screenshot({path:dir+'/size-modal-'+width+'.png'});
      const bx=await dlg.boundingBox();if(phone)assert.deepEqual([bx.x,bx.y,bx.width,bx.height],[0,0,width,height]);
-     await p.locator('[data-ed-cat=Accessories]').click();await p.waitForTimeout(300);await p.screenshot({path:dir+'/size-modal-accessories-'+width+'.png'});await p.keyboard.press('Escape');
+     await p.locator('[data-ed-cat="'+P.cats.at(-1)+'"]').click();await p.waitForTimeout(300);await p.screenshot({path:dir+'/size-modal-'+P.cats.at(-1).toLowerCase()+'-'+width+'.png'});await p.keyboard.press('Escape');
    });
    await test(t+'No page errors',async()=>assert.deepEqual(p.errors,[]));
    await p.context().close();
@@ -218,8 +277,9 @@ const groups={
   }
  },
  async widths(b,list){
-  for(const width of list){
-   const p=await open(b,{width,height:width>1099?900:width>700?1000:800}),small=width<1100;
+  for(const item of list){
+   const [width,height]=Array.isArray(item)?item:[item,item>1099?900:item>700?1000:800];
+   const p=await open(b,{width,height}),small=width<1100;
    const files=[await art(p,'square.png',3000,3000),await art(p,'tall.png',1500,3000),await art(p,'wide.png',3000,1000)];
    await upload(p,files[0]);await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(300);await p.screenshot({path:dir+'/editor-'+width+'.png'});
    await upload(p,files[1],files[2]);await p.locator('[data-size-add]').click();
@@ -243,7 +303,8 @@ const groups={
     });
     await test(width+' tabs switch between image and size guide',async()=>{
      await p.locator('[data-ed-tab-btn=guide]').click();assert(await p.locator('.size-guide').isVisible()&&!await p.locator('.editor-stage').isVisible());
-     const cols=await p.evaluate(()=>getComputedStyle(document.querySelector('.size-guide-grid')).gridTemplateColumns.split(' ').length);assert.equal(cols,width<768?2:3);assert(await overflow(p)<=0);
+     const cols=await p.evaluate(()=>getComputedStyle(document.querySelector('.size-guide-grid')).gridTemplateColumns.split(' ').length);assert.equal(cols,width<768&&width<height?2:3);
+     const g=await p.evaluate(()=>{const g=document.querySelector('.size-guide').getBoundingClientRect(),t=document.querySelector('.ed-tabs').getBoundingClientRect();return [g.left,innerWidth-g.right,g.width,t.width].map(Math.round)});assert(Math.abs(g[0]-g[1])<=1&&g[2]===g[3],'guide centered and full width '+g);assert(await overflow(p)<=0);
      await p.screenshot({path:dir+'/guide-'+width+'.png'});
      await p.locator('[data-ed-tab-btn=image]').click();assert(await p.locator('.editor-stage').isVisible());
     });
@@ -266,10 +327,10 @@ const groups={
 };
 (async()=>{
  const b=await chromium.launch({channel:'chrome'});
- const lists={a:[1920,1440,1366,1280],b:[1024,768,430,414],c:[390,375,360,320]};
+ const lists={a:[1920,1440,1366,1280],b:[1024,768,430,414],c:[390,375,360,320],l:[[844,390],[667,375]]};
  try{group.startsWith('widths-')?await groups.widths(b,lists[group.slice(7)]):await groups[group](b)}
  catch(e){bad++;console.log('FAIL group',e.message.slice(0,500))}
  finally{await b.close()}
- fs.writeFileSync(__dirname+'/dtf-editor-audit/'+group+'.json',JSON.stringify(results,null,1));
+ fs.writeFileSync(out+'/'+group+'.json',JSON.stringify(results,null,1));
  console.log(group,results.length-results.filter(r=>r.status==='FAIL').length+'/'+results.length);process.exit(bad?1:0);
 })();

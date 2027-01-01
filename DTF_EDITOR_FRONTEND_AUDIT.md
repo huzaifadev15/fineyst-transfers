@@ -75,7 +75,7 @@ Uploads were mocked and every other write request was blocked.
 | UV builder, premium and UV upload gang sheet suites | Pass, except two outdated checks (below) |
 | Theme Check | 0 errors, 75 warnings (same as before) |
 
-Two gang sheet checks fail on this branch because the product was renamed in Shopify to "Upload Your UV DTF Gang Sheet". The corrected checks are already on `main`. Gang sheet pages do not load any file changed here.
+Two gang sheet checks fail because the live product title is "UV DTF Gang Sheet - Upload" while the checks expect "Upload Your UV DTF Gang Sheet". The title comes from Shopify Admin, the handle is unchanged, and the same checks fail on `main`. They were left as they are. Gang sheet pages do not load any file changed here.
 
 The heavy suites crashed the test browser when several ran at once on this PC. Every affected group was run again alone, and the results above are from those runs.
 

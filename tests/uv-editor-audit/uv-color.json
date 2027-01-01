@@ -1,0 +1,44 @@
+[
+ {
+  "name": "Blue: bodies change; lids, metal, windows, lamps and tires do not",
+  "status": "PASS",
+  "detail": {
+   "bottle": 121,
+   "tumbler": 179,
+   "laptop": 106,
+   "mug": 286,
+   "phone": 74,
+   "vehicle": 349
+  }
+ },
+ {
+  "name": "Black: bodies change; lids, metal, windows, lamps and tires do not",
+  "status": "PASS",
+  "detail": {
+   "bottle": 81,
+   "tumbler": 210,
+   "laptop": 75,
+   "mug": 318,
+   "phone": 48,
+   "vehicle": 152
+  }
+ },
+ {
+  "name": "Glass is tinted but stays see-through",
+  "status": "PASS",
+  "detail": [
+   97,
+   134,
+   202,
+   139
+  ]
+ },
+ {
+  "name": "White returns the original photo, and the customer artwork is never recolored",
+  "status": "PASS"
+ },
+ {
+  "name": "No page errors",
+  "status": "PASS"
+ }
+]

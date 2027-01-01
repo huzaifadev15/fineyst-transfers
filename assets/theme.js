@@ -675,6 +675,45 @@ document.addEventListener('DOMContentLoaded', function () {
       ];
     }
 
+    /* Hard goods (UV DTF). Paints only the item's own light, neutral surface and keeps its
+       shading and shine. Lids, windows, tires, lamps and metal trim keep their photo colors,
+       and glass stays see-through. White shows the photo as it is. */
+    function paintMaterial(mockup, rgb, out) {
+      var src = mockup.source.data;
+      var white = rgb[0] > 250 && rgb[1] > 250 && rgb[2] > 250;
+      var glass = mockup.img.dataset.material === 'glass';
+      var light = function (i) { return src[i] * 0.2126 + src[i + 1] * 0.7152 + src[i + 2] * 0.0722; };
+      var clamp = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n; };
+      if (!mockup.surface) {
+        // The most common light tone is the item's plain, evenly lit surface.
+        var tones = new Array(256).fill(0);
+        for (var n = 0; n < src.length; n += 4) if (src[n + 3] > 250) tones[Math.round(light(n))]++;
+        mockup.surface = 150;
+        for (var t = 150; t < 256; t++) if (tones[t] > tones[mockup.surface]) mockup.surface = t;
+      }
+      var surface = mockup.surface;
+      // Dark paint swallows soft shading, so carry more of the photo's relief into it.
+      var relief = 0.6 * (1 - (rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722) / 255);
+      var firstRow = Math.round(mockup.source.height * (Number(mockup.img.dataset.tintFrom) || 0) / 100);
+      var start = firstRow * mockup.source.width * 4;
+      for (var i = 0; i < src.length; i += 4) {
+        var tone = light(i);
+        var chroma = Math.max(src[i], src[i + 1], src[i + 2]) - Math.min(src[i], src[i + 1], src[i + 2]);
+        var shine = clamp((tone - surface - 8) / (256 - surface));
+        var amount = white || i < start ? 0 : glass
+          ? 0.62 * (1 - clamp((tone - 228) / 24))
+          : (1 - clamp((chroma - 22) / 30)) * clamp((tone - 70) / 55);
+        var shade = glass ? tone / 255 : Math.pow(Math.min(1, tone / surface), 1.35);
+        for (var c = 0; c < 3; c++) {
+          var painted = glass ? rgb[c] * (0.35 + 0.65 * shade) : Math.max(0, rgb[c] * shade + (tone - surface) * relief);
+          painted += (255 - painted) * (glass ? 0 : shine * 0.55);
+          out[i + c] = Math.round(src[i + c] + (painted - src[i + c]) * amount);
+        }
+        // Let the page show through the clear parts of glass; edges and glints stay solid.
+        out[i + 3] = glass ? Math.round(src[i + 3] * (1 - 0.45 * clamp((tone - 190) / 20) * (1 - clamp((tone - 228) / 20)))) : src[i + 3];
+      }
+    }
+
     function tintMockup(mockup, color) {
       var rgb = parseSwatchColor(color);
       if (!rgb) {
@@ -684,6 +723,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var source = mockup.source.data;
       var output = mockup.context.createImageData(mockup.source.width, mockup.source.height);
+      if (mockup.img.dataset.material) {
+        paintMaterial(mockup, rgb, output.data);
+        mockup.context.putImageData(output, 0, 0);
+        mockup.img.src = mockup.canvas.toDataURL('image/png');
+        return;
+      }
       for (var i = 0; i < source.length; i += 4) {
         var brightness = (source[i] * 0.2126 + source[i + 1] * 0.7152 + source[i + 2] * 0.0722) / 255;
         output.data[i] = Math.round(rgb[0] * brightness);
@@ -1409,6 +1454,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     measure();
     window.addEventListener('resize', measure);
+    window.addEventListener('header:measure', measure); // the editor changed the header (dtf-editor.js)
     window.addEventListener('load', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   })();

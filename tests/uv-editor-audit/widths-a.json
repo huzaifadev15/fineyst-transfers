@@ -1,0 +1,66 @@
+[
+ {
+  "name": "1920 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1920 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1920 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1920 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "1366 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1366 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1366 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1366 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "1280 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1280 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1280 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1280 no page errors",
+  "status": "PASS"
+ }
+]

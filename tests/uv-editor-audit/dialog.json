@@ -1,0 +1,82 @@
+[
+ {
+  "name": "1440 Opens, traps focus and closes with Escape, button and backdrop",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 Every category lists its locations with garment, artwork and size",
+  "status": "PASS",
+  "detail": {
+   "Drinkware": 5,
+   "Laptop & Phone": 2,
+   "Packaging": 3,
+   "Vehicles": 2
+  }
+ },
+ {
+  "name": "1440 Category tabs work from the keyboard",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 Use This Size closes the list and returns focus",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 Garment tile opens a large preview",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 Hover enlarges a tile without leaving the window",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 Custom color picker stays in the window",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 Modal screenshots",
+  "status": "PASS"
+ },
+ {
+  "name": "1440 No page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "390 Opens, traps focus and closes with Escape, button and backdrop",
+  "status": "PASS"
+ },
+ {
+  "name": "390 Every category lists its locations with garment, artwork and size",
+  "status": "PASS",
+  "detail": {
+   "Drinkware": 5,
+   "Laptop & Phone": 2,
+   "Packaging": 3,
+   "Vehicles": 2
+  }
+ },
+ {
+  "name": "390 Category tabs work from the keyboard",
+  "status": "PASS"
+ },
+ {
+  "name": "390 Use This Size closes the list and returns focus",
+  "status": "PASS"
+ },
+ {
+  "name": "390 Garment tile opens a large preview",
+  "status": "PASS"
+ },
+ {
+  "name": "390 Custom color picker stays in the window",
+  "status": "PASS"
+ },
+ {
+  "name": "390 Modal screenshots",
+  "status": "PASS"
+ },
+ {
+  "name": "390 No page errors",
+  "status": "PASS"
+ }
+]

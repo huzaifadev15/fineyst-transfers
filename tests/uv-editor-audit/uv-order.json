@@ -1,0 +1,81 @@
+[
+ {
+  "name": "Only UV wording, options and tools",
+  "status": "PASS"
+ },
+ {
+  "name": "Use This Size changes only the selected row; duplicates select and focus the existing row",
+  "status": "PASS"
+ },
+ {
+  "name": "Other designs keep their own sizes, notes and options; totals add separate lines",
+  "status": "PASS",
+  "detail": [
+   [
+    "4.00\" x 4.00\"",
+    15,
+    1.6,
+    "UV DTF",
+    "yes"
+   ],
+   [
+    "8.00\" x 8.00\"",
+    7,
+    6.99,
+    "UV DTF",
+    "yes"
+   ],
+   [
+    "2.67\" x 5.33\"",
+    1,
+    1.99,
+    "UV DTF",
+    ""
+   ],
+   [
+    "5.00\" x 2.50\"",
+    1,
+    1.99,
+    "UV DTF",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "Active line details are separate from the order total",
+  "status": "PASS"
+ },
+ {
+  "name": "Item color changes the preview only",
+  "status": "PASS"
+ },
+ {
+  "name": "No page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "DTF page has none of the UV settings",
+  "status": "PASS",
+  "detail": 8
+ },
+ {
+  "name": "Editor files are not loaded on puff-transfers",
+  "status": "PASS"
+ },
+ {
+  "name": "Editor files are not loaded on uv-dtf-gang-sheet-upload",
+  "status": "PASS"
+ },
+ {
+  "name": "Editor files are not loaded on premium-dtf-gang-sheets",
+  "status": "PASS"
+ },
+ {
+  "name": "Editor files are not loaded on uv-dtf-gang-sheet-builder",
+  "status": "PASS"
+ },
+ {
+  "name": "Editor files are not loaded on build-your-own-gang-sheet",
+  "status": "PASS"
+ }
+]

@@ -281,7 +281,7 @@ const groups={
       await s.get('.de-m [data-a="o"]').click();await changed(was);await kept();
     });
     await test('Upscale and revert',async()=>{const w=()=>s.get('[data-canvas-art]').evaluate(i=>i.naturalWidth),n=await w();let was=await src();await s.get('[data-dtf-upscale]').click();await changed(was);assert.equal(await w(),n*2);await kept();was=await src();await s.get('[data-dtf-upscale]').click();await changed(was);assert.equal(await w(),n)});
-    const studio=async()=>{if(!await s.get('[data-rail-more-panel]').isVisible())await s.get('[data-rail-more]').click();await s.get('[data-rail-more-panel] [data-open-studio]').click();await s.get('.fs-ov #at').waitFor();await p.waitForTimeout(900)};
+    const studio=async()=>{await s.get('.edit-tools [data-open-studio]').click();await s.get('.fs-ov #at').waitFor();await p.waitForTimeout(900)};
     const pix=()=>s.get('.fs-ov #cv').evaluate(c=>{const m=document.createElement('canvas');m.width=m.height=96;m.getContext('2d').drawImage(c,0,0,96,96);return m.toDataURL()});
     await test('Studio text, shape, duplicate, delete, layers, undo, redo',async()=>{
       await studio();const step=async a=>{await a();await p.waitForTimeout(500);return pix()};
@@ -304,7 +304,7 @@ const groups={
     });
     await test('Preview colors and mockups',async()=>{
       await p.waitForTimeout(600);const m=()=>s.get('.mockup-product').getAttribute('src');const a=await m();await p.locator('[data-swatch]').nth(3).click();await p.waitForTimeout(500);assert.notEqual(await m(),a);
-      assert.deepEqual(await p.locator('.mockup-product').evaluateAll(a=>a.map(i=>i.alt)),['Laptop','Glass','Mug','Tumbler','Phone Case','Van']);await p.locator('[data-swatch]').first().click();
+      assert.deepEqual(await p.locator('.mockup-product').evaluateAll(a=>a.map(i=>i.alt)),['Tumbler','Mug','Water Bottle','Glass','Laptop','Phone Case','Vehicle','Packaging Box']);await p.locator('[data-swatch]').first().click();
     });
     await test('Delete artwork activates the other design',async()=>{await s.get('[data-canvas-delete]').click();assert.deepEqual(await s.sizes(),[4,2,1]);assert.equal(await s.text('[data-order-total]'),'Subtotal $1.19')});
   },

@@ -78,7 +78,8 @@
   endif
 -%}
 
-<section class="main-product main-product-dtf-transfer main-product-uv-dtf-transfer pdp" data-dtf-order data-film="UV DTF" data-noun="stickers" data-max-files="{{ section.settings.max_files | default: 5 }}">
+{{ 'dtf-editor.css' | asset_url | stylesheet_tag }}
+<section class="main-product main-product-dtf-transfer main-product-uv-dtf-transfer pdp dtf-ed" data-dtf-order data-dtf-editor data-ed-tab="image" data-film="UV DTF" data-noun="stickers" data-max-files="{{ section.settings.max_files | default: 5 }}">
   <div class="container pdp-inner">
 
     <div class="pdp-media">
@@ -331,6 +332,7 @@
     </div>
 
     <ul class="upload-file-list" data-upload-file-list></ul>
+    {% render 'by-size-add-design', max_files: section.settings.max_files %}
   </div>
 
   {% comment %}
@@ -366,270 +368,7 @@
       {%- comment -%} Cross-sell the hard goods these stickers apply to. {%- endcomment -%}
       {% render 'pdp-upsell', subheading: 'No Minimums' %}
 
-      <div class="editor" data-editor data-dpi="{{ section.settings.print_dpi }}" data-max-width="{{ section.settings.max_print_width }}">
-        <nav class="dtf-designs" aria-label="Your designs" data-designs hidden></nav>
-        <div class="editor-grid">
-
-          <aside class="editor-panel size-guide">
-            <div class="size-guide-inner">
-              <h3>{{ section.settings.size_guide_title }}</h3>
-              <p class="size-guide-sub">Hover over any image to enlarge</p>
-              <div class="size-guide-grid" data-preview-stage>
-                {% for block in section.blocks %}
-                  {% if block.type == 'mockup' %}
-                    <figure class="mockup" {{ block.shopify_attributes }} data-mockup data-width-in="{{ block.settings.width_in }}">
-                      <figcaption class="mockup-size" data-mockup-size>{{ block.settings.width_in }}"</figcaption>
-                      <div class="mockup-tile">
-                        {% if block.settings.image %}
-                          <img class="mockup-product" src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
-                           {% elsif block.settings.asset_name != blank %}
-                            {% if block.settings.asset_name == '500x615bottle.webp' or block.settings.asset_name == '500x615-phone.webp' or block.settings.asset_name == '500x615-ambulance.webp' %}
-                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="738" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
-                            {% elsif block.settings.asset_name == 'uv-blank.webp' %}
-                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="429" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
-                            {% elsif block.settings.asset_name == 'uv-blank1.webp' %}
-                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="577" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
-                            {% elsif block.settings.asset_name == 'uv-blank2.webp' %}
-                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="400" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
-                            {% else %}
-                              <img class="mockup-product" src="{{ block.settings.asset_name | asset_url }}" width="600" height="738" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous">
-                            {% endif %}
-                              {% else %}
-                            <span class="mockup-placeholder">{{ block.settings.label }}</span>
-                         {% endif %}
-                        <img class="mockup-art" data-mockup-art alt="" width="300" height="300" style="width: {{ block.settings.art_width }}%; left: {{ block.settings.art_left | default: 50 }}%; top: {{ block.settings.art_top }}%;">
-                      </div>
-                    </figure>
-                  {% endif %}
-                {% endfor %}
-              </div>
-              <p class="swatch-label">Change your preview items to any color below:</p>
-              <div class="swatches" data-swatches>
-                {% assign swatch_colors = section.settings.swatch_colors | split: ',' %}
-                {% for color in swatch_colors %}
-                  {% assign hex = color | strip %}
-                  <button type="button" class="swatch {% if forloop.first %}is-active{% endif %}" data-swatch data-color="{{ hex }}" style="--swatch: {{ hex }}" aria-label="Preview color {{ hex }}"></button>
-                {% endfor %}
-                <div class="custom-picker" data-custom-picker>
-                  <button type="button" class="swatch swatch--multi" data-custom-toggle aria-label="Choose a custom preview color" aria-expanded="false"></button>
-                  <div class="custom-color-picker" data-color-picker hidden>
-                    <div class="custom-color-plane" data-color-plane tabindex="0" aria-label="Choose color saturation and brightness">
-                      <span class="custom-color-pointer" data-color-pointer></span>
-                    </div>
-                    <input class="custom-color-hue" type="range" min="0" max="359" value="0" data-color-hue aria-label="Choose color hue">
-                    <label class="custom-color-hex">
-                      <span>HEX</span>
-                      <input type="text" value="#ffffff" maxlength="7" data-color-hex aria-label="Custom color hex value">
-                    </label>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </aside>
-
-          <div class="editor-mid">
-          <div class="editor-panel editor-stage">
-            <h2 class="editor-step"><span>Step 1:</span> Customize Your Image</h2>
-
-            <div class="editor-body">
-              <div class="editor-rail edit-tools">
-                <span class="rail-label">Fineyst Edit Tools</span>
-
-                <button type="button" class="et-row" data-rail-more aria-expanded="false">
-                  <span class="et-ic et-ic--ai"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/></svg></span>
-                  Edit with AI
-                </button>
-                                <div class="rail-more-panel" data-rail-more-panel hidden>
-                  <button type="button" data-open-studio>Open Design Studio</button>
-                </div>
-
-                <button type="button" class="et-row" data-edit-tool="swap">
-                  <span class="et-ic et-ic--swap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-1-.9-1.4-.9-2.4 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span>
-                  Swap Colors
-                </button>
-
-                <button type="button" class="et-row" data-edit-tool="text">
-                  <span class="et-ic et-ic--text"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span>
-                  Add Text
-                </button>
-
-                <div class="rail-tool">
-                  <div class="rail-tool-head">
-                    <span class="et-ic et-ic--up"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
-                    <span class="et-label">Upscale</span>
-                    <button type="button" class="ai-toggle" data-dtf-upscale aria-pressed="false" aria-label="Upscale image" title="Double pixel resolution locally without changing print size"></button>
-                  </div>
-                </div>
-
-                <button type="button" class="et-row" data-edit-tool="crop">
-                  <span class="et-ic et-ic--crop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg></span>
-                  Crop
-                </button>
-
-                <button type="button" class="et-row" data-edit-tool="erase">
-                  <span class="et-ic et-ic--erase"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H9L4 15a2 2 0 0 1 0-2.8L12 4a2 2 0 0 1 2.8 0l5.2 5.2a2 2 0 0 1 0 2.8L13 19"/></svg></span>
-                  Eraser
-                </button>
-
-                <button type="button" class="et-row" data-edit-tool="filters">
-                  <span class="et-ic et-ic--filt"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg></span>
-                  Filters
-                </button>
-              </div>
-
-              <div class="editor-canvas-wrap">
-                <div class="canvas-dim canvas-dim--w"><span data-dim-w>—</span></div>
-                <div class="canvas-dim canvas-dim--h"><span data-dim-h>—</span></div>
-                <div class="editor-canvas" data-canvas>
-                  <button type="button" class="canvas-btn canvas-btn--delete" data-canvas-delete aria-label="Remove artwork">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
-                  </button>
-                  <button type="button" class="canvas-btn canvas-btn--zoom" data-canvas-zoom aria-label="Zoom artwork">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"/></svg>
-                  </button>
-                  <img class="canvas-art" data-canvas-art width="600" height="450" alt="Your uploaded artwork">
-                </div>
-              </div>
-            </div>
-
-            <label class="design-notes-toggle">
-              <input type="checkbox" data-notes-toggle>
-              <span>
-                <strong>Need more than AI Edits? Add Design Notes</strong>
-                We'll handle the rest before printing
-              </span>
-            </label>
-            <textarea class="design-notes" data-notes name="properties[Design Notes]" rows="3" placeholder="Tell our art team what to change…" hidden></textarea>
-          </div>
-          </div>
-
-          <aside class="editor-panel discount-card">
-            <h3 class="discount-title">Quantity Discounts Per Line</h3>
-            <p class="discount-sub">{{ section.settings.discount_note }}</p>
-
-            <div class="tier-table" data-tiers data-qty="{{ section.settings.default_qty }}" data-bands="{% render 'fineyst-uv-bands', rates: section.settings.price_bands %}">
-              <div class="tier-head">
-                <span>Quantity</span><span>Price</span><span>Qty Discount</span>
-              </div>
-              <button type="button" class="tier-viewall" data-tier-viewall aria-expanded="false">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-                View All
-              </button>
-              <div class="tier-rows" data-tier-rows>
-                {% for block in section.blocks %}
-                  {% if block.type == 'tier' %}
-                    <div class="tier-row" {{ block.shopify_attributes }} data-tier data-min="{{ block.settings.min_qty }}" data-max="{{ block.settings.max_qty }}" data-pct="{{ block.settings.pct }}">
-                      <div class="tier-cells">
-                        <span class="tier-qty">{{ block.settings.min_qty }}{% if block.settings.max_qty > 0 %}-{{ block.settings.max_qty }}{% else %}+{% endif %}</span>
-                        <span class="tier-price"><span data-tier-price>{{ block.settings.price }}</span> <small>ea</small></span>
-                        <span class="tier-discount">{{ block.settings.discount }}</span>
-                      </div>
-                      <p class="tier-hint" data-tier-hint hidden></p>
-                    </div>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            </div>
-
-            {% if section.settings.guarantee_text != blank %}
-              <div class="guarantee">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>
-                <p><strong>{{ section.settings.guarantee_title }}</strong> <em>{{ section.settings.guarantee_text }}</em></p>
-              </div>
-            {% endif %}
-          </aside>
-
-        </div>
-
-        <div class="editor-panel size-step" data-sizes>
-          <h2 class="editor-step"><span>Step 2:</span> Choose your Sticker Sizes</h2>
-
-          <div class="size-tabs">
-            <button type="button" class="size-tab is-active" data-size-tab="custom">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" stroke-dasharray="3 2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.5 3.5 3.5 3-2.5 5 4"/></svg>
-              Custom Size
-            </button>
-            <button type="button" class="size-tab" data-size-tab="popular">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.5 3.2 3.3.4-2.4 2.2.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.2 3.3-.4z"/></svg>
-              Popular Size
-            </button>
-          </div>
-
-          <div class="size-panel" data-size-panel="custom">
-            <p class="size-help">Need help with sizing? Choose a <button type="button" class="size-help-link" data-size-tab="popular">Popular Size</button></p>
-
-            <div class="size-head">
-              <span>Width (inches)</span><span>Height (inches)</span><span>Qty</span><span>Price</span><span>Total</span><span></span><span></span>
-            </div>
-            <div class="size-rows" data-size-rows></div>
-            <p data-size-message role="status" class="size-help" hidden></p>
-
-            <template data-size-template>
-              <div class="size-row" data-size-row>
-                <label class="size-field"><span class="size-field-label">Width (inches)</span>
-                  <div class="size-field-inner">
-                    <input type="number" step="0.01" min="{{ section.settings.min_print_size }}" max="{{ section.settings.max_print_width }}" data-size-w>
-                    <span class="size-steppers">
-                      <button type="button" class="size-stepper" tabindex="-1" data-stepper="w:up" aria-label="Increase width"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4L4 1 7 4"/></svg></button>
-                      <button type="button" class="size-stepper" tabindex="-1" data-stepper="w:dn" aria-label="Decrease width"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L4 4 7 1"/></svg></button>
-                    </span>
-                  </div>
-                </label>
-                <label class="size-field"><span class="size-field-label">Height (inches)</span>
-                  <div class="size-field-inner">
-                    <input type="number" step="0.01" min="{{ section.settings.min_print_size }}" max="{{ section.settings.max_print_width }}" data-size-h>
-                    <span class="size-steppers">
-                      <button type="button" class="size-stepper" tabindex="-1" data-stepper="h:up" aria-label="Increase height"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4L4 1 7 4"/></svg></button>
-                      <button type="button" class="size-stepper" tabindex="-1" data-stepper="h:dn" aria-label="Decrease height"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L4 4 7 1"/></svg></button>
-                    </span>
-                  </div>
-                </label>
-                <label class="size-field size-field--qty"><span class="size-field-label">Qty</span>
-                  <div class="size-field-inner">
-                    <input type="number" step="1" min="1" value="1" data-size-qty>
-                    <span class="size-steppers">
-                      <button type="button" class="size-stepper" tabindex="-1" data-stepper="q:up" aria-label="Increase qty"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4L4 1 7 4"/></svg></button>
-                      <button type="button" class="size-stepper" tabindex="-1" data-stepper="q:dn" aria-label="Decrease qty"><svg width="7" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L4 4 7 1"/></svg></button>
-                    </span>
-                  </div>
-                </label>
-                <div class="size-cell">
-                  <span class="size-field-label">Price</span>
-                  <s data-size-was></s>
-                  <span class="size-amount"><strong data-size-price>—</strong> <small>ea</small></span>
-                </div>
-                <div class="size-cell">
-                  <span class="size-field-label">Total</span>
-                  <s data-size-total-was></s>
-                  <span class="size-amount"><strong data-size-total>—</strong></span>
-                </div>
-                <span class="size-off" data-size-off></span>
-                <button type="button" class="size-remove" data-size-remove aria-label="Remove this size">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                </button>
-              </div>
-            </template>
-
-            <button type="button" class="size-add" data-size-add>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              Add another size of this design
-            </button>
-
-            <div class="precut-option">
-              <h4>Want to save time?</h4>
-              <label class="precut-label">
-                <input type="checkbox" name="properties[Pre-cut Transfers]" value="yes">
-                <span>Die-cut my stickers</span>
-                <span class="precut-optional">(optional)</span>
-                <button type="button" class="pdp-info-dot" aria-label="About die-cut stickers" data-tip="We cut each sticker individually from the sheet so it's ready to apply right out of the bag — no trimming needed.">i</button>
-              </label>
-            </div>
-          </div>
-
-          <div class="size-panel" data-size-panel="popular" hidden>
-            <p class="size-help">Select a print area and we'll size it for you.</p>
-            <select class="popular-size-select" data-popular-select aria-label="Popular size">
-              <option value="">Select a popular size</option>
+      {%- capture popular_sizes -%}
               <option value="2">2″ × 2″ — Small Label / Packaging Seal</option>
               <option value="3">3″ × 3″ — Mug / Glass Logo</option>
               <option value="4">4″ × 2″ — Name Label</option>
@@ -646,29 +385,11 @@
               <option value="11">11″ × 11″ — Extra-Large Square Decal</option>
               <option value="11">11″ × 14″ — Tall Display Decal</option>
               <option value="12">12″ × 17″ — Oversized Display Decal</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <h2 class="editor-step editor-checkout-heading"><span>Add Another Design</span> or Add to Cart</h2>
+      {%- endcapture -%}
+      {%- capture price_bands -%}{% render 'fineyst-uv-bands', rates: section.settings.price_bands %}{%- endcapture -%}
+      {% render 'by-size-editor', kind: 'uv', settings: section.settings, blocks: section.blocks, product: product, popular_sizes: popular_sizes, bands: price_bands %}
 
       {% if section.settings.show_buy_form %}
-      {%- comment -%} Artwork is uploaded to Shopify Files via the app proxy and
-      travels as a URL in private line-item properties, so this form posts plain fields. {%- endcomment -%}
-      <div class="pdp-form">
-        <p data-order-status role="status" aria-live="polite">Upload your artwork to add stickers to your cart.</p>
-        <strong data-order-total hidden></strong>
-        <div class="pdp-buy">
-          <button type="button" class="btn-checkout" data-checkout-btn
-            data-variant-id="gid://shopify/ProductVariant/{{ product.selected_or_first_available_variant.id }}"
-            data-product-title="{{ product.title | escape }}"
-            disabled data-available="{{ product.selected_or_first_available_variant.available }}">
-            {% if product.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
-          </button>
-        </div>
-      </div>
-
       {%- comment -%} No UV DTF loyalty rate is supplied by the rewards provider. {%- endcomment -%}
 <div class="pdp-bnpl">
   <p class="pdp-bnpl-label">
@@ -708,6 +429,7 @@
 <script src="{{ 'design-tools.js' | asset_url }}" defer></script>
 <script src="{{ 'design-studio.js' | asset_url }}" defer></script>
 <script src="{{ 'dtf-by-size.js' | asset_url }}" defer></script>
+<script src="{{ 'dtf-editor.js' | asset_url }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var zone = document.querySelector('[data-dtf-order] [data-upload-dropzone]');
@@ -779,7 +501,7 @@ document.addEventListener('DOMContentLoaded', function () {
     { "type": "range", "id": "print_dpi", "label": "Artwork DPI", "min": 150, "max": 400, "step": 25, "default": 300 },
     { "type": "range", "id": "max_print_width", "label": "Max print width (in)", "min": 4, "max": 30, "step": 1, "default": 22 },
     { "type": "text", "id": "min_print_size", "label": "Min print size (in)", "info": "Decimals allowed, e.g. 0.25", "default": "0.25" },
-    { "type": "text", "id": "discount_note", "label": "Discount note", "default": "Discount tiers use this line's quantity only. Separate sizes, designs, and products are not combined." },
+    { "type": "text", "id": "discount_note", "label": "Discount note", "default": "Discounts apply to each line. Sizes, designs and products are not combined." },
     { "type": "textarea", "id": "price_bands", "label": "Price bands (sq in range : base price)", "info": "Area is rounded up to the next whole square inch, then matched to a band. Tier discounts apply on top.", "default": "1-3:0.29, 4-6:0.74, 7-9:1.19, 10-19:1.99, 20-29:2.99, 30-39:3.99, 40-49:4.99, 50-59:5.99, 60-69:6.99, 70-79:7.49, 80-89:7.99, 90-99:8.99, 100-109:9.99, 110-119:10.49, 120-129:10.99, 130-139:11.99, 140-149:12.49, 150-159:12.99, 160-169:13.49, 170-179:13.99, 180-189:14.49, 190-199:14.99, 200-209:15.99, 210-219:16.99, 220-229:17.99, 230-239:18.99, 240-249:19.99, 250-259:20.99, 260-269:21.99, 270-279:22.99, 280-309:23.99, 310-349:24.99, 350-389:25.99, 390-429:26.99, 430-469:27.99, 470-509:28.99" },
     { "type": "range", "id": "default_qty", "label": "Assumed starting quantity", "min": 1, "max": 100, "step": 1, "default": 22 },
     { "type": "text", "id": "guarantee_title", "label": "Guarantee title", "default": "Our Guarantee:" },
@@ -792,11 +514,30 @@ document.addEventListener('DOMContentLoaded', function () {
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Blank product image", "info": "For color previews, use a neutral mockup with a transparent background." },
         { "type": "text", "id": "label", "label": "Product name", "default": "Tumbler" },
-        { "type": "range", "id": "width_in", "label": "Print width (in)", "min": 1, "max": 22, "step": 0.5, "default": 11 },
-        { "type": "range", "id": "art_width", "label": "Artwork width on preview (%)", "min": 10, "max": 90, "step": 1, "default": 45 },
+        { "type": "select", "id": "garment", "label": "Item", "info": "Full size list entries with the same item reuse this photo.", "options": [{ "value": "tumbler", "label": "Tumbler" }, { "value": "mug", "label": "Mug" }, { "value": "glass", "label": "Glass" }, { "value": "bottle", "label": "Water bottle" }, { "value": "laptop", "label": "Laptop" }, { "value": "phone", "label": "Phone case" }, { "value": "box", "label": "Packaging box" }, { "value": "vehicle", "label": "Vehicle" }], "default": "tumbler" },
+        { "type": "checkbox", "id": "show_in_guide", "label": "Show in the six-item size guide", "default": true },
+        { "type": "range", "id": "width_in", "label": "Maximum sticker width (in)", "min": 1, "max": 22, "step": 0.5, "default": 3 },
+        { "type": "range", "id": "height_in", "label": "Maximum sticker height (in)", "min": 1, "max": 22, "step": 0.5, "default": 3 },
+        { "type": "range", "id": "art_width", "label": "Artwork width on preview (%)", "min": 5, "max": 90, "step": 1, "default": 45 },
         { "type": "range", "id": "art_left", "label": "Artwork horizontal position (%)", "min": 10, "max": 90, "step": 1, "default": 50 },
         { "type": "range", "id": "art_top", "label": "Artwork top offset (%)", "min": 5, "max": 80, "step": 1, "default": 32 },
         { "type": "text", "id": "asset_name", "label": "Asset filename (fallback)", "info": "e.g. uv-blank.webp from the assets folder" }
+      ]
+    },
+    {
+      "type": "size_preset",
+      "name": "Sticker size",
+      "settings": [
+        { "type": "select", "id": "category", "label": "Item type", "options": [{ "value": "Drinkware", "label": "Drinkware" }, { "value": "Laptop & Phone", "label": "Laptop & Phone" }, { "value": "Packaging", "label": "Packaging" }, { "value": "Vehicles", "label": "Vehicles" }], "default": "Drinkware" },
+        { "type": "text", "id": "placement", "label": "Item and placement", "default": "Tumbler Logo" },
+        { "type": "range", "id": "width_in", "label": "Maximum sticker width (in)", "min": 1, "max": 22, "step": 0.5, "default": 3 },
+        { "type": "range", "id": "height_in", "label": "Maximum sticker height (in)", "min": 1, "max": 22, "step": 0.5, "default": 3 },
+        { "type": "select", "id": "garment", "label": "Item photo", "options": [{ "value": "tumbler", "label": "Tumbler" }, { "value": "mug", "label": "Mug" }, { "value": "glass", "label": "Glass" }, { "value": "bottle", "label": "Water bottle" }, { "value": "laptop", "label": "Laptop" }, { "value": "phone", "label": "Phone case" }, { "value": "box", "label": "Packaging box" }, { "value": "vehicle", "label": "Vehicle" }], "default": "tumbler" },
+        { "type": "image_picker", "id": "image", "label": "Own photo for this placement (optional)", "info": "Use a neutral photo with a transparent background." },
+        { "type": "text", "id": "note", "label": "Note" },
+        { "type": "range", "id": "art_width", "label": "Artwork width on preview (%)", "min": 5, "max": 90, "step": 1, "default": 30 },
+        { "type": "range", "id": "art_left", "label": "Artwork horizontal position (%)", "min": 10, "max": 90, "step": 1, "default": 50 },
+        { "type": "range", "id": "art_top", "label": "Artwork vertical position (%)", "min": 5, "max": 90, "step": 1, "default": 50 }
       ]
     },
     {
