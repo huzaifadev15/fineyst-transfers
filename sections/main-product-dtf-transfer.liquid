@@ -115,7 +115,8 @@
   endif
 -%}
 
-<section class="main-product main-product-dtf-transfer pdp" data-dtf-order data-max-files="{{ section.settings.max_files | default: 5 }}">
+{{ 'dtf-editor.css' | asset_url | stylesheet_tag }}
+<section class="main-product main-product-dtf-transfer pdp dtf-ed" data-dtf-order data-dtf-editor data-ed-tab="image" data-max-files="{{ section.settings.max_files | default: 5 }}">
   <div class="container pdp-inner">
 
     <div class="pdp-media">
@@ -406,39 +407,71 @@
         <nav class="dtf-designs" aria-label="Your designs" data-designs hidden></nav>
         <div class="editor-grid">
 
-          <aside class="editor-panel size-guide">
+          <div class="ed-tabs" role="tablist" aria-label="Editor view">
+            <button type="button" role="tab" id="ed-tab-image" aria-controls="ed-panel-image" aria-selected="true" data-ed-tab-btn="image">Your Image</button>
+            <button type="button" role="tab" id="ed-tab-guide" aria-controls="ed-panel-guide" aria-selected="false" tabindex="-1" data-ed-tab-btn="guide">Size Guide</button>
+          </div>
+
+          <aside class="editor-panel size-guide" id="ed-panel-guide" aria-labelledby="ed-guide-title">
             <div class="size-guide-inner">
-              <h3>{{ section.settings.size_guide_title }}</h3>
-              <p class="size-guide-sub">Hover over any image to enlarge</p>
+              <h2 class="ed-card-title" id="ed-guide-title">{{ section.settings.size_guide_title | escape }}</h2>
+              <p class="size-guide-sub"><span class="ed-hover-hint">Hover over any image to enlarge. Click to use its size.</span><span class="ed-touch-hint">Tap any image to preview it and use its size.</span></p>
               <div class="size-guide-grid" data-preview-stage>
+                {%- comment -%} Every garment photo loads once here. Hidden entries only supply a photo to the full size list below. {%- endcomment -%}
                 {% for block in section.blocks %}
                   {% if block.type == 'mockup' %}
-                    <figure class="mockup" {{ block.shopify_attributes }} data-mockup data-width-in="{{ block.settings.width_in }}">
+                    {%- liquid
+                      assign art_h = block.settings.art_width | times: 1.0 | times: block.settings.height_in | divided_by: block.settings.width_in
+                      assign in_guide = block.settings.show_in_guide
+                    -%}
+                    <figure class="mockup" {{ block.shopify_attributes }} data-mockup data-width-in="{{ block.settings.width_in }}" data-height-in="{{ block.settings.height_in }}" data-name="{{ block.settings.label | escape }}"{% unless in_guide %} hidden{% endunless %}>
                       <figcaption class="mockup-size" data-mockup-size>{{ block.settings.width_in }}"</figcaption>
-                      <div class="mockup-tile">
+                      <button type="button" class="mockup-tile" data-guide-open aria-label="Preview {{ block.settings.label | escape }}">
+                        <span class="ed-zoomer">
                         {% if block.settings.image_asset != blank %}
-                          <img class="mockup-product" src="{{ block.settings.image_asset | asset_url }}" width="600" height="738" alt="{{ block.settings.label | escape }}" loading="lazy">
+                          <img class="mockup-product" data-garment="{{ block.settings.garment }}" src="{{ block.settings.image_asset | asset_url }}" width="600" height="738" alt="{{ block.settings.label | escape }}" loading="lazy">
                         {% elsif block.settings.image %}
-                          <img class="mockup-product" src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
+                          <img class="mockup-product" data-garment="{{ block.settings.garment }}" src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.label | escape }}" loading="lazy" crossorigin="anonymous" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
                         {% else %}
                           <span class="mockup-placeholder">{{ block.settings.label }}</span>
                         {% endif %}
-                        <img class="mockup-art" data-mockup-art alt="" width="300" height="300" style="width: {{ block.settings.art_width }}%; left: {{ block.settings.art_left | default: 50 }}%; top: {{ block.settings.art_top }}%;">
-                      </div>
+                        <img class="mockup-art" data-mockup-art alt="" width="300" height="300" style="width: {{ block.settings.art_width }}%; height: {{ art_h }}%; left: {{ block.settings.art_left | default: 50 }}%; top: {{ block.settings.art_top }}%;">
+                        </span>
+                      </button>
+                      <p class="ed-mockup-name">{{ block.settings.label | escape }}</p>
                     </figure>
                   {% endif %}
                 {% endfor %}
               </div>
+              <button type="button" class="ed-btn ed-btn--outline" data-sizes-open aria-haspopup="dialog">View all print sizes and locations</button>
+              <p class="ed-live" data-ed-live role="status"></p>
             </div>
-            <p class="swatch-label">Change your preview items to any color below:</p>
-            <div class="swatches" data-swatches>
+            <p class="swatch-label" id="ed-color-label">Garment color <small>(preview only, your print does not change)</small></p>
+            <div class="swatches" data-swatches role="group" aria-labelledby="ed-color-label">
               {% assign swatch_colors = section.settings.swatch_colors | split: ',' %}
               {% for color in swatch_colors %}
-                {% assign hex = color | strip %}
-                <button type="button" class="swatch {% if forloop.first %}is-active{% endif %}" data-swatch data-color="{{ hex }}" style="--swatch: {{ hex }}" aria-label="Preview color {{ hex }}"></button>
+                {%- liquid
+                  assign hex = color | strip
+                  assign hex_key = hex | upcase
+                  case hex_key
+                    when '#FFFFFF'
+                      assign color_name = 'White'
+                    when '#1A1A1A'
+                      assign color_name = 'Black'
+                    when '#C7CBD1'
+                      assign color_name = 'Grey'
+                    when '#E0332B'
+                      assign color_name = 'Red'
+                    when '#1D5FD4'
+                      assign color_name = 'Blue'
+                    else
+                      assign color_name = hex
+                  endcase
+                -%}
+                <button type="button" class="swatch {% if forloop.first %}is-active{% endif %}" data-swatch data-color="{{ hex }}" style="--swatch: {{ hex }}" aria-label="{{ color_name }} garment" title="{{ color_name }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>
               {% endfor %}
               <div class="custom-picker" data-custom-picker>
-                <button type="button" class="swatch swatch--multi" data-custom-toggle aria-label="Choose a custom garment color" aria-expanded="false"></button>
+                <button type="button" class="swatch swatch--multi" data-custom-toggle aria-label="Choose a custom garment color" title="Custom" aria-expanded="false"></button>
                 <div class="custom-color-picker" data-color-picker hidden>
                   <div class="custom-color-plane" data-color-plane tabindex="0" aria-label="Choose color saturation and brightness">
                     <span class="custom-color-pointer" data-color-pointer></span>
@@ -454,20 +487,26 @@
           </aside>
 
           <div class="editor-mid">
-          <div class="editor-panel editor-stage">
-            <h2 class="editor-step"><span>Step 1:</span> Customize Your Image</h2>
+          <section class="editor-panel editor-stage" id="ed-panel-image" aria-labelledby="ed-step-1">
+            <div class="ed-step-head">
+              <h2 class="editor-step" id="ed-step-1"><span>Step 1:</span> Customize Your Image</h2>
+              <div class="ed-bg" role="group" aria-label="Background preview. Does not change your print.">
+                <span class="ed-bg-label">Background Preview</span>
+                <button type="button" class="ed-bg-btn ed-bg-btn--checker" data-ed-bg="" aria-pressed="true" aria-label="Transparent checkerboard background" title="Transparent"></button>
+                <button type="button" class="ed-bg-btn" data-ed-bg="#1A1A1A" style="--swatch:#1A1A1A" aria-pressed="false" aria-label="Black background" title="Black"></button>
+                <button type="button" class="ed-bg-btn" data-ed-bg="#FFFFFF" style="--swatch:#FFFFFF" aria-pressed="false" aria-label="White background" title="White"></button>
+                <label class="ed-bg-btn ed-bg-btn--custom" title="Custom"><input type="color" value="#63C132" data-ed-bg-custom aria-label="Custom background color"></label>
+              </div>
+            </div>
 
             <div class="editor-body">
               <div class="editor-rail edit-tools">
                 <span class="rail-label">Fineyst Edit Tools</span>
 
-                <button type="button" class="et-row" data-rail-more aria-expanded="false">
+                <button type="button" class="et-row" data-open-studio>
                   <span class="et-ic et-ic--ai"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/></svg></span>
-                  Edit with AI
+                  Design Studio
                 </button>
-                 <div class="rail-more-panel" data-rail-more-panel hidden>
-                  <button type="button" data-open-studio>Open Design Studio</button>
-                </div>
 
                 <button type="button" class="et-row" data-edit-tool="swap">
                   <span class="et-ic et-ic--swap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-1-.9-1.4-.9-2.4 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span>
@@ -515,6 +554,13 @@
                   </button>
                   <img class="canvas-art" data-canvas-art width="600" height="450" alt="Your uploaded artwork">
                 </div>
+                <div class="ed-zoom" role="group" aria-label="Zoom">
+                  <button type="button" data-ed-zoom="-1" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                  <output data-ed-zoom-value>100%</output>
+                  <button type="button" data-ed-zoom="1" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                  <button type="button" class="ed-zoom-fit" data-ed-zoom="fit">Fit</button>
+                  <span class="ed-zoom-tip" data-ed-zoom-tip hidden>Drag to move around</span>
+                </div>
               </div>
             </div>
 
@@ -539,54 +585,15 @@
             <label class="design-notes-toggle">
               <input type="checkbox" data-notes-toggle>
               <span>
-                <strong>Need more than AI Edits? Add Design Notes</strong>
+                <strong>Need additional edits to your design? Add Design Notes</strong>
                 We'll handle the rest before printing
               </span>
             </label>
-            <textarea class="design-notes" data-notes name="properties[Design Notes]" rows="3" placeholder="Tell our art team what to change…" hidden></textarea>
-          </div>
-          </div>
+            <textarea class="design-notes" data-notes name="properties[Design Notes]" aria-label="Design notes" rows="3" placeholder="Tell our art team what to change…" hidden></textarea>
+          </section>
 
-          <aside class="editor-panel discount-card">
-            <h3 class="discount-title">Quantity Discounts Per Line</h3>
-            <p class="discount-sub">{{ section.settings.discount_note }}</p>
-
-            <div class="tier-table" data-tiers data-qty="{{ section.settings.default_qty }}" data-bands="{{ section.settings.price_bands | escape }}">
-              <div class="tier-head">
-                <span>Quantity</span><span>Price</span><span>Qty Discount</span>
-              </div>
-              <button type="button" class="tier-viewall" data-tier-viewall aria-expanded="false">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-                View All
-              </button>
-              <div class="tier-rows" data-tier-rows>
-                {% for block in section.blocks %}
-                  {% if block.type == 'tier' %}
-                    <div class="tier-row" {{ block.shopify_attributes }} data-tier data-min="{{ block.settings.min_qty }}" data-max="{{ block.settings.max_qty }}" data-pct="{{ block.settings.pct }}">
-                      <div class="tier-cells">
-                        <span class="tier-qty">{{ block.settings.min_qty }}{% if block.settings.max_qty > 0 %}-{{ block.settings.max_qty }}{% else %}+{% endif %}</span>
-                        <span class="tier-price"><span data-tier-price>{{ block.settings.price }}</span> <small>ea</small></span>
-                        <span class="tier-discount">{{ block.settings.discount }}</span>
-                      </div>
-                      <p class="tier-hint" data-tier-hint hidden></p>
-                    </div>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            </div>
-
-            {% if section.settings.guarantee_text != blank %}
-              <div class="guarantee">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>
-                <p><strong>{{ section.settings.guarantee_title }}</strong> <em>{{ section.settings.guarantee_text }}</em></p>
-              </div>
-            {% endif %}
-          </aside>
-
-        </div>
-
-        <div class="editor-panel size-step" data-sizes>
-          <h2 class="editor-step"><span>Step 2:</span> Choose your Transfer Sizes</h2>
+        <section class="editor-panel size-step" data-sizes aria-labelledby="ed-step-2">
+          <h2 class="editor-step" id="ed-step-2"><span>Step 2:</span> Choose Your Transfer Sizes</h2>
 
           <div class="size-tabs">
             <button type="button" class="size-tab is-active" data-size-tab="custom">
@@ -658,16 +665,6 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               Add another size of this design
             </button>
-
-            <div class="precut-option">
-              <h4>Want to save time?</h4>
-              <label class="precut-label">
-                <input type="checkbox" name="properties[Pre-cut Transfers]" value="yes">
-                <span>Pre-cut my transfers</span>
-                <span class="precut-optional">(optional)</span>
-                <button type="button" class="pdp-info-dot" aria-label="About pre-cut transfers" data-tip="We cut each transfer individually from the sheet so it's ready to press right out of the bag — no trimming needed.">i</button>
-              </label>
-            </div>
           </div>
 
           <div class="size-panel" data-size-panel="popular" hidden>
@@ -692,16 +689,136 @@
               <option value="12">12″ × 17″ — Oversized Front / Hoodie</option>
             </select>
           </div>
+        </section>
+
+        <section class="editor-panel ed-options" aria-labelledby="ed-step-3">
+          <h2 class="editor-step" id="ed-step-3"><span>Step 3:</span> Select Options and Quantity</h2>
+          <div class="ed-qty">
+            <div class="ed-qty-label">
+              <label for="ed-qty-input"><strong>Quantity</strong></label>
+              <span data-ed-row-size></span>
+            </div>
+            <div class="ed-stepper">
+              <button type="button" data-ed-step="-1" aria-label="Decrease quantity">−</button>
+              <input type="number" id="ed-qty-input" inputmode="numeric" min="1" step="1" value="1" data-ed-qty aria-describedby="ed-qty-note">
+              <button type="button" data-ed-step="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="ed-tier-chips" data-ed-chips role="group" aria-label="Jump to a discount quantity"></div>
+          <p class="ed-note" id="ed-qty-note">{{ section.settings.discount_note }}</p>
+            <div class="precut-option">
+              <h4>Want to save time?</h4>
+              <label class="precut-label">
+                <input type="checkbox" name="properties[Pre-cut Transfers]" value="yes">
+                <span>Pre-cut my transfers</span>
+                <span class="precut-optional">(optional)</span>
+                <button type="button" class="pdp-info-dot" aria-label="About pre-cut transfers" data-tip="We cut each transfer individually from the sheet so it's ready to press right out of the bag — no trimming needed.">i</button>
+              </label>
+            </div>
+        </section>
+          </div>
+
         </div>
+
+        {%- comment -%} Full list of placements. Each entry is a "Print size" block, so sizes and positions are edited in the theme editor. {%- endcomment -%}
+        <dialog class="ed-dialog" data-sizes-dialog aria-labelledby="ed-sizes-title">
+          <div class="ed-dialog-head">
+            <h2 id="ed-sizes-title">Print Sizes and Locations</h2>
+            <button type="button" class="ed-close" data-ed-close aria-label="Close print sizes">{% render 'dtf-editor-close-icon' %}</button>
+          </div>
+          <div class="ed-cats" role="tablist" aria-label="Garment type" data-ed-cats>
+            {%- assign cats = 'Adult,Youth,Toddler,Hoodies,Accessories' | split: ',' -%}
+            {%- for cat in cats -%}
+              <button type="button" role="tab" id="ed-cat-{{ cat | handle }}" aria-controls="ed-presets" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-ed-cat="{{ cat }}">{{ cat }}</button>
+            {%- endfor -%}
+          </div>
+          <div class="ed-presets" id="ed-presets" role="tabpanel" aria-labelledby="ed-cat-adult" tabindex="0" data-ed-presets>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'size_preset' -%}
+                {%- assign art_h = block.settings.art_width | times: 1.0 | times: block.settings.height_in | divided_by: block.settings.width_in -%}
+                <article class="ed-preset" {{ block.shopify_attributes }} data-preset="{{ block.settings.category }}" data-name="{{ block.settings.category }} {{ block.settings.placement }}" data-width-in="{{ block.settings.width_in }}" data-height-in="{{ block.settings.height_in }}"{% if block.settings.category != 'Adult' %} hidden{% endif %}>
+                  <div class="ed-tile">
+                    {%- if block.settings.image -%}
+                      <img class="mockup-product" src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.category }} {{ block.settings.placement }}" loading="lazy" crossorigin="anonymous" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
+                    {%- else -%}
+                      <img data-garment-mirror="{{ block.settings.garment }}" alt="{{ block.settings.category }} {{ block.settings.placement }}" width="400" height="400">
+                    {%- endif -%}
+                    <img class="mockup-art" data-mockup-art alt="" width="300" height="300" style="width: {{ block.settings.art_width }}%; height: {{ art_h }}%; left: {{ block.settings.art_left }}%; top: {{ block.settings.art_top }}%;">
+                  </div>
+                  <h3>{{ block.settings.placement }}</h3>
+                  <p class="ed-preset-size"><strong data-preset-size></strong><span data-preset-price></span></p>
+                  <p class="ed-preset-note">Fits up to {{ block.settings.width_in }}″ × {{ block.settings.height_in }}″{% if block.settings.note != blank %}<br>{{ block.settings.note | escape }}{% endif %}</p>
+                  <button type="button" class="ed-btn" data-use-size>Use This Size</button>
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </dialog>
+
+        <dialog class="ed-dialog ed-dialog--preview" data-preview-dialog aria-labelledby="ed-preview-title">
+          <div class="ed-dialog-head">
+            <h2 id="ed-preview-title" data-preview-name></h2>
+            <button type="button" class="ed-close" data-ed-close aria-label="Close preview">{% render 'dtf-editor-close-icon' %}</button>
+          </div>
+          <div class="ed-tile" data-preview-tile></div>
+          <p class="ed-preset-size"><strong data-preset-size></strong><span data-preset-price></span></p>
+          <button type="button" class="ed-btn" data-use-size>Use This Size</button>
+          <button type="button" class="ed-btn ed-btn--outline" data-sizes-open>View all print sizes and locations</button>
+        </dialog>
       </div>
 
       <h2 class="editor-step editor-checkout-heading"><span>Add Another Design</span> or Add to Cart</h2>
+
+      <aside class="ed-order" aria-label="Pricing and cart">
+          <div class="discount-card">
+            <h2 class="ed-card-title">Buy More &amp; Save</h2>
+            <p class="discount-sub">{{ section.settings.discount_note }}</p>
+
+            <dl class="ed-line" data-ed-line hidden>
+              <div><dt>Selected size</dt><dd data-ed-line-size></dd></div>
+              <div><dt>Price per transfer</dt><dd data-ed-line-unit></dd></div>
+              <div><dt>Discount</dt><dd data-ed-line-off></dd></div>
+            </dl>
+
+            <div class="tier-table" data-tiers data-qty="{{ section.settings.default_qty }}" data-bands="{{ section.settings.price_bands | escape }}">
+              <div class="tier-head">
+                <span>Quantity</span><span>Price</span><span>Qty Discount</span>
+              </div>
+              <button type="button" class="tier-viewall" data-tier-viewall aria-expanded="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+                View All
+              </button>
+              <div class="tier-rows" data-tier-rows>
+                {% for block in section.blocks %}
+                  {% if block.type == 'tier' %}
+                    <div class="tier-row" {{ block.shopify_attributes }} data-tier data-min="{{ block.settings.min_qty }}" data-max="{{ block.settings.max_qty }}" data-pct="{{ block.settings.pct }}">
+                      <div class="tier-cells">
+                        <span class="tier-qty">{{ block.settings.min_qty }}{% if block.settings.max_qty > 0 %}-{{ block.settings.max_qty }}{% else %}+{% endif %}</span>
+                        <span class="tier-price"><span data-tier-price>{{ block.settings.price }}</span> <small>ea</small></span>
+                        <span class="tier-discount">{{ block.settings.discount }}</span>
+                      </div>
+                      <p class="tier-hint" data-tier-hint hidden></p>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+
+            {% if section.settings.guarantee_text != blank %}
+              <div class="guarantee">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>
+                <p><strong>{{ section.settings.guarantee_title }}</strong> <em>{{ section.settings.guarantee_text }}</em></p>
+              </div>
+            {% endif %}
+          </div>
+
 
       {% if section.settings.show_buy_form %}
       {%- comment -%} Artwork is uploaded to Shopify Files via the app proxy and
       travels as a URL in private line-item properties, so this form posts plain fields. {%- endcomment -%}
       <div class="pdp-form">
         <p data-order-status role="status" aria-live="polite">Upload your artwork to add transfers to your cart.</p>
+        <p class="ed-total-qty" data-ed-total-qty hidden></p>
         <strong data-order-total hidden></strong>
         <div class="pdp-buy">
           <button type="button" class="btn-checkout" data-checkout-btn
@@ -712,7 +829,10 @@
           </button>
         </div>
       </div>
+      {% endif %}
+      </aside>
 
+      {% if section.settings.show_buy_form %}
       {%- comment -%} No DTF loyalty rate is supplied by the rewards provider. {%- endcomment -%}
       <div class="pdp-bnpl">
         <p class="pdp-bnpl-label">Finance with Buy Now Pay Later options</p>
@@ -736,6 +856,10 @@
     </div>
 
   </div>
+  <div class="ed-bar" data-ed-bar hidden>
+    <div class="ed-bar-total"><span data-ed-bar-qty></span><strong data-ed-bar-total></strong></div>
+    <button type="button" class="ed-btn" data-ed-bar-add>{% if product.available %}Add to Cart{% else %}Sold Out{% endif %}</button>
+  </div>
 </section>
 {% render 'pdp-price-calc' %}
 <script>
@@ -746,6 +870,7 @@
 <script src="{{ 'design-tools.js' | asset_url }}" defer></script>
 <script src="{{ 'design-studio.js' | asset_url }}" defer></script>
 <script src="{{ 'dtf-by-size.js' | asset_url }}" defer></script>
+<script src="{{ 'dtf-editor.js' | asset_url }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var zone = document.querySelector('[data-dtf-order] [data-upload-dropzone]');
@@ -856,10 +981,29 @@ document.addEventListener('DOMContentLoaded', function () {
         { "type": "image_picker", "id": "image", "label": "Blank product image", "info": "For garment color previews, use a neutral mockup with a transparent background." },
         { "type": "text", "id": "image_asset", "label": "Theme asset filename (optional)", "info": "When set, use this file from Assets instead of the image picker." },
         { "type": "text", "id": "label", "label": "Product name", "default": "T-Shirt" },
-        { "type": "range", "id": "width_in", "label": "Print width (in)", "min": 1, "max": 22, "step": 0.5, "default": 11 },
-        { "type": "range", "id": "art_width", "label": "Artwork width on preview (%)", "min": 10, "max": 90, "step": 1, "default": 45 },
+        { "type": "select", "id": "garment", "label": "Garment", "info": "Full size list entries with the same garment reuse this photo.", "options": [{ "value": "tshirt", "label": "T-shirt" }, { "value": "cap", "label": "Cap" }, { "value": "polo", "label": "Polo" }, { "value": "tote", "label": "Tote bag" }, { "value": "hoodie", "label": "Hoodie" }, { "value": "apron", "label": "Apron" }, { "value": "youth", "label": "Youth T-shirt" }, { "value": "toddler", "label": "Toddler T-shirt" }], "default": "tshirt" },
+        { "type": "checkbox", "id": "show_in_guide", "label": "Show in the six-item size guide", "default": true },
+        { "type": "range", "id": "width_in", "label": "Maximum print width (in)", "min": 1, "max": 22, "step": 0.5, "default": 11 },
+        { "type": "range", "id": "height_in", "label": "Maximum print height (in)", "min": 1, "max": 22, "step": 0.5, "default": 11 },
+        { "type": "range", "id": "art_width", "label": "Artwork width on preview (%)", "min": 5, "max": 90, "step": 1, "default": 45 },
         { "type": "range", "id": "art_left", "label": "Artwork horizontal position (%)", "min": 10, "max": 90, "step": 1, "default": 50 },
         { "type": "range", "id": "art_top", "label": "Artwork top offset (%)", "min": 5, "max": 80, "step": 1, "default": 32 }
+      ]
+    },
+    {
+      "type": "size_preset",
+      "name": "Print size",
+      "settings": [
+        { "type": "select", "id": "category", "label": "Garment type", "options": [{ "value": "Adult", "label": "Adult" }, { "value": "Youth", "label": "Youth" }, { "value": "Toddler", "label": "Toddler" }, { "value": "Hoodies", "label": "Hoodies" }, { "value": "Accessories", "label": "Accessories" }], "default": "Adult" },
+        { "type": "select", "id": "placement", "label": "Print location", "options": [{ "value": "Full Front", "label": "Full Front" }, { "value": "Full Back", "label": "Full Back" }, { "value": "Left Chest", "label": "Left Chest" }, { "value": "Center Chest", "label": "Center Chest" }, { "value": "Sleeve", "label": "Sleeve" }, { "value": "Pocket", "label": "Pocket" }, { "value": "Cap", "label": "Cap" }, { "value": "Tote Bag", "label": "Tote Bag" }, { "value": "Apron", "label": "Apron" }], "default": "Full Front" },
+        { "type": "range", "id": "width_in", "label": "Maximum print width (in)", "min": 1, "max": 22, "step": 0.5, "default": 11 },
+        { "type": "range", "id": "height_in", "label": "Maximum print height (in)", "min": 1, "max": 22, "step": 0.5, "default": 11 },
+        { "type": "select", "id": "garment", "label": "Garment photo", "options": [{ "value": "tshirt", "label": "T-shirt" }, { "value": "cap", "label": "Cap" }, { "value": "polo", "label": "Polo" }, { "value": "tote", "label": "Tote bag" }, { "value": "hoodie", "label": "Hoodie" }, { "value": "apron", "label": "Apron" }, { "value": "youth", "label": "Youth T-shirt" }, { "value": "toddler", "label": "Toddler T-shirt" }], "default": "tshirt" },
+        { "type": "image_picker", "id": "image", "label": "Own photo for this location (optional)", "info": "Use a neutral photo with a transparent background." },
+        { "type": "text", "id": "note", "label": "Note" },
+        { "type": "range", "id": "art_width", "label": "Artwork width on preview (%)", "min": 5, "max": 90, "step": 1, "default": 33 },
+        { "type": "range", "id": "art_left", "label": "Artwork horizontal position (%)", "min": 10, "max": 90, "step": 1, "default": 50 },
+        { "type": "range", "id": "art_top", "label": "Artwork vertical position (%)", "min": 5, "max": 90, "step": 1, "default": 48 }
       ]
     },
     {

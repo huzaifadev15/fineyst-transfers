@@ -1,0 +1,130 @@
+[
+ {
+  "name": "1024 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1024 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1024 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "1024 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "1024 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "1024 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "1024 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "1024 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "768 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "768 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "768 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "768 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "768 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "768 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "768 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "768 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "430 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "430 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "430 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "430 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "430 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "430 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "430 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "430 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "414 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "414 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "414 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "414 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "414 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "414 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "414 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "414 no page errors",
+  "status": "PASS"
+ }
+]

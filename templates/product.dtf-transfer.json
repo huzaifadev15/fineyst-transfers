@@ -17,11 +17,14 @@
           "settings": {
             "image": "shopify://shop_images/tshirt_blank_cd5403db-fa39-437c-854f-91ba11be11a9.png",
             "image_asset": "",
-            "label": "T-Shirt",
+            "label": "Adult T-Shirt",
             "width_in": 11,
-            "art_width": 45,
+            "art_width": 33,
             "art_left": 50,
-            "art_top": 50
+            "art_top": 48,
+            "garment": "tshirt",
+            "show_in_guide": true,
+            "height_in": 14
           }
         },
         "mockup-2": {
@@ -31,33 +34,42 @@
             "image_asset": "",
             "label": "Cap",
             "width_in": 5,
-            "art_width": 20,
+            "art_width": 34,
             "art_left": 50,
-            "art_top": 40
+            "art_top": 43,
+            "garment": "cap",
+            "show_in_guide": true,
+            "height_in": 2.5
           }
         },
-        "mockup-3": {
+        "mockup-left-chest": {
           "type": "mockup",
           "settings": {
-            "image": "shopify://shop_images/polo_black.png",
+            "image": "shopify://shop_images/tshirt_blank_cd5403db-fa39-437c-854f-91ba11be11a9.png",
             "image_asset": "",
-            "label": "Polo",
-            "width_in": 3.5,
-            "art_width": 14,
-            "art_left": 64,
-            "art_top": 30
+            "label": "Left Chest T-Shirt",
+            "garment": "tshirt",
+            "show_in_guide": true,
+            "width_in": 4,
+            "height_in": 4,
+            "art_width": 12,
+            "art_left": 61,
+            "art_top": 34
           }
         },
-        "mockup-4": {
+        "mockup-youth": {
           "type": "mockup",
           "settings": {
-            "image": "shopify://shop_images/teto_blank.png",
+            "image": "shopify://shop_images/tshirt_blank_cd5403db-fa39-437c-854f-91ba11be11a9.png",
             "image_asset": "",
-            "label": "Tote",
-            "width_in": 7,
-            "art_width": 40,
+            "label": "Youth T-Shirt",
+            "garment": "youth",
+            "show_in_guide": true,
+            "width_in": 9,
+            "height_in": 11,
+            "art_width": 37,
             "art_left": 50,
-            "art_top": 70
+            "art_top": 49
           }
         },
         "mockup-5": {
@@ -67,9 +79,12 @@
             "image_asset": "",
             "label": "Hoodie",
             "width_in": 11,
-            "art_width": 35,
+            "art_width": 30,
             "art_left": 50,
-            "art_top": 50
+            "art_top": 52,
+            "garment": "hoodie",
+            "show_in_guide": true,
+            "height_in": 11
           }
         },
         "mockup-6": {
@@ -79,9 +94,364 @@
             "image_asset": "",
             "label": "Apron",
             "width_in": 5,
+            "art_width": 24,
+            "art_left": 50,
+            "art_top": 48,
+            "garment": "apron",
+            "show_in_guide": true,
+            "height_in": 5
+          }
+        },
+        "mockup-3": {
+          "type": "mockup",
+          "settings": {
+            "image": "shopify://shop_images/polo_black.png",
+            "image_asset": "",
+            "label": "Polo",
+            "width_in": 3.5,
+            "art_width": 13,
+            "art_left": 62,
+            "art_top": 38,
+            "garment": "polo",
+            "show_in_guide": false,
+            "height_in": 3.5
+          }
+        },
+        "mockup-4": {
+          "type": "mockup",
+          "settings": {
+            "image": "shopify://shop_images/teto_blank.png",
+            "image_asset": "",
+            "label": "Tote",
+            "width_in": 7,
+            "art_width": 34,
+            "art_left": 50,
+            "art_top": 68,
+            "garment": "tote",
+            "show_in_guide": false,
+            "height_in": 7
+          }
+        },
+        "size-adult-full-front": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Adult",
+            "placement": "Full Front",
+            "width_in": 11,
+            "height_in": 14,
+            "garment": "tshirt",
+            "note": "",
+            "art_width": 33,
+            "art_left": 50,
+            "art_top": 48
+          }
+        },
+        "size-adult-full-back": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Adult",
+            "placement": "Full Back",
+            "width_in": 11,
+            "height_in": 14,
+            "garment": "tshirt",
+            "note": "Placement shown on the front view.",
+            "art_width": 33,
+            "art_left": 50,
+            "art_top": 48
+          }
+        },
+        "size-adult-left-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Adult",
+            "placement": "Left Chest",
+            "width_in": 4,
+            "height_in": 4,
+            "garment": "tshirt",
+            "note": "",
+            "art_width": 12,
+            "art_left": 61,
+            "art_top": 34
+          }
+        },
+        "size-adult-center-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Adult",
+            "placement": "Center Chest",
+            "width_in": 8,
+            "height_in": 8,
+            "garment": "tshirt",
+            "note": "",
+            "art_width": 24,
+            "art_left": 50,
+            "art_top": 40
+          }
+        },
+        "size-adult-sleeve": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Adult",
+            "placement": "Sleeve",
+            "width_in": 3,
+            "height_in": 3,
+            "garment": "tshirt",
+            "note": "",
+            "art_width": 9,
+            "art_left": 20,
+            "art_top": 32
+          }
+        },
+        "size-adult-pocket": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Adult",
+            "placement": "Pocket",
+            "width_in": 3.5,
+            "height_in": 3.5,
+            "garment": "polo",
+            "note": "Shown on a polo.",
+            "art_width": 13,
+            "art_left": 62,
+            "art_top": 38
+          }
+        },
+        "size-youth-full-front": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Youth",
+            "placement": "Full Front",
+            "width_in": 9,
+            "height_in": 11,
+            "garment": "youth",
+            "note": "",
+            "art_width": 37,
+            "art_left": 50,
+            "art_top": 49
+          }
+        },
+        "size-youth-full-back": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Youth",
+            "placement": "Full Back",
+            "width_in": 9,
+            "height_in": 11,
+            "garment": "youth",
+            "note": "Placement shown on the front view.",
+            "art_width": 37,
+            "art_left": 50,
+            "art_top": 49
+          }
+        },
+        "size-youth-left-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Youth",
+            "placement": "Left Chest",
+            "width_in": 3,
+            "height_in": 3,
+            "garment": "youth",
+            "note": "",
+            "art_width": 12,
+            "art_left": 61,
+            "art_top": 34
+          }
+        },
+        "size-youth-center-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Youth",
+            "placement": "Center Chest",
+            "width_in": 6,
+            "height_in": 6,
+            "garment": "youth",
+            "note": "",
+            "art_width": 25,
+            "art_left": 50,
+            "art_top": 40
+          }
+        },
+        "size-youth-sleeve": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Youth",
+            "placement": "Sleeve",
+            "width_in": 2,
+            "height_in": 2,
+            "garment": "youth",
+            "note": "",
+            "art_width": 8,
+            "art_left": 20,
+            "art_top": 32
+          }
+        },
+        "size-toddler-full-front": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Toddler",
+            "placement": "Full Front",
+            "width_in": 6,
+            "height_in": 7,
+            "garment": "youth",
+            "note": "Shown on an adult T-shirt photo.",
+            "art_width": 37,
+            "art_left": 50,
+            "art_top": 48
+          }
+        },
+        "size-toddler-full-back": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Toddler",
+            "placement": "Full Back",
+            "width_in": 6,
+            "height_in": 7,
+            "garment": "youth",
+            "note": "Shown on an adult T-shirt photo. Placement shown on the front view.",
+            "art_width": 37,
+            "art_left": 50,
+            "art_top": 48
+          }
+        },
+        "size-toddler-left-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Toddler",
+            "placement": "Left Chest",
+            "width_in": 2.5,
+            "height_in": 2.5,
+            "garment": "youth",
+            "note": "Shown on an adult T-shirt photo.",
+            "art_width": 15,
+            "art_left": 61,
+            "art_top": 35
+          }
+        },
+        "size-toddler-center-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Toddler",
+            "placement": "Center Chest",
+            "width_in": 4,
+            "height_in": 4,
+            "garment": "youth",
+            "note": "Shown on an adult T-shirt photo.",
+            "art_width": 25,
+            "art_left": 50,
+            "art_top": 40
+          }
+        },
+        "size-hoodies-full-front": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Hoodies",
+            "placement": "Full Front",
+            "width_in": 11,
+            "height_in": 11,
+            "garment": "hoodie",
+            "note": "",
             "art_width": 30,
             "art_left": 50,
-            "art_top": 50
+            "art_top": 52
+          }
+        },
+        "size-hoodies-full-back": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Hoodies",
+            "placement": "Full Back",
+            "width_in": 12,
+            "height_in": 17,
+            "garment": "hoodie",
+            "note": "Placement shown on the front view.",
+            "art_width": 33,
+            "art_left": 50,
+            "art_top": 58
+          }
+        },
+        "size-hoodies-left-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Hoodies",
+            "placement": "Left Chest",
+            "width_in": 4,
+            "height_in": 4,
+            "garment": "hoodie",
+            "note": "",
+            "art_width": 12,
+            "art_left": 60,
+            "art_top": 42
+          }
+        },
+        "size-hoodies-center-chest": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Hoodies",
+            "placement": "Center Chest",
+            "width_in": 8,
+            "height_in": 8,
+            "garment": "hoodie",
+            "note": "",
+            "art_width": 23,
+            "art_left": 50,
+            "art_top": 49
+          }
+        },
+        "size-hoodies-sleeve": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Hoodies",
+            "placement": "Sleeve",
+            "width_in": 3,
+            "height_in": 3,
+            "garment": "hoodie",
+            "note": "",
+            "art_width": 9,
+            "art_left": 17,
+            "art_top": 55
+          }
+        },
+        "size-accessories-cap": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Accessories",
+            "placement": "Cap",
+            "width_in": 5,
+            "height_in": 2.5,
+            "garment": "cap",
+            "note": "",
+            "art_width": 34,
+            "art_left": 50,
+            "art_top": 43
+          }
+        },
+        "size-accessories-tote-bag": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Accessories",
+            "placement": "Tote Bag",
+            "width_in": 7,
+            "height_in": 7,
+            "garment": "tote",
+            "note": "",
+            "art_width": 34,
+            "art_left": 50,
+            "art_top": 68
+          }
+        },
+        "size-accessories-apron": {
+          "type": "size_preset",
+          "settings": {
+            "category": "Accessories",
+            "placement": "Apron",
+            "width_in": 5,
+            "height_in": 5,
+            "garment": "apron",
+            "note": "",
+            "art_width": 24,
+            "art_left": 50,
+            "art_top": 48
           }
         },
         "quick-1": {
@@ -166,10 +536,35 @@
       "block_order": [
         "mockup-1",
         "mockup-2",
-        "mockup-3",
-        "mockup-4",
+        "mockup-left-chest",
+        "mockup-youth",
         "mockup-5",
         "mockup-6",
+        "mockup-3",
+        "mockup-4",
+        "size-adult-full-front",
+        "size-adult-full-back",
+        "size-adult-left-chest",
+        "size-adult-center-chest",
+        "size-adult-sleeve",
+        "size-adult-pocket",
+        "size-youth-full-front",
+        "size-youth-full-back",
+        "size-youth-left-chest",
+        "size-youth-center-chest",
+        "size-youth-sleeve",
+        "size-toddler-full-front",
+        "size-toddler-full-back",
+        "size-toddler-left-chest",
+        "size-toddler-center-chest",
+        "size-hoodies-full-front",
+        "size-hoodies-full-back",
+        "size-hoodies-left-chest",
+        "size-hoodies-center-chest",
+        "size-hoodies-sleeve",
+        "size-accessories-cap",
+        "size-accessories-tote-bag",
+        "size-accessories-apron",
         "quick-1",
         "quick-2",
         "quick-3",
@@ -204,8 +599,8 @@
         "show_buy_form": true,
         "feature_video": "",
         "feature_link": "",
-        "size_guide_title": "Size Guide",
-        "swatch_colors": "#FFFFFF, #1A1A1A, #C7CBD1, #E0332B, #F2A626, #F4E04D, #63C132, #CBE8D2, #1D5FD4",
+        "size_guide_title": "Fineyst Size Guide",
+        "swatch_colors": "#FFFFFF, #1A1A1A, #C7CBD1, #E0332B, #1D5FD4",
         "print_dpi": 300,
         "max_print_width": 22,
         "min_print_size": "0.25",

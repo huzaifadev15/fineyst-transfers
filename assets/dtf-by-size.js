@@ -192,7 +192,11 @@
 
   function refresh() {
     renderPrices();
-    if (!button) return;
+    if (button) renderTotal();
+    root.dispatchEvent(new CustomEvent('dtf:state'));
+  }
+
+  function renderTotal() {
     const {total,error} = summary();
     button.disabled = !!error;
     $('[data-order-status]').textContent = error;
@@ -564,14 +568,57 @@
     menu.value='';
     if (!active || !dims) return;
     readCurrent();
-    fitRow(active.rows[active.index],+dims[1],+dims[2],active.ratio,'Artwork proportions differ.');
-    selectTab('custom');
+    setSize(+dims[1],+dims[2]);
+  };
+  function setSize(w,h) {
     const row=active.rows[active.index];
     const el=rows.children[active.index];
+    fitRow(row,w,h,active.ratio,'Artwork proportions differ.');
+    selectTab('custom');
     field(el,'w').value=row.w;
     field(el,'h').value=row.h;
     refresh();
-  };
+  }
+
+  // Editor add-ons (size guide, quantity step) read and change the order only through these.
+  function previewSize(w,h) {
+    if (!active?.ratio || !active.rows.length) return {error:'Upload your artwork first.'};
+    const size=fit(w,h,active.ratio);
+    const q=active.rows[active.index].q;
+    return {...size,...checkRow(active,{...size,q:Number.isSafeInteger(q)&&q>0?q:1})};
+  }
+  function applySize(w,h) {
+    if (submitting || processing) return {error:'Please wait for the current step to finish.'};
+    readCurrent();
+    const size=previewSize(w,h);
+    if (size.error) return size;
+    const same=active.rows.findIndex((row,i)=>i!==active.index && row.w===size.w && row.h===size.h);
+    if (same>=0) {
+      active.index=same;
+      selectTab('custom');
+      refresh();
+      return {...size,duplicate:true};
+    }
+    setSize(w,h);
+    return size;
+  }
+  function setQuantity(q) {
+    if (!active?.rows.length || submitting || processing) return;
+    field(rows.children[active.index],'q').value=Number.isFinite(q)?q:'';
+    readCurrent();
+    refresh();
+  }
+  function state() {
+    const row=active?.rows[active.index];
+    const {total,error}=summary();
+    return {
+      designs:designs.map(d=>({name:d.name,preview:d.preview,active:d===active})),
+      ratio:active?.ratio, row:row && {...row}, price:row && checkRow(active,row),
+      tiers:tiers.map(({min,pct})=>({min,pct})),
+      quantity:designs.flatMap(d=>d.rows).reduce((n,r)=>n+(Number.isSafeInteger(r.q)&&r.q>0?r.q:0),0),
+      total, error
+    };
+  }
   $('[data-size-add]').onclick=()=>{
     readCurrent();
     const row=active.rows[active.index];
@@ -627,6 +674,6 @@
     viewAll.lastChild.textContent=open?' Show Less':' View All';
     $('[data-tier-rows]').classList.toggle('is-open',open);
   };
-  root.dtfOrder={quote,lines,beginExport,connectBackground,setBusy(value){submitting=value;root.inert=value;refresh();}};
+  root.dtfOrder={quote,lines,state,previewSize,applySize,setQuantity,beginExport,connectBackground,setBusy(value){submitting=value;root.inert=value;refresh();}};
   refresh();
 })();
