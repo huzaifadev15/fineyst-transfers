@@ -184,12 +184,12 @@
         "badge_text": "{{ product.metafields.custom.title_badge.value }}",
         "unit_price": "$0.02/sq in",
         "fulfillment_note": "Printed in-house. Ships from us",
-        "rating_value": "4.9",
-        "rating_count": "1,582",
+        "rating_value": "",
+        "rating_count": "",
         "wash_count": "100",
         "feature_1_text": "{{ product.metafields.custom.custom_feature_1.value }}",
         "feature_2_text": "{{ product.metafields.custom.custom_feature_2.value }}",
-        "feature_2_tooltip": "Independently lab-tested through 100 home wash and dry cycles with no cracking or peeling.",
+        "feature_2_tooltip": "",
         "feature_3_text": "{{ product.metafields.custom.custom_feature_3.value }}",
         "feature_4_text": "{{ product.metafields.custom.custom_feature_4.value }}",
         "volume_text": "Save Up To 50% Per Line",
@@ -352,7 +352,7 @@
           "settings": {
             "static_image": "any fab img.webp",
             "static_video": "",
-            "caption": "Works on Any Fabric or Color",
+            "caption": "Cotton, Polyester & Blends",
             "link": ""
           }
         },
@@ -361,7 +361,7 @@
           "settings": {
             "static_image": "color-spec.webp",
             "static_video": "",
-            "caption": "Unrivaled Color Spectrum & Brighter Whites",
+            "caption": "Wide Color Range & Bright Whites",
             "link": ""
           }
         },
@@ -602,11 +602,13 @@
       "settings": {
         "heading": "Customer Reviews",
         "per_page": 5,
-        "average": "4.9",
-        "total_reviews": "22860",
-        "breakdown": "21792,752,139,72,106",
+        "average": "",
+        "total_reviews": "",
+        "breakdown": "",
         "summary": "",
-        "topics": "quality,colors,look,transfers,design,size,results,service"
+        "topics": "",
+        "reviews_only": true,
+        "note": "Store-wide feedback from Fineyst Transfers customers, not specific to this product."
       }
     },
     "pdp-qa": {
@@ -666,6 +668,7 @@
         "q5"
       ],
       "settings": {
+        "hide_verified": true,
         "heading": "Questions & Answers",
         "ask_label": "Ask a question",
         "ask_link": "",

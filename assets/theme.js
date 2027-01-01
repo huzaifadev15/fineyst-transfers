@@ -1423,8 +1423,15 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!sidebar || !overlay) return;
     sidebar.classList.toggle('open', open);
     overlay.classList.toggle('open', open);
+    sidebar.inert = !open;
     document.body.style.overflow = open ? 'hidden' : '';
+    if (openBtn) openBtn.setAttribute('aria-expanded', String(open));
+    if (open && closeBtn) closeBtn.focus({ preventScroll: true });
+    else if (!open && openBtn) openBtn.focus({ preventScroll: true });
   }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sidebar && sidebar.classList.contains('open')) setSidebar(false);
+  });
   if (openBtn) openBtn.addEventListener('click', function () { setSidebar(true); });
   if (closeBtn) closeBtn.addEventListener('click', function () { setSidebar(false); });
   if (overlay) overlay.addEventListener('click', function () { setSidebar(false); });
@@ -1480,11 +1487,15 @@ document.addEventListener('DOMContentLoaded', function () {
     function openSearch() {
       searchOverlay.classList.add('open');
       searchOverlay.setAttribute('aria-hidden', 'false');
+      searchOverlay.inert = false;
       setTimeout(function () { input.focus(); }, 50);
     }
     function closeSearch() {
+      if (!searchOverlay.classList.contains('open')) return;
       searchOverlay.classList.remove('open');
       searchOverlay.setAttribute('aria-hidden', 'true');
+      searchOverlay.inert = true;
+      toggleBtn.focus({ preventScroll: true });
     }
     function goToSearch() {
       if (input.value.trim()) {
@@ -1567,6 +1578,25 @@ document.addEventListener('DOMContentLoaded', function () {
           .catch(function () { resultsEl.innerHTML = '<div class="search-empty">Something went wrong.</div>'; });
       }, 250);
     });
+  })();
+
+  /* --- Decorative videos: download and play only while on screen --- */
+  (function () {
+    var videos = document.querySelectorAll('video[data-inview-video]');
+    if (!videos.length) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function start(video) {
+      video.preload = still ? 'metadata' : 'auto';
+      if (!still) { var played = video.play(); if (played) played.catch(function () {}); }
+    }
+    if (!('IntersectionObserver' in window)) { videos.forEach(start); return; }
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) start(entry.target);
+        else entry.target.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    videos.forEach(function (video) { watcher.observe(video); });
   })();
 
   /* --- Hide header on scroll down (mobile only) --- */

@@ -15,7 +15,7 @@
         "badge_0": {
           "type": "badge",
           "settings": {
-            "text": "Ships in 24 Hours",
+            "text": "Delivery Options at Checkout",
             "icon": "delivery"
           }
         },
@@ -100,7 +100,7 @@
         "heading_highlight": "at Wholesale Prices",
         "heading_subtext": "Fleece, crewnecks and hoodies built to print. Wholesale pricing, no minimums.",
         "products_per_page": 24,
-        "delivery_note": "Ships in 24 Hours — Order by 5PM EST"
+        "delivery_note": "Delivery Options at Checkout"
       }
     },
     "brands": {

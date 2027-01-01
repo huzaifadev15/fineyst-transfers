@@ -1,0 +1,107 @@
+[
+ [
+  "1440: regression prices",
+  "pass",
+  ""
+ ],
+ [
+  "1440: gang nine presets, manual equals popular, links keep size and quantity",
+  "pass",
+  ""
+ ],
+ [
+  "1440: uvgang nine presets, manual equals popular, links keep size and quantity",
+  "pass",
+  ""
+ ],
+ [
+  "1440: dtf popular equals manual",
+  "pass",
+  "11 sizes"
+ ],
+ [
+  "1440: uv popular equals manual",
+  "pass",
+  "8 sizes"
+ ],
+ [
+  "1440: decimals, discount and rounding",
+  "pass",
+  ""
+ ],
+ [
+  "1440: quantity buttons and limits",
+  "pass",
+  ""
+ ],
+ [
+  "1440: invalid values block the button with a message",
+  "pass",
+  ""
+ ],
+ [
+  "1440: switching product keeps size and quantity",
+  "pass",
+  ""
+ ],
+ [
+  "1440: no script errors",
+  "pass",
+  ""
+ ],
+ [
+  "390: regression prices",
+  "pass",
+  ""
+ ],
+ [
+  "390: gang nine presets, manual equals popular, links keep size and quantity",
+  "pass",
+  ""
+ ],
+ [
+  "390: uvgang nine presets, manual equals popular, links keep size and quantity",
+  "pass",
+  ""
+ ],
+ [
+  "390: dtf popular equals manual",
+  "pass",
+  "11 sizes"
+ ],
+ [
+  "390: uv popular equals manual",
+  "pass",
+  "8 sizes"
+ ],
+ [
+  "390: decimals, discount and rounding",
+  "pass",
+  ""
+ ],
+ [
+  "390: quantity buttons and limits",
+  "pass",
+  ""
+ ],
+ [
+  "390: invalid values block the button with a message",
+  "pass",
+  ""
+ ],
+ [
+  "390: switching product keeps size and quantity",
+  "pass",
+  ""
+ ],
+ [
+  "390: no script errors",
+  "pass",
+  ""
+ ],
+ [
+  "No write requests reached the store",
+  "pass",
+  "62 blocked"
+ ]
+]

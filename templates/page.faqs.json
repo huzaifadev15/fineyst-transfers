@@ -49,14 +49,14 @@
           "type": "faq",
           "settings": {
             "question": "How fast do you ship?",
-            "answer": "<p>Orders are printed in-house and ship within <strong>24 hours</strong>. Delivery time depends on the shipping option you choose at checkout.</p>"
+            "answer": "<p>Gang sheets ship within <strong>24 hours</strong>. Other orders are printed in-house, with delivery options shown at checkout.</p>"
           }
         },
         "faq_7": {
           "type": "faq",
           "settings": {
             "question": "Do you offer free shipping or local delivery?",
-            "answer": "<p>We don't offer free shipping. Every order gets fast shipping: printed and shipped in 24 hours, with rates shown at checkout. We also offer <strong>free local delivery on orders $75+ within 10 miles</strong>.</p>"
+            "answer": "<p>We don't offer free shipping. Shipping rates are shown at checkout. We also offer <strong>free local delivery on eligible orders of $75+ within 10 miles</strong>.</p>"
           }
         },
         "cat_8": {
@@ -96,7 +96,7 @@
           "type": "faq",
           "settings": {
             "question": "How many washes will my transfers last?",
-            "answer": "<p>Our transfers are certified for <strong>100+ washes</strong> when applied and cared for as directed.</p>"
+            "answer": "<p>DTF transfers are made for repeated washing. How long a print lasts depends on the fabric, the pressing settings and aftercare. Follow the pressing and care instructions for the best results.</p>"
           }
         },
         "faq_14": {

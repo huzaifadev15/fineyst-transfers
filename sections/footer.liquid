@@ -17,7 +17,7 @@
                  sizes="280px" alt="Fineyst Transfers" class="ft-logo" width="280" height="95" decoding="async">
             <span class="visually-hidden">Home</span>
           </a>
-          <p class="ft-tagline">Premium DTF Transfers{% unless product.handle == 'dtf-transfers' or product.handle == 'uv-dtf-perma-stickers' or product.handle == 'build-your-own-gang-sheet' or product.handle == 'uv-dtf-gang-sheet-builder' or product.handle == 'premium-dtf-gang-sheets' or product.handle == 'uv-dtf-gang-sheet-upload' %}, Printed &amp; Shipped in 24 Hours{% endunless %}</p>
+          <p class="ft-tagline">Premium DTF and UV DTF Transfers</p>
         </div>
 
         <div class="ft-contact">
@@ -25,7 +25,7 @@
             <span class="ft-contact-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
-            <span>{{ section.settings.address | default: '8 E Seminary Ave, Timonium, Maryland 21093,USA' }}</span>
+            <span>{{ section.settings.address | default: '8 E Seminary Ave, Timonium, Maryland 21093, USA' }}</span>
           </div>
           <div class="ft-contact-row">
             <span class="ft-contact-icon">
@@ -105,7 +105,7 @@
           {%- comment -%} <li><a href="/pages/rewards">Fineyst Perks</a></li>{%- endcomment -%}
           <li><a href="/pages/reviews">Reviews</a></li>
           <li><a href="/pages/contact-us">Contact</a></li>
-          <li><a href="/pages/contact-us">Order Issue Form</a></li>
+          <li><a href="/pages/contact-us">Report an Order Issue</a></li>
         </ul>
       </div>
 
@@ -153,11 +153,16 @@
       <div class="ft-newsletter">
         <div class="ft-nl-title">Subscribe to Our Newsletter</div>
         <p class="ft-nl-sub">Exclusive offers, pressing tips, and new product drops</p>
-        <form class="ft-nl-form" data-newsletter-form>
-          <input type="email" name="email" placeholder="Your email address" required class="ft-nl-input" data-newsletter-email>
-          <button type="submit" class="ft-nl-btn">Subscribe</button>
-        </form>
-        <p class="ft-nl-status" data-newsletter-status aria-live="polite"></p>
+        {%- form 'customer', class: 'ft-nl-form-wrap' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="ft-nl-form">
+            <input type="email" name="contact[email]" autocomplete="email" aria-label="Email address" placeholder="Your email address" required class="ft-nl-input">
+            <button type="submit" class="ft-nl-btn">Subscribe</button>
+          </div>
+          <p class="ft-nl-status{% if form.posted_successfully? %} success{% elsif form.errors %} error{% endif %}" role="status">
+            {%- if form.posted_successfully? -%}Thanks for subscribing.{%- elsif form.errors -%}Please enter a valid email address.{%- endif -%}
+          </p>
+        {%- endform -%}
       </div>
     </div><!-- /ft-mid -->
 

@@ -1,0 +1,52 @@
+[
+ [
+  "390: closed menu is not focusable and casts no edge shadow",
+  "pass",
+  ""
+ ],
+ [
+  "390: menu opens, submenu works, last link reachable, closes",
+  "pass",
+  "Home > /; Transfers by size > /products/dtf-transfers; Build a Gang Sheet > /products/build-your-own-gang-sheet; Upload a Gang sheet > /products/premium-dtf-gang-sheets; UV DTF Perma Stickers > /products/uv-dtf-perma-stickers; UV DTF Gang Sheet Builder > /products/uv-dtf-gang-sheet-builder; UV DTF Gang Sheet Upload > /products/uv-dtf-gang-sheet-upload; Blank Apparel > /pages/all-apparel-collections; Contact > /pages/contact-us; Free Samples > /pages/free-samples; Account > /customer_authentication/redirect"
+ ],
+ [
+  "390: header hides on scroll down, returns on scroll up",
+  "pass",
+  ""
+ ],
+ [
+  "390: mobile cart opens",
+  "pass",
+  ""
+ ],
+ [
+  "320: closed menu is not focusable and casts no edge shadow",
+  "pass",
+  ""
+ ],
+ [
+  "320: menu opens, submenu works, last link reachable, closes",
+  "pass",
+  "Home > /; Transfers by size > /products/dtf-transfers; Build a Gang Sheet > /products/build-your-own-gang-sheet; Upload a Gang sheet > /products/premium-dtf-gang-sheets; UV DTF Perma Stickers > /products/uv-dtf-perma-stickers; UV DTF Gang Sheet Builder > /products/uv-dtf-gang-sheet-builder; UV DTF Gang Sheet Upload > /products/uv-dtf-gang-sheet-upload; Blank Apparel > /pages/all-apparel-collections; Contact > /pages/contact-us; Free Samples > /pages/free-samples; Account > /customer_authentication/redirect"
+ ],
+ [
+  "320: header hides on scroll down, returns on scroll up",
+  "pass",
+  ""
+ ],
+ [
+  "320: mobile cart opens",
+  "pass",
+  ""
+ ],
+ [
+  "Landscape 844: header fits",
+  "pass",
+  ""
+ ],
+ [
+  "No write requests reached the store",
+  "pass",
+  "58 blocked"
+ ]
+]

@@ -16,14 +16,14 @@
           "type": "stat",
           "settings": {
             "number": "24 hrs",
-            "label": "Printed & shipped"
+            "label": "Gang sheets ship within"
           }
         },
         "stat_2": {
           "type": "stat",
           "settings": {
-            "number": "100+",
-            "label": "Certified washes"
+            "number": "1",
+            "label": "Piece minimum order"
           }
         },
         "stat_3": {
@@ -109,7 +109,7 @@
         "point_15": {
           "type": "point",
           "settings": {
-            "text": "Fast shipping, printed and shipped in 24 hours"
+            "text": "Gang sheets ship within 24 hours"
           }
         },
         "point_16": {

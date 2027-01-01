@@ -24,7 +24,7 @@
 
     <div class="things-know__content">
       <div class="things-know__header">
-        <p class="things-know__eyebrow">{{ section.settings.eyebrow | default: 'Things to Know' }}</p>
+        <h2 class="things-know__eyebrow">{{ section.settings.eyebrow | default: 'Things to Know' }}</h2>
       </div>
 
       <div class="things-know__list">
@@ -32,7 +32,7 @@
           <article class="things-know__item" {{ block.shopify_attributes }}>
             <div class="things-know__question">
               <span class="things-know__question-meta">{{ block.settings.label }}</span>
-              <span class="things-know__question-text">{{ block.settings.question }}</span>
+              <h3 class="things-know__question-text">{{ block.settings.question }}</h3>
             </div>
             <div class="things-know__answer">
               <div class="things-know__answer-inner">{{ block.settings.answer }}</div>

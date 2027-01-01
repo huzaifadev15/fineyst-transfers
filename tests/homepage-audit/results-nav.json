@@ -1,0 +1,42 @@
+[
+ [
+  "Mega menu 1 opens on hover and keyboard",
+  "pass",
+  "4 links"
+ ],
+ [
+  "Mega menu 2 opens on hover and keyboard",
+  "pass",
+  "4 links"
+ ],
+ [
+  "Mega menu 3 opens on hover and keyboard",
+  "pass",
+  "44 links"
+ ],
+ [
+  "Header stays fixed on scroll",
+  "pass",
+  ""
+ ],
+ [
+  "Search opens, finds products, closes with Escape",
+  "pass",
+  "8 results"
+ ],
+ [
+  "Cart icon opens the drawer",
+  "pass",
+  ""
+ ],
+ [
+  "Account link",
+  "pass",
+  ""
+ ],
+ [
+  "No write requests reached the store",
+  "pass",
+  "30 blocked"
+ ]
+]

@@ -1,0 +1,32 @@
+[
+ [
+  "1440: all FAQs open and close by click and keyboard",
+  "pass",
+  ""
+ ],
+ [
+  "1440: \"More about\" panel opens",
+  "pass",
+  ""
+ ],
+ [
+  "390: all FAQs open and close by click and keyboard",
+  "pass",
+  ""
+ ],
+ [
+  "390: \"More about\" panel opens",
+  "pass",
+  ""
+ ],
+ [
+  "390: process slider dots move the slider; footer menus open",
+  "pass",
+  ""
+ ],
+ [
+  "No write requests reached the store",
+  "pass",
+  "49 blocked"
+ ]
+]

@@ -1,0 +1,67 @@
+[
+ [
+  "Hero uses the approved claim",
+  "pass",
+  ""
+ ],
+ [
+  "H1 reads as words",
+  "pass",
+  ""
+ ],
+ [
+  "Unsupported claims absent",
+  "pass",
+  ""
+ ],
+ [
+  "Approved shipping wording present",
+  "pass",
+  ""
+ ],
+ [
+  "Six ordering cards, one per product",
+  "pass",
+  "6 + 6 specialty"
+ ],
+ [
+  "Hero links",
+  "pass",
+  "Order Transfers by Size > /products/dtf-transfers; Build a Gang Sheet > /products/build-your-own-gang-sheet; No heat press? Ask about our pressing service → > /pages/contact-us"
+ ],
+ [
+  "Fake reviews hidden",
+  "pass",
+  ""
+ ],
+ [
+  "Valid structured data, no rating markup",
+  "pass",
+  "1 blocks"
+ ],
+ [
+  "No duplicate IDs, every image has alt",
+  "pass",
+  ""
+ ],
+ [
+  "Newsletter form is wired to Shopify (not submitted)",
+  "pass",
+  ""
+ ],
+ [
+  "Images load; no script or asset errors",
+  "pass",
+  ""
+ ],
+ [
+  "Videos wait until visible, then play",
+  "pass",
+  ""
+ ],
+ [
+  "No write requests reached the store",
+  "pass",
+  "38 blocked"
+ ]
+]

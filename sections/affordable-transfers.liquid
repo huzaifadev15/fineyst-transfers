@@ -94,10 +94,10 @@
   
 #shopify-section-{{ section.id }} .shop-heading {
   font-family: var(--font-primary) !important;
-  font-size: var(--at-heading-size-desktop) !important;
+  font-size: var(--fineyst-heading-size, var(--at-heading-size-desktop)) !important;
   font-weight: 700 !important;
   line-height: 1.15 !important;
-  letter-spacing: normal !important;
+  letter-spacing: var(--hp-tracking, normal) !important;
   text-transform: none !important;
   color: var(--at-heading) !important;
   text-align: center;
@@ -133,7 +133,7 @@
 
 @media screen and (max-width: 749px) {
   #shopify-section-{{ section.id }} .shop-heading {
-    font-size: var(--at-heading-size-mobile) !important;
+    font-size: var(--fineyst-heading-size, var(--at-heading-size-mobile)) !important;
   }
 }
 
@@ -399,7 +399,7 @@
           <article class="patch-card" {{ block.shopify_attributes }}>
             <a href="{{ transfer_url }}" class="patch-card-link" aria-label="View {{ block.settings.title | escape }}">
               <figure class="patch-card-fig">
-                <span class="patch-badge">{{ section.settings.badge | default: 'No minimum' }}</span>
+                {%- if section.settings.badge != blank -%}<span class="patch-badge">{{ section.settings.badge | escape }}</span>{%- endif -%}
                 {%- if block.settings.image != blank -%}
                   {{ block.settings.image | image_url: width: 700, height: 700, crop: 'center' | image_tag: widths: '225, 350, 450, 700', sizes: '(min-width: 1200px) 280px, (min-width: 1025px) 23vw, (min-width: 641px) 31vw, 45vw', loading: 'lazy', width: 225, height: 225, alt: block.settings.title }}
                 {%- elsif block.settings.fallback_asset != blank -%}
@@ -418,7 +418,7 @@
               </figure>
               <div class="patch-card-body">
                 <p class="patch-card-name">{{ block.settings.title | escape }}</p>
-                <p class="patch-card-price">As low as {{ block.settings.price_note | escape }}</p>
+                {%- if block.settings.price_note != blank -%}<p class="patch-card-price">As low as {{ block.settings.price_note | escape }}</p>{%- endif -%}
                 <p class="patch-card-desc">{{ block.settings.text | escape }}</p>
                 <div class="patch-card-cta">
                   <span class="patch-card-btn">{{ section.settings.cta_label | default: 'Get a Quote' }}</span>
@@ -579,8 +579,8 @@
         { "type": "feature_card", "settings": { "icon": "lightning", "title": "Fast Turnaround", "text": "Quick processing and shipping options." } },
         { "type": "feature_card", "settings": { "icon": "box", "title": "No Minimums", "text": "Order what you actually need." } },
         { "type": "feature_card", "settings": { "icon": "award", "title": "Premium Quality", "text": "Vibrant colors and sharp details." } },
-        { "type": "feature_card", "settings": { "icon": "truck", "title": "Fast Shipping", "text": "Printed and shipped in 24 hours. Free local delivery on orders $75+ within 10 miles." } },
-        { "type": "feature_card", "settings": { "icon": "shield", "title": "Lab-Tested Durability", "text": "Tested to last 100+ washes." } },
+        { "type": "feature_card", "settings": { "icon": "truck", "title": "Fast Shipping", "text": "Gang sheets ship within 24 hours. Free local delivery on eligible orders of $75+ within 10 miles." } },
+        { "type": "feature_card", "settings": { "icon": "shield", "title": "Free Reprint Guarantee", "text": "If a print arrives with a defect, we reprint it free." } },
         { "type": "feature_card", "settings": { "icon": "star", "title": "Free Art Review", "text": "Our team cleans up your files." } },
         { "type": "transfer_type", "settings": { "title": "DTF TRANSFERS BY SIZE", "product_handle": "dtf-transfers", "price_note": "$0.02 per sq. in.", "text": "Press any design on any garment or color.", "fallback_asset": "dtf-transfer-by-size.webp" } },
         { "type": "transfer_type", "settings": { "title": "DTF GANG SHEETS", "product_handle": "premium-dtf-gang-sheets", "price_note": "$0.02 per sq. in.", "text": "Fit more designs per sheet and save.", "fallback_asset": "t8.webp" } },

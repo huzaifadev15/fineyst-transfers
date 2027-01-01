@@ -1,0 +1,32 @@
+[
+ [
+  "1920x1080: no overflow, clipped text or small tap targets",
+  "pass",
+  "header gap 81 px, height 9741"
+ ],
+ [
+  "1440x900: no overflow, clipped text or small tap targets",
+  "pass",
+  "header gap 84 px, height 9741"
+ ],
+ [
+  "1366x768: no overflow, clipped text or small tap targets",
+  "pass",
+  "header gap 86 px, height 9765"
+ ],
+ [
+  "1280x800: no overflow, clipped text or small tap targets",
+  "pass",
+  "header gap 90 px, height 9787"
+ ],
+ [
+  "1024x768: no overflow, clipped text or small tap targets",
+  "pass",
+  "header gap 26 px, height 9623"
+ ],
+ [
+  "No write requests reached the store",
+  "pass",
+  "59 blocked"
+ ]
+]

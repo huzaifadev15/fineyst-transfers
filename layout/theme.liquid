@@ -148,6 +148,7 @@
   </style>
 
   {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {%- if template.name == 'index' -%}{{ 'homepage.css' | asset_url | stylesheet_tag }}{%- endif -%}
 </head>
 <body class="template-{{ template.name }}">
   {% section 'header' %}

@@ -1,29 +1,43 @@
 <section class="product-options">
   <div class="container">
     <h2 class="options-heading">{{ section.settings.heading | default: "Select the DTF Product That Works Best for You" }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p class="options-subheading">{{ section.settings.subheading | escape }}</p>
+    {% endif %}
     <div class="options-grid">
       {% for block in section.blocks %}
-        <div class="option-card" {{ block.shopify_attributes }}>
-          <a class="option-media" href="{{ block.settings.link | default: '#' }}">
+        {%- assign option_link = block.settings.link | default: '#' -%}
+        <article class="option-card" {{ block.shopify_attributes }}>
+          <a class="option-media" href="{{ option_link }}" tabindex="-1">
+            {%- assign option_alt = block.settings.image_alt | default: block.settings.title -%}
             {% if block.settings.image %}
-              {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 480, 640, 800', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: block.settings.title }}
+              {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 480, 640, 800', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: option_alt }}
             {% elsif block.settings.static_image != blank %}
-              <img src="{{ block.settings.static_image | asset_url }}"{% render 'asset-size', file: block.settings.static_image %} width="{% if block.settings.static_image == 'spt 1.webp' %}1024{% elsif block.settings.static_image == 't1.webp' or block.settings.static_image == 't2.webp' or block.settings.static_image == 't3.webp' %}1254{% elsif block.settings.static_image == 'heat-press-real.webp' %}487{% elsif block.settings.static_image == 'sharp-fine-print.webp' %}940{% elsif block.settings.static_image == 'true-to-color.webp' %}940{% elsif block.settings.static_image == 'whites-stay-white.webp' or block.settings.static_image == 'stretch-duriable.webp' or block.settings.static_image == 'color-spec.webp' %}940{% else %}1254{% endif %}" height="{% if block.settings.static_image == 'spt 1.webp' %}691{% elsif block.settings.static_image == 't1.webp' or block.settings.static_image == 't2.webp' or block.settings.static_image == 't3.webp' %}1254{% elsif block.settings.static_image == 'heat-press-real.webp' %}257{% elsif block.settings.static_image == 'sharp-fine-print.webp' %}752{% elsif block.settings.static_image == 'true-to-color.webp' %}627{% elsif block.settings.static_image == 'whites-stay-white.webp' or block.settings.static_image == 'stretch-duriable.webp' or block.settings.static_image == 'color-spec.webp' %}940{% else %}1254{% endif %}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- capture option_srcset -%}{% render 'asset-srcset', file: block.settings.static_image %}{%- endcapture -%}
+              {%- comment -%} 3:2 photos are cropped to fill the frame, so they are drawn wider than the card. {%- endcomment -%}
+              {%- assign option_height = 640 -%}
+              {%- assign option_width = 640 -%}
+              {%- if option_srcset contains '1080w' -%}
+                {%- assign option_height = 720 -%}
+                {%- assign option_width = 1080 -%}
+              {%- endif -%}
+              <img src="{{ block.settings.static_image | strip | asset_url }}"{% if option_srcset != blank %} srcset="{{ option_srcset }}" sizes="{% if option_width == 1080 %}(min-width: 1001px) 420px, (min-width: 768px) 52vw, 210px{% else %}(min-width: 1001px) 368px, (min-width: 768px) 46vw, 40vw{% endif %}"{% endif %} width="{{ option_width }}" height="{{ option_height }}" alt="{{ option_alt | escape }}"{% if block.settings.mobile_focus != blank %} style="--option-focus: {{ block.settings.mobile_focus | escape }}"{% endif %} loading="lazy" decoding="async">
             {% else %}
-              <div class="option-media-placeholder"></div>
-            {% endif %}
-            {% if block.settings.badge != blank %}
-              <span class="option-badge">{{ block.settings.badge }}</span>
+              <span class="option-media-placeholder"></span>
             {% endif %}
           </a>
-
-          <h3><a href="{{ block.settings.link | default: '#' }}">{{ block.settings.title }}</a></h3>
-          {% if block.settings.price_note != blank %}
-            <p class="option-price">{{ block.settings.price_note }}</p>
-          {% endif %}
-          <p class="option-text">{{ block.settings.text }}</p>
-          <a class="btn-blue" href="{{ block.settings.link | default: '#' }}">{{ block.settings.cta | default: "Shop now" }}</a>
-        </div>
+          <div class="option-body">
+            {% if block.settings.badge != blank %}
+              <span class="option-badge">{{ block.settings.badge | escape }}</span>
+            {% endif %}
+            <h3><a href="{{ option_link }}">{{ block.settings.title | escape }}</a></h3>
+            {% if block.settings.price_note != blank %}
+              <p class="option-price">{{ block.settings.price_note | escape }}</p>
+            {% endif %}
+            <p class="option-text">{{ block.settings.text | escape }}</p>
+          </div>
+          <a class="btn-blue" href="{{ option_link }}">{{ block.settings.cta | default: "Shop now" | escape }}</a>
+        </article>
       {% endfor %}
     </div>
   </div>
@@ -33,7 +47,8 @@
 {
   "name": "Product options",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Select the DTF Product That Works Best for You" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Select the DTF Product That Works Best for You" },
+    { "type": "textarea", "id": "subheading", "label": "Text under heading" }
   ],
   "blocks": [
     {
@@ -42,7 +57,9 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "static_image", "label": "Static image file", "info": "Filename in /assets, e.g. dtf-1.jpg. Used when no image is picked." },
-        { "type": "text", "id": "static_video", "label": "Static video file", "info": "Filename in /assets, e.g. dtf-video-1.mp4. Takes priority over the static image." },
+        { "type": "text", "id": "image_alt", "label": "Image description", "info": "Says what the picture shows, for search engines and screen readers. Uses the title when blank." },
+        { "type": "text", "id": "mobile_focus", "label": "Part of the image to keep on phones", "info": "From left to right, for example 30%. Centered when blank." },
+        { "type": "text", "id": "static_video", "label": "Static video file (not used by this section)" },
         { "type": "text", "id": "badge", "label": "Badge" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "price_note", "label": "Price note" },
@@ -56,9 +73,9 @@
     {
       "name": "Product options",
       "blocks": [
-        { "type": "option", "settings": { "badge": "Most Popular", "title": "DTF Transfers By Size", "price_note": "As low as $0.02 per sq. inch", "text": "Print any design on any garment, material, or color with incredible durability. By Size makes ordering simple.", "link": "/products/dtf-transfers", "cta": "Upload Designs" } },
+        { "type": "option", "settings": { "badge": "Most Popular", "title": "DTF Transfers By Size", "price_note": "As low as $0.02 per sq. inch", "text": "Upload your artwork, choose your size and quantity, and order.", "link": "/products/dtf-transfers", "cta": "Upload Designs" } },
         { "type": "option", "settings": { "badge": "Easily Design & Build Online", "title": "Build a DTF Gang Sheet", "price_note": "As low as $0.02 per sq. inch", "text": "Create custom DTF gang sheets with our easy-to-use Gang Sheet Builder.", "link": "/products/build-your-own-gang-sheet", "cta": "Build a DTF Gang Sheet" } },
-        { "type": "option", "settings": { "badge": "For Pros - Print Ready Files", "title": "Upload a DTF Gang Sheet", "price_note": "As low as $0.02 per sq. inch", "text": "Upload your ready-to-print template (PNG, single-page PDF, or PDF-compatible AI) to create vibrant and durable DTF Gang Sheets.", "link": "/pages/upload-gang-sheet", "cta": "Upload DTF Gang Sheet" } }
+        { "type": "option", "settings": { "badge": "For Pros - Print Ready Files", "title": "Upload a DTF Gang Sheet", "price_note": "As low as $0.02 per sq. inch", "text": "Upload your ready-to-print template (PNG, single-page PDF, or PDF-compatible AI) and choose your sheet length.", "link": "/products/premium-dtf-gang-sheets", "cta": "Upload DTF Gang Sheet" } }
       ]
     }
   ]

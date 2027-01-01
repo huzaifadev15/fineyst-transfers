@@ -25,6 +25,9 @@
     when 'reflective-dtf.webp'
       assign source_width = 640
       assign widths_list = '160' | split: ','
+    when 'custom-dtf-transfers-by-size.webp', 'dtf-gang-sheet-builder.webp', 'dtf-gang-sheet-upload.webp', 'uv-dtf-perma-stickers.webp', 'uv-dtf-gang-sheet-builder.webp'
+      assign source_width = 1080
+      assign widths_list = '360, 540, 720' | split: ','
     when 't8.webp'
       assign source_width = 1199
     when 'glitter DTF.webp'

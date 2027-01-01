@@ -9,7 +9,7 @@
     {% if product.handle == 'dtf-transfers' or product.handle == 'uv-dtf-perma-stickers' %}
       NO MINIMUMS — GANG SHEETS SHIP IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES
     {% else %}
-    {{ section.settings.announcement | default: 'NO MINIMUMS — PRINTED &amp; SHIPPED IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES' }}
+    {{ section.settings.announcement | default: 'NO MINIMUMS — GANG SHEETS SHIP IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES' }}
     {% endif %}
   </div>
 
@@ -18,7 +18,7 @@
 
       <!-- Mobile: hamburger -->
       <div class="mobile-only">
-        <button class="hamburger-btn" id="mobileMenuOpen" aria-label="Open menu">
+        <button class="hamburger-btn" id="mobileMenuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSidebar">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
         </button>
       </div>
@@ -59,15 +59,15 @@
               <div class="mega-section-label">Custom DTF Transfers</div>
               <div class="mega-cards mega-cards--stack">
                 <a href="/products/dtf-transfers" class="mega-card mega-card--row">
-                  <span class="mega-card-thumb" style="background-image:url({{ 'dtf-1.jpg' | asset_url }})"></span>
+                  <span class="mega-card-thumb" style="background-image:url({{ 't1-360.webp' | asset_url }})"></span>
                   <span class="mega-card-body">
                     <span class="mega-card-badge mega-card-badge--blue">Most Popular</span>
                     <span class="mega-card-title">Transfers by Size</span>
-                    <p>Upload any design, press on any material</p>
+                    <p>Your design in the size you need</p>
                   </span>
                 </a>
                 <a href="/products/build-your-own-gang-sheet" class="mega-card mega-card--row">
-                  <span class="mega-card-thumb" style="background-image:url({{ 'dtf-2.jpg' | asset_url }})"></span>
+                  <span class="mega-card-thumb" style="background-image:url({{ 't2-360.webp' | asset_url }})"></span>
                   <span class="mega-card-body">
                     <span class="mega-card-badge mega-card-badge--green">All Skill Levels</span>
                     <span class="mega-card-title">Build a Gang Sheet</span>
@@ -75,7 +75,7 @@
                   </span>
                 </a>
                 <a href="/products/premium-dtf-gang-sheets" class="mega-card mega-card--row">
-                  <span class="mega-card-thumb" style="background-image:url({{ 'spt 1.webp' | asset_url }})"></span>
+                  <span class="mega-card-thumb" style="background-image:url({{ 't3-360.webp' | asset_url }})"></span>
                   <span class="mega-card-body">
                     <span class="mega-card-badge mega-card-badge--yellow">For Pros</span>
                     <span class="mega-card-title">Upload a Gang Sheet</span>
@@ -83,7 +83,7 @@
                   </span>
                 </a>
               </div>
-              <a href="/pages/pressing-instructions" class="mega-press-line">Don&rsquo;t Have a Heat Press? We&rsquo;ll Press It for You. &rarr;</a>
+              <a href="/pages/pressing-instructions#press-for-you" class="mega-press-line">Don&rsquo;t Have a Heat Press? We&rsquo;ll Press It for You. &rarr;</a>
             </div>
           </div>
         </div>
@@ -100,15 +100,15 @@
               <div class="mega-section-label">UV DTF PermaStickers</div>
               <div class="mega-cards mega-cards--stack">
                 <a href="/products/uv-dtf-perma-stickers" class="mega-card mega-card--row">
-                  <span class="mega-card-thumb" style="background-image:url({{ 'dtf-1.jpg' | asset_url }})"></span>
+                  <span class="mega-card-thumb" style="background-image:url({{ 'uv img-360.webp' | asset_url }})"></span>
                   <span class="mega-card-body">
                     <span class="mega-card-badge mega-card-badge--blue">Most Popular</span>
                     <span class="mega-card-title">UV DTF PermaStickers by Size</span>
-                    <p>Upload any design. Press on any hard good</p>
+                    <p>Custom decals for smooth hard surfaces</p>
                   </span>
                 </a>
                 <a href="/products/uv-dtf-gang-sheet-builder" class="mega-card mega-card--row">
-                  <span class="mega-card-thumb" style="background-image:url({{ 'dtf-2.jpg' | asset_url }})"></span>
+                  <span class="mega-card-thumb" style="background-image:url({{ 'uv img 2-360.webp' | asset_url }})"></span>
                   <span class="mega-card-body">
                     <span class="mega-card-badge mega-card-badge--green">All Skill Levels</span>
                     <span class="mega-card-title">Build a UV DTF Gang Sheet</span>
@@ -116,7 +116,7 @@
                   </span>
                 </a>
                 <a href="/products/uv-dtf-gang-sheet-upload" class="mega-card mega-card--row">
-                  <span class="mega-card-thumb" style="background-image:url({{ 'spt 1.webp' | asset_url }})"></span>
+                  <span class="mega-card-thumb" style="background-image:url({{ 'uv-dtf-transfers-360.webp' | asset_url }})"></span>
                   <span class="mega-card-body">
                     <span class="mega-card-badge mega-card-badge--yellow">For Pros</span>
                     <span class="mega-card-title">Upload a UV DTF Gang Sheet</span>
@@ -124,7 +124,7 @@
                   </span>
                 </a>
               </div>
-              <a href="/pages/pressing-instructions" class="mega-press-line">Don&rsquo;t Have a Heat Press? We&rsquo;ll Press It for You. &rarr;</a>
+              <a href="/pages/contact-us" class="mega-press-line">No heat press needed. Questions? Contact us &rarr;</a>
             </div>
           </div>
         </div>
@@ -222,7 +222,7 @@
          <!-- PRINT ON BLANK -->
            <div class="mega-wrap">
             <div class="nav-item">
-             <a href="/pages/pressing-instructions" class="nav-link">
+             <a href="/pages/pressing-instructions#press-for-you" class="nav-link">
               PRINT ON BLANK
              </a>
            </div>
@@ -289,7 +289,7 @@
   </div>
 
   <!-- Mobile sidebar -->
-  <div class="mobile-sidebar" id="mobileSidebar">
+  <div class="mobile-sidebar" id="mobileSidebar" aria-label="Mobile menu" inert>
     <div class="sidebar-header">
       <a href="/">
         <img src="{{ 'logo1-280.png' | asset_url }}"
@@ -358,6 +358,14 @@
     {% endif %}
 
   {% endfor %}
+  <a href="{{ section.settings.cta_link | default: '/pages/free-samples' }}" class="sidebar-link">
+    <span>Free Samples</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+  <a href="{{ routes.account_login_url }}" class="sidebar-link">
+    <span>Account</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
 </div>
 
     <div class="sidebar-footer">
@@ -369,7 +377,7 @@
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
   <!-- Search overlay -->
-  <div class="search-overlay" id="searchOverlay" aria-hidden="true" role="dialog" aria-label="Search">
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search" inert>
     <div class="search-overlay-header">
       <img
   src="{{ 'logo1-280.png' | asset_url }}"
@@ -496,7 +504,7 @@
 {
   "name": "Header",
   "settings": [
-    { "type": "text", "id": "announcement", "label": "Announcement bar text", "default": "NO MINIMUMS — PRINTED & SHIPPED IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES" },
+    { "type": "text", "id": "announcement", "label": "Announcement bar text", "default": "NO MINIMUMS — GANG SHEETS SHIP IN 24 HOURS — FREE LOCAL DELIVERY ON $75+ WITHIN 10 MILES" },
     { "type": "url", "id": "cta_link", "label": "Header CTA link" },
     { "type": "text", "id": "phone", "label": "Support phone", "default": "1-888-499-7708" }
   ]

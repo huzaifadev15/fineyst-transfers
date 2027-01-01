@@ -302,7 +302,7 @@ const url='http://127.0.0.1:9292/products/dtf-transfers';
      return small.toDataURL();
    });
    const original=await pixels();
-   await click('.fs-ov #at');await wait(750);
+   await click('.fs-ov #at');await wait(750);/* the text font downloads on first use */for(let i=0;i<30&&await pixels()===original;i++)await wait(250);
    const withText=await pixels();
    await click('.fs-ov #un');await wait(750);
    const undone=await pixels();

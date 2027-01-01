@@ -168,8 +168,8 @@
         "badge_text": "{{ product.metafields.custom.title_badge.value }}",
         "unit_price": "$0.02/sq in",
         "fulfillment_note": "Printed by Fineyst · Ships from the USA",
-        "rating_value": "4.9",
-        "rating_count": "1,582",
+        "rating_value": "",
+        "rating_count": "",
         "wash_count": "100",
         "feature_1": "{{ product.metafields.custom.custom_feature_1.value }}",
         "feature_2": "{{ product.metafields.custom.custom_feature_2.value }}",
@@ -229,7 +229,7 @@
           "type": "row",
           "settings": {
             "label": "Shipping & Returns",
-            "body": "<p>Most qualifying DTF gang sheet orders are printed and shipped within 24 hours. Free local delivery on orders $75+ within 10 miles.</p><p>Since custom DTF gang sheets are made to order, standard returns are not accepted. Qualifying printing defects are covered under our reprint guarantee.</p>"
+            "body": "<p>Standard DTF gang sheets ship within 24 hours. Delivery options for specialty finishes are shown at checkout. Free local delivery on orders $75+ within 10 miles.</p><p>Since custom DTF gang sheets are made to order, standard returns are not accepted. Qualifying printing defects are covered under our reprint guarantee.</p>"
           }
         },
         "row_3ErD9e": {
@@ -571,11 +571,13 @@
       "settings": {
         "heading": "Customer Reviews",
         "per_page": 5,
-        "average": "4.9",
-        "total_reviews": "22860",
-        "breakdown": "21792,752,139,72,106",
+        "average": "",
+        "total_reviews": "",
+        "breakdown": "",
         "summary": "",
-        "topics": "quality,colors,look,transfers,design,size,results,service",
+        "topics": "",
+        "reviews_only": true,
+        "note": "Store-wide feedback from Fineyst Transfers customers, not specific to this product.",
         "product_scope": "!premium-dtf-gang-sheets,uv-dtf-gang-sheet-upload"
       }
     },
@@ -636,6 +638,7 @@
         "q5"
       ],
       "settings": {
+        "hide_verified": true,
         "heading": "Questions & Answers",
         "ask_label": "Ask a question",
         "ask_link": "",
