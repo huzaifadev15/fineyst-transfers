@@ -293,7 +293,7 @@ const url='http://127.0.0.1:9292/products/dtf-transfers';
  });
  await test('Design Studio, add text, undo/redo and Use Design',async()=>{
    const before=await active();
-   await click('[data-rail-more]');await click('[data-rail-more-panel] [data-open-studio]');
+   await click('.edit-tools [data-open-studio]');
    await get('.fs-ov #at').waitFor();await wait(750);
    const pixels=()=>get('.fs-ov #cv').evaluate(canvas=>{
      const small=document.createElement('canvas');

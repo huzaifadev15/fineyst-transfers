@@ -1,0 +1,122 @@
+[
+ {
+  "name": "1920x1000 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    340,
+    680,
+    340
+   ],
+   "header": 145,
+   "guide": {
+    "t": 157,
+    "b": 703,
+    "l": 264,
+    "w": 340
+   },
+   "order": {
+    "t": 157,
+    "b": 820,
+    "l": 1316,
+    "w": 340
+   },
+   "orderFits": true,
+   "centerTravel": 471
+  }
+ },
+ {
+  "name": "1920 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ },
+ {
+  "name": "1440x900 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    340,
+    680,
+    340
+   ],
+   "header": 145,
+   "guide": {
+    "t": 157,
+    "b": 703,
+    "l": 24,
+    "w": 340
+   },
+   "order": {
+    "t": 157,
+    "b": 820,
+    "l": 1076,
+    "w": 340
+   },
+   "orderFits": true,
+   "centerTravel": 571
+  }
+ },
+ {
+  "name": "1440 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ },
+ {
+  "name": "1366x768 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    324,
+    647,
+    324
+   ],
+   "header": 145,
+   "guide": {
+    "t": 157,
+    "b": 689,
+    "l": 24,
+    "w": 324
+   },
+   "order": {
+    "t": 157,
+    "b": 665,
+    "l": 1019,
+    "w": 324
+   },
+   "orderFits": true,
+   "centerTravel": 681
+  }
+ },
+ {
+  "name": "1366 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ },
+ {
+  "name": "1280x720 side panels stay pinned, clear of the header and footer content",
+  "status": "PASS",
+  "detail": {
+   "columns": [
+    302,
+    604,
+    302
+   ],
+   "header": 145,
+   "guide": {
+    "t": 157,
+    "b": 689,
+    "l": 24,
+    "w": 302
+   },
+   "order": {
+    "t": 157,
+    "b": 683,
+    "l": 954,
+    "w": 302
+   },
+   "orderFits": true,
+   "centerTravel": 778
+  }
+ },
+ {
+  "name": "1280 no nested scroll in the center, no sideways scroll",
+  "status": "PASS"
+ }
+]

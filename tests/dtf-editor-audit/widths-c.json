@@ -1,0 +1,130 @@
+[
+ {
+  "name": "390 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "390 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "390 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "390 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "390 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "390 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "390 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "390 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "375 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "375 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "375 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "375 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "375 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "375 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "375 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "375 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "360 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "360 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "360 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "360 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "360 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "360 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "360 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "360 no page errors",
+  "status": "PASS"
+ },
+ {
+  "name": "320 square: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "320 portrait: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "320 landscape: fits, nothing clipped or overflowing",
+  "status": "PASS"
+ },
+ {
+  "name": "320 touch targets are at least 44px and fields at least 16px",
+  "status": "PASS"
+ },
+ {
+  "name": "320 tabs switch between image and size guide",
+  "status": "PASS"
+ },
+ {
+  "name": "320 order bar: shown while editing, hidden while typing and beside the real button",
+  "status": "PASS"
+ },
+ {
+  "name": "320 discount table expands",
+  "status": "PASS"
+ },
+ {
+  "name": "320 no page errors",
+  "status": "PASS"
+ }
+]

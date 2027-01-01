@@ -1,0 +1,111 @@
+[
+ {
+  "name": "Editor parts are hidden before upload",
+  "status": "PASS"
+ },
+ {
+  "name": "10 x 10 prices match the approved table",
+  "status": "PASS"
+ },
+ {
+  "name": "Tier buttons and steppers set the same quantity as Step 2",
+  "status": "PASS"
+ },
+ {
+  "name": "Empty or invalid quantity blocks the cart",
+  "status": "PASS"
+ },
+ {
+  "name": "Manual, Popular and Size Guide give the same price for the same size",
+  "status": "PASS",
+  "detail": "11,11,1,$8.65"
+ },
+ {
+  "name": "Use This Size keeps quantity, pre-cut and the other rows, and never duplicates a size",
+  "status": "PASS"
+ },
+ {
+  "name": "Designs keep their own sizes, notes and options",
+  "status": "PASS"
+ },
+ {
+  "name": "Subtotal is the sum of separate lines, with no combined discount",
+  "status": "PASS",
+  "detail": [
+   [
+    "11.00\" x 11.00\"",
+    15,
+    6.92,
+    8.65,
+    "Note one",
+    "yes"
+   ],
+   [
+    "2.50\" x 2.50\"",
+    7,
+    0.37,
+    0.37,
+    "Note one",
+    "yes"
+   ],
+   [
+    "7.00\" x 14.00\"",
+    1,
+    6.34,
+    6.34,
+    "",
+    ""
+   ],
+   [
+    "11.00\" x 3.67\"",
+    1,
+    3.33,
+    3.33,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "Garment tiles show the active artwork at its real proportions",
+  "status": "PASS",
+  "detail": [
+   "Adult T-Shirt 7″ × 14″",
+   "Cap 1.25″ × 2.5″",
+   "Left Chest T-Shirt 2″ × 4″",
+   "Youth T-Shirt 5.5″ × 11″",
+   "Hoodie 5.5″ × 11″",
+   "Apron 2.5″ × 5″"
+  ]
+ },
+ {
+  "name": "Garment color changes the preview only",
+  "status": "PASS"
+ },
+ {
+  "name": "Background preview, zoom, pan and fit",
+  "status": "PASS"
+ },
+ {
+  "name": "Ruler lines match the artwork edges",
+  "status": "PASS",
+  "detail": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Extreme shapes are refused instead of stretched",
+  "status": "PASS"
+ },
+ {
+  "name": "Removing designs, then the last one, returns to the upload page",
+  "status": "PASS"
+ },
+ {
+  "name": "No page errors",
+  "status": "PASS"
+ }
+]
